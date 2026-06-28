@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>LinguaLoop — Teacher Messages</title>
+<!-- Tailwind CDN -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Material Symbols Outlined -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<!-- Google Fonts: Lexend + Inter -->
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700&family=Inter:wght@400;500;700&display=swap" rel="stylesheet"/>
+<script>
+tailwind.config = {
+  darkMode: "class",
+  theme: { extend: {
+    colors: {
+      "on-tertiary-fixed-variant": "#004e60","error": "#ba1a1a","primary": "#ab3500",
+      "surface-tint": "#ab3500","tertiary-fixed": "#b5ebff","on-secondary": "#ffffff",
+      "skill-listening": "#4CC9F0","secondary": "#8429c8","surface-bright": "#fff8f6",
+      "skill-reading": "#4361EE","on-secondary-container": "#fffbff","on-tertiary-fixed": "#001f28",
+      "surface-container-low": "#fff1ed","surface-container-highest": "#f7ddd5",
+      "skill-writing": "#FB8B24","outline": "#8d7168","skill-speaking": "#B5179E",
+      "on-surface-variant": "#594139","tertiary": "#00677e","background-canvas": "#F8F9FA",
+      "on-tertiary-container": "#003744","on-error-container": "#93000a","on-error": "#ffffff",
+      "on-primary": "#ffffff","surface-container-lowest": "#ffffff","error-container": "#ffdad6",
+      "inverse-surface": "#3c2d28","background": "#fff8f6","secondary-container": "#9e49e3",
+      "tertiary-fixed-dim": "#59d5fb","primary-container": "#ff6b35","surface": "#fff8f6",
+      "primary-fixed-dim": "#ffb59d","on-surface": "#261814","glass-surface": "rgba(255,255,255,0.7)",
+      "on-secondary-fixed-variant": "#6b00af","secondary-fixed-dim": "#e0b6ff",
+      "on-primary-container": "#5f1900","surface-container": "#ffe9e3","tertiary-container": "#00a7cb",
+      "inverse-primary": "#ffb59d","surface-container-high": "#fde3db","inverse-on-surface": "#ffede8",
+      "surface-dim": "#eed5cd","on-secondary-fixed": "#2e004e","on-primary-fixed-variant": "#832600",
+      "surface-variant": "#f7ddd5","on-tertiary": "#ffffff","primary-fixed": "#ffdbd0",
+      "on-primary-fixed": "#390c00","secondary-fixed": "#f2daff","outline-variant": "#e1bfb5",
+      "on-background": "#261814"
+    },
+    borderRadius: { DEFAULT:"0.25rem", lg:"0.5rem", xl:"0.75rem", full:"9999px" },
+    spacing: { "section-padding":"32px","unit":"4px","container-margin":"24px","bento-gap":"12px","gutter":"16px" },
+    fontFamily: {
+      "headline-md":["Lexend","sans-serif"],"display-lg":["Lexend","sans-serif"],
+      "label-caps":["Inter","sans-serif"],"body-sm":["Inter","sans-serif"],
+      "title-sm":["Lexend","sans-serif"],"body-md":["Inter","sans-serif"]
+    },
+    fontSize: {
+      "headline-md":["24px",{lineHeight:"32px",fontWeight:"600"}],
+      "display-lg":["48px",{lineHeight:"56px",letterSpacing:"-0.02em",fontWeight:"700"}],
+      "label-caps":["12px",{lineHeight:"16px",letterSpacing:"0.05em",fontWeight:"700"}],
+      "body-sm":["14px",{lineHeight:"20px",fontWeight:"400"}],
+      "title-sm":["18px",{lineHeight:"24px",fontWeight:"600"}],
+      "body-md":["16px",{lineHeight:"24px",fontWeight:"400"}]
+    }
+  }}
+}
+</script>
+<style>
+.material-symbols-outlined{font-variation-settings:'FILL' 0,'wght' 400,'GRAD' 0,'opsz' 24}
+.material-symbols-outlined[data-weight="fill"]{font-variation-settings:'FILL' 1,'wght' 400,'GRAD' 0,'opsz' 24}
+body{background-color:#fff8f6;background-image:radial-gradient(circle at 15% 50%, rgba(255,107,53,0.08), transparent 25%),radial-gradient(circle at 85% 30%, rgba(67,97,238,0.08), transparent 25%);background-attachment:fixed}
+.glass-card{background-color:rgba(255,255,255,0.7);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,0.4);box-shadow:0 4px 6px -1px rgba(251,139,36,0.15),0 2px 4px -1px rgba(251,139,36,0.1)}
+.blur-blob{position:absolute;border-radius:9999px;filter:blur(80px);z-index:0;pointer-events:none}
+.bento-hover{transition:transform 0.2s cubic-bezier(0.4,0,0.2,1),box-shadow 0.2s cubic-bezier(0.4,0,0.2,1)}
+.bento-hover:hover{transform:translateY(-2px);box-shadow:0 8px 32px -12px rgba(171,53,0,0.1)}
+</style>
+</head>
+<body data-role="teacher" class="text-on-background font-body-md min-h-screen flex antialiased">
+<!-- ===========================================================
+  LinguaLoop — TEACHER APP sidebar fragment (teacher-only nav)
+  =========================================================== -->
+<!-- Mobile Top App Bar -->
+<header class="md:hidden glass-card fixed top-0 w-full z-50 flex justify-between items-center px-container-margin h-16 border-b border-outline-variant/30">
+  <div class="flex items-center gap-3">
+    <span class="material-symbols-outlined text-primary text-[28px]" data-weight="fill">school</span>
+    <span class="text-title-sm font-title-sm font-bold text-primary">LinguaLoop</span>
+    <span class="text-[10px] uppercase tracking-wider bg-primary-container/20 text-primary px-2 py-0.5 rounded-full font-bold">Teacher</span>
+  </div>
+  <span class="material-symbols-outlined text-on-surface-variant">menu</span>
+</header>
+<!-- SideNavBar (teacher-only) -->
+<nav class="hidden md:flex flex-col h-screen p-4 gap-1 bg-surface w-64 border-r border-outline-variant shadow-md shrink-0 sticky top-0 z-40 overflow-y-auto">
+  <div class="flex items-center gap-3 px-2 py-6 mb-2">
+    <div class="w-10 h-10 rounded-xl bg-primary-container/20 flex items-center justify-center border border-primary-container/30">
+      <span class="material-symbols-outlined text-primary text-2xl" data-weight="fill">school</span>
+    </div>
+    <div>
+      <h1 class="text-title-sm font-title-sm text-primary font-bold tracking-tight">LinguaLoop</h1>
+      <p class="text-label-caps font-label-caps text-on-surface-variant/80" data-ll-logosub>Teacher Portal</p>
+    </div>
+  </div>
+
+  <div class="flex flex-col gap-1 flex-grow">
+    <p class="text-label-caps font-label-caps text-on-surface-variant/60 px-4 pb-1">WORKSPACE</p>
+    <a class="text-on-surface-variant flex items-center gap-3 px-4 py-2.5 hover:bg-surface-container-high rounded-xl hover:text-primary transition-colors" href="01-teacher-dashboard.html"><span class="material-symbols-outlined">dashboard</span><span class="text-label-caps font-label-caps">Dashboard</span></a>
+    <a class="text-on-surface-variant flex items-center gap-3 px-4 py-2.5 hover:bg-surface-container-high rounded-xl hover:text-primary transition-colors" href="14-teacher-students.html"><span class="material-symbols-outlined">groups</span><span class="text-label-caps font-label-caps">Students</span></a>
+    <a class="text-on-surface-variant flex items-center gap-3 px-4 py-2.5 hover:bg-surface-container-high rounded-xl hover:text-primary transition-colors" href="18-teacher-assignments.html"><span class="material-symbols-outlined">assignment</span><span class="text-label-caps font-label-caps">Assignments</span></a>
+    <a class="text-on-surface-variant flex items-center gap-3 px-4 py-2.5 hover:bg-surface-container-high rounded-xl hover:text-primary transition-colors" href="19-teacher-reports.html"><span class="material-symbols-outlined">monitoring</span><span class="text-label-caps font-label-caps">Reports</span></a>
+
+    <p class="text-label-caps font-label-caps text-on-surface-variant/60 px-4 pb-1 pt-4">ENGAGE</p>
+    <a class="bg-primary-container text-on-primary-container rounded-xl flex items-center gap-3 px-4 py-2.5 shadow-sm border border-primary-container/50 scale-[0.98]" href="15-teacher-messages.html"><span class="material-symbols-outlined" data-weight="fill">forum</span><span class="text-label-caps font-label-caps">Messages</span><span class="ml-auto text-[10px] bg-error text-on-error px-1.5 py-0.5 rounded-full font-bold">3</span></a>
+    <a class="text-on-surface-variant flex items-center gap-3 px-4 py-2.5 hover:bg-surface-container-high rounded-xl hover:text-primary transition-colors" href="16-teacher-leaderboard.html"><span class="material-symbols-outlined">trophy</span><span class="text-label-caps font-label-caps">Leaderboard</span></a>
+    <a class="text-on-surface-variant flex items-center gap-3 px-4 py-2.5 hover:bg-surface-container-high rounded-xl hover:text-primary transition-colors" href="17-teacher-challenges.html"><span class="material-symbols-outlined">exercise</span><span class="text-label-caps font-label-caps">Challenges</span></a>
+
+    <p class="text-label-caps font-label-caps text-on-surface-variant/60 px-4 pb-1 pt-4">TOOLS</p>
+    <a class="text-on-surface-variant flex items-center gap-3 px-4 py-2.5 hover:bg-surface-container-high rounded-xl hover:text-primary transition-colors" href="02-teacher-add-notes.html"><span class="material-symbols-outlined">edit_note</span><span class="text-label-caps font-label-caps">Notes</span></a>
+    <a class="text-on-surface-variant flex items-center gap-3 px-4 py-2.5 hover:bg-surface-container-high rounded-xl hover:text-primary transition-colors" href="24-teacher-add-items.html"><span class="material-symbols-outlined">library_add</span><span class="text-label-caps font-label-caps">Add Items</span></a>
+  </div>
+
+  <!-- Switch to learner view -->
+  <a href="03-learner-dashboard.html" class="flex items-center gap-2 px-4 py-2 mb-2 text-label-caps font-label-caps text-on-surface-variant hover:text-primary transition-colors">
+    <span class="material-symbols-outlined text-[18px]">sync_alt</span> Switch to Learner view
+  </a>
+  <div class="flex items-center gap-3 px-4 py-3 bg-surface-container-lowest/50 rounded-xl border border-outline-variant/30" data-ll-profile>
+    <div class="w-8 h-8 rounded-full bg-tertiary-container flex items-center justify-center text-on-primary text-label-caps font-bold" data-ll-avatar>N</div>
+    <div class="flex flex-col">
+      <span class="text-body-sm font-body-sm font-semibold text-on-surface" data-ll-name>Nancy Okafor</span>
+      <span class="text-[10px] uppercase tracking-wider text-on-surface-variant font-medium" data-ll-sub>Teacher · English</span>
+    </div>
+  </div>
+</nav>
+
+<!-- ===========================================================  MAIN  =========================================================== -->
+<main class="flex-1 w-full max-w-7xl mx-auto p-container-margin pt-24 md:pt-container-margin pb-32 md:pb-container-margin flex flex-col gap-bento-gap relative">
+  <div class="blur-blob bg-primary-container/20 w-72 h-72 -top-10 -right-10"></div>
+  <div class="blur-blob bg-skill-reading/10 w-72 h-72 bottom-20 left-10"></div>
+
+  <!-- Page header -->
+  <div class="relative z-10 flex flex-col gap-1">
+    <h1 class="text-headline-md font-headline-md text-on-surface">Messages</h1>
+    <p class="text-body-sm font-body-sm text-on-surface-variant">Talk to your students and keep the momentum going.</p>
+  </div>
+
+  <!-- AI nudge re-engagement card -->
+  <div class="relative z-10 glass-card rounded-xl p-4 flex flex-col sm:flex-row sm:items-center gap-3 border-l-4 border-skill-writing">
+    <div class="w-10 h-10 rounded-xl bg-skill-writing/15 flex items-center justify-center shrink-0">
+      <span class="material-symbols-outlined text-skill-writing" data-weight="fill">auto_awesome</span>
+    </div>
+    <div class="flex-grow">
+      <p class="text-body-sm font-body-sm font-semibold text-on-surface"><span class="text-[10px] uppercase tracking-wider bg-skill-writing/15 text-skill-writing px-2 py-0.5 rounded-full font-bold mr-2">AI nudge</span>Amir has been inactive 6 days — send an encouragement nudge?</p>
+      <p class="text-body-sm font-body-sm text-on-surface-variant mt-1">A friendly check-in often re-engages students before they drift off.</p>
+    </div>
+    <button onclick="sendNudge(this)" class="shrink-0 bg-primary text-on-primary px-4 py-2 rounded-xl text-label-caps font-label-caps flex items-center gap-2 shadow-[0_4px_0_0_#832600] active:translate-y-[4px] active:shadow-none transition-all">
+      <span class="material-symbols-outlined text-[18px]">send</span> Send nudge
+    </button>
+  </div>
+
+  <!-- Two-column messaging layout -->
+  <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-bento-gap">
+
+    <!-- LEFT: conversation list -->
+    <aside class="lg:col-span-4 glass-card rounded-xl flex flex-col overflow-hidden">
+      <!-- Tabs -->
+      <div class="flex items-center gap-1 p-2 border-b border-outline-variant/30">
+        <button class="flex-1 bg-primary-container text-on-primary-container rounded-lg px-3 py-2 text-label-caps font-label-caps">Direct</button>
+        <button class="flex-1 text-on-surface-variant hover:bg-surface-container-high rounded-lg px-3 py-2 text-label-caps font-label-caps transition-colors">Announcements</button>
+      </div>
+
+      <!-- Action buttons -->
+      <div class="flex flex-col gap-2 p-3 border-b border-outline-variant/30">
+        <button class="w-full bg-primary text-on-primary px-4 py-2.5 rounded-xl text-label-caps font-label-caps flex items-center justify-center gap-2 shadow-[0_4px_0_0_#832600] active:translate-y-[4px] active:shadow-none transition-all">
+          <span class="material-symbols-outlined text-[18px]">add</span> New message
+        </button>
+        <button class="w-full bg-surface-container-high text-on-surface px-4 py-2.5 rounded-xl text-label-caps font-label-caps flex items-center justify-center gap-2 border border-outline-variant/40 hover:bg-surface-container-highest transition-colors">
+          <span class="material-symbols-outlined text-[18px]">campaign</span> Broadcast to class
+        </button>
+      </div>
+
+      <!-- Conversation rows -->
+      <div class="flex flex-col overflow-y-auto max-h-[560px]">
+        <!-- Elena (active + unread) -->
+        <button class="flex items-center gap-3 p-3 bg-primary-container/10 border-l-4 border-primary text-left hover:bg-primary-container/15 transition-colors">
+          <div class="w-11 h-11 rounded-full bg-skill-reading/20 flex items-center justify-center text-skill-reading font-bold shrink-0">ER</div>
+          <div class="flex-grow min-w-0">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-body-sm font-body-sm font-bold text-on-surface truncate">Elena Rodriguez</span>
+              <span class="text-[11px] text-on-surface-variant shrink-0">9:24 AM</span>
+            </div>
+            <p class="text-body-sm font-body-sm text-on-surface-variant truncate">Thank you! I'll redo the essay tonight 🙏</p>
+          </div>
+          <span class="w-2.5 h-2.5 rounded-full bg-primary shrink-0"></span>
+        </button>
+
+        <!-- Marcus -->
+        <button class="flex items-center gap-3 p-3 text-left hover:bg-surface-container-high transition-colors border-l-4 border-transparent">
+          <div class="w-11 h-11 rounded-full bg-skill-listening/20 flex items-center justify-center text-skill-listening font-bold shrink-0">MS</div>
+          <div class="flex-grow min-w-0">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-body-sm font-body-sm font-semibold text-on-surface truncate">Marcus Smith</span>
+              <span class="text-[11px] text-on-surface-variant shrink-0">Yesterday</span>
+            </div>
+            <p class="text-body-sm font-body-sm text-on-surface-variant truncate">Got it, thanks for the listening tips!</p>
+          </div>
+        </button>
+
+        <!-- Kenji -->
+        <button class="flex items-center gap-3 p-3 text-left hover:bg-surface-container-high transition-colors border-l-4 border-transparent">
+          <div class="w-11 h-11 rounded-full bg-skill-speaking/20 flex items-center justify-center text-skill-speaking font-bold shrink-0">KT</div>
+          <div class="flex-grow min-w-0">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-body-sm font-body-sm font-semibold text-on-surface truncate">Kenji Tanaka</span>
+              <span class="text-[11px] text-on-surface-variant shrink-0">Mon</span>
+            </div>
+            <p class="text-body-sm font-body-sm text-on-surface-variant truncate">Can we reschedule the speaking session?</p>
+          </div>
+        </button>
+
+        <!-- Sarah -->
+        <button class="flex items-center gap-3 p-3 text-left hover:bg-surface-container-high transition-colors border-l-4 border-transparent">
+          <div class="w-11 h-11 rounded-full bg-skill-writing/20 flex items-center justify-center text-skill-writing font-bold shrink-0">SJ</div>
+          <div class="flex-grow min-w-0">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-body-sm font-body-sm font-semibold text-on-surface truncate">Sarah Johnson</span>
+              <span class="text-[11px] text-on-surface-variant shrink-0">Mon</span>
+            </div>
+            <p class="text-body-sm font-body-sm text-on-surface-variant truncate">Just finished the vocab challenge 🎯</p>
+          </div>
+        </button>
+
+        <!-- Amir (inactive) -->
+        <button class="flex items-center gap-3 p-3 text-left hover:bg-surface-container-high transition-colors border-l-4 border-transparent">
+          <div class="relative shrink-0">
+            <div class="w-11 h-11 rounded-full bg-error/15 flex items-center justify-center text-error font-bold">AK</div>
+            <span class="absolute -bottom-0.5 -right-0.5 w-3.5 h-3.5 rounded-full bg-error border-2 border-white"></span>
+          </div>
+          <div class="flex-grow min-w-0">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-body-sm font-body-sm font-semibold text-on-surface truncate">Amir Khaled</span>
+              <span class="text-[11px] text-error font-bold shrink-0">inactive 6d</span>
+            </div>
+            <p class="text-body-sm font-body-sm text-on-surface-variant truncate">No new activity — needs re-engagement</p>
+          </div>
+        </button>
+
+        <!-- Morning Cohort group announcement -->
+        <button class="flex items-center gap-3 p-3 text-left hover:bg-surface-container-high transition-colors border-l-4 border-transparent">
+          <div class="w-11 h-11 rounded-xl bg-secondary/15 flex items-center justify-center text-secondary shrink-0">
+            <span class="material-symbols-outlined" data-weight="fill">groups</span>
+          </div>
+          <div class="flex-grow min-w-0">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-body-sm font-body-sm font-semibold text-on-surface truncate">Morning Cohort <span class="text-[11px] text-on-surface-variant font-normal">(announcement)</span></span>
+              <span class="text-[11px] text-on-surface-variant shrink-0">Tue</span>
+            </div>
+            <p class="text-body-sm font-body-sm text-on-surface-variant truncate">You: Mock test results are posted 📊</p>
+          </div>
+        </button>
+      </div>
+    </aside>
+
+    <!-- RIGHT: open conversation -->
+    <section class="lg:col-span-8 glass-card rounded-xl flex flex-col overflow-hidden">
+      <!-- Conversation header -->
+      <div class="flex items-center gap-3 p-4 border-b border-outline-variant/30">
+        <div class="w-11 h-11 rounded-full bg-skill-reading/20 flex items-center justify-center text-skill-reading font-bold shrink-0">ER</div>
+        <div class="flex-grow min-w-0">
+          <h2 class="text-title-sm font-title-sm font-semibold text-on-surface truncate">Elena Rodriguez</h2>
+          <p class="text-body-sm font-body-sm text-on-surface-variant">B2 · Morning Cohort</p>
+        </div>
+        <a href="12-student-detail.html" class="shrink-0 text-primary text-label-caps font-label-caps flex items-center gap-1 hover:underline">
+          <span class="material-symbols-outlined text-[18px]">person</span> View profile
+        </a>
+      </div>
+
+      <!-- Message thread -->
+      <div id="thread" class="flex-grow flex flex-col gap-3 p-4 overflow-y-auto max-h-[480px]">
+        <div class="text-center"><span class="text-[11px] uppercase tracking-wider text-on-surface-variant/70 bg-surface-container-high/60 px-3 py-1 rounded-full">Today</span></div>
+
+        <!-- Student bubble (left) -->
+        <div class="flex justify-start">
+          <div class="max-w-[75%] bg-surface-container text-on-surface rounded-xl rounded-tl-sm px-4 py-2.5">
+            <p class="text-body-sm font-body-sm">Hi Nancy! I submitted my writing task 2 essay yesterday. Did you get a chance to look at it?</p>
+            <span class="block text-[10px] text-on-surface-variant mt-1">8:55 AM</span>
+          </div>
+        </div>
+
+        <!-- Teacher bubble (right) -->
+        <div class="flex justify-end">
+          <div class="max-w-[75%] bg-primary-container text-on-primary-container rounded-xl rounded-tr-sm px-4 py-2.5">
+            <p class="text-body-sm font-body-sm">Yes I did! Your argument structure has really improved 🎉 Just watch your linking words in the body paragraphs.</p>
+            <span class="block text-[10px] text-on-primary-container/70 mt-1">9:02 AM</span>
+          </div>
+        </div>
+
+        <!-- Student bubble -->
+        <div class="flex justify-start">
+          <div class="max-w-[75%] bg-surface-container text-on-surface rounded-xl rounded-tl-sm px-4 py-2.5">
+            <p class="text-body-sm font-body-sm">That's great to hear! I was worried about my band score for the mock test next week.</p>
+            <span class="block text-[10px] text-on-surface-variant mt-1">9:10 AM</span>
+          </div>
+        </div>
+
+        <!-- Teacher bubble -->
+        <div class="flex justify-end">
+          <div class="max-w-[75%] bg-primary-container text-on-primary-container rounded-xl rounded-tr-sm px-4 py-2.5">
+            <p class="text-body-sm font-body-sm">You're on track for a 6.5+ if you keep this up. I left detailed feedback on your essay — check the comments before the mock.</p>
+            <span class="block text-[10px] text-on-primary-container/70 mt-1">9:15 AM</span>
+          </div>
+        </div>
+
+        <!-- Student bubble -->
+        <div class="flex justify-start">
+          <div class="max-w-[75%] bg-surface-container text-on-surface rounded-xl rounded-tl-sm px-4 py-2.5">
+            <p class="text-body-sm font-body-sm">Thank you! I'll redo the essay tonight 🙏</p>
+            <span class="block text-[10px] text-on-surface-variant mt-1">9:24 AM</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick-reply chips -->
+      <div class="flex flex-wrap gap-2 px-4 pt-3 border-t border-outline-variant/30">
+        <button onclick="insertChip(this)" class="quick-chip bg-surface-container-high text-on-surface text-body-sm font-body-sm px-3 py-1.5 rounded-full border border-outline-variant/40 hover:bg-primary-container/15 hover:border-primary-container transition-colors">Great job! 🎉</button>
+        <button onclick="insertChip(this)" class="quick-chip bg-surface-container-high text-on-surface text-body-sm font-body-sm px-3 py-1.5 rounded-full border border-outline-variant/40 hover:bg-primary-container/15 hover:border-primary-container transition-colors">Keep practicing</button>
+        <button onclick="insertChip(this)" class="quick-chip bg-surface-container-high text-on-surface text-body-sm font-body-sm px-3 py-1.5 rounded-full border border-outline-variant/40 hover:bg-primary-container/15 hover:border-primary-container transition-colors">Check your feedback</button>
+        <button onclick="insertChip(this)" class="quick-chip bg-surface-container-high text-on-surface text-body-sm font-body-sm px-3 py-1.5 rounded-full border border-outline-variant/40 hover:bg-primary-container/15 hover:border-primary-container transition-colors">Book a session</button>
+      </div>
+
+      <!-- Composer -->
+      <div class="flex items-end gap-2 p-4">
+        <button class="shrink-0 w-10 h-10 rounded-xl flex items-center justify-center text-on-surface-variant hover:bg-surface-container-high transition-colors" title="Attach">
+          <span class="material-symbols-outlined">attach_file</span>
+        </button>
+        <textarea id="composer" rows="1" placeholder="Type a message to Elena…" class="flex-grow resize-none bg-surface-container-lowest border border-outline-variant/40 rounded-xl px-4 py-2.5 text-body-sm font-body-sm text-on-surface focus:outline-none focus:ring-2 focus:ring-primary/40 focus:border-primary"></textarea>
+        <button onclick="sendMessage()" class="shrink-0 bg-primary text-on-primary px-5 py-2.5 rounded-xl text-label-caps font-label-caps flex items-center gap-2 shadow-[0_4px_0_0_#832600] active:translate-y-[4px] active:shadow-none transition-all">
+          <span class="material-symbols-outlined text-[18px]">send</span> Send
+        </button>
+      </div>
+    </section>
+  </div>
+</main>
+
+<script>
+  // Insert quick-reply chip text into composer
+  function insertChip(btn){
+    var composer = document.getElementById('composer');
+    composer.value = (composer.value ? composer.value.trim() + ' ' : '') + btn.textContent.trim();
+    composer.focus();
+  }
+
+  // Append a teacher bubble to the thread (mock, client-side)
+  function sendMessage(){
+    var composer = document.getElementById('composer');
+    var text = composer.value.trim();
+    if(!text) return;
+    var thread = document.getElementById('thread');
+    var time = new Date().toLocaleTimeString([], {hour:'numeric', minute:'2-digit'});
+    var wrap = document.createElement('div');
+    wrap.className = 'flex justify-end';
+    var bubble = document.createElement('div');
+    bubble.className = 'max-w-[75%] bg-primary-container text-on-primary-container rounded-xl rounded-tr-sm px-4 py-2.5';
+    var p = document.createElement('p');
+    p.className = 'text-body-sm font-body-sm';
+    p.textContent = text;
+    var ts = document.createElement('span');
+    ts.className = 'block text-[10px] text-on-primary-container/70 mt-1';
+    ts.textContent = time;
+    bubble.appendChild(p);
+    bubble.appendChild(ts);
+    wrap.appendChild(bubble);
+    thread.appendChild(wrap);
+    composer.value = '';
+    thread.scrollTop = thread.scrollHeight;
+  }
+
+  // Send to composer on Enter (Shift+Enter for newline)
+  document.getElementById('composer').addEventListener('keydown', function(e){
+    if(e.key === 'Enter' && !e.shiftKey){ e.preventDefault(); sendMessage(); }
+  });
+
+  // AI nudge confirmation (mock)
+  function sendNudge(btn){
+    btn.innerHTML = '<span class="material-symbols-outlined text-[18px]">check</span> Nudge sent';
+    btn.disabled = true;
+    btn.classList.add('opacity-70');
+  }
+</script>
+<script src="lingualoop.js"></script>
+</body>
+</html>

@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LinguaLoop — Placement Test</title>
+<!--
+  LinguaLoop — Adaptive Placement Test (13)
+  Theme: "Vibrant Scholastic" from stitch.withgoogle.com
+  Standalone HTML · inline Tailwind config copied from 10-onboarding.html
+  NO sidebar — pre-login centered card layout. TWO states in one file (JS toggle).
+  Flow A: Onboarding -> placement -> "see your starting level" -> Home.
+-->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+<script>
+tailwind.config = {
+  darkMode: "class",
+  theme: { extend: {
+    colors: {
+      "on-tertiary-fixed-variant": "#004e60","error": "#ba1a1a","primary": "#ab3500",
+      "surface-tint": "#ab3500","tertiary-fixed": "#b5ebff","on-secondary": "#ffffff",
+      "skill-listening": "#4CC9F0","secondary": "#8429c8","surface-bright": "#fff8f6",
+      "skill-reading": "#4361EE","on-secondary-container": "#fffbff","on-tertiary-fixed": "#001f28",
+      "surface-container-low": "#fff1ed","surface-container-highest": "#f7ddd5",
+      "skill-writing": "#FB8B24","outline": "#8d7168","skill-speaking": "#B5179E",
+      "on-surface-variant": "#594139","tertiary": "#00677e","background-canvas": "#F8F9FA",
+      "on-tertiary-container": "#003744","on-error-container": "#93000a","on-error": "#ffffff",
+      "on-primary": "#ffffff","surface-container-lowest": "#ffffff","error-container": "#ffdad6",
+      "inverse-surface": "#3c2d28","background": "#fff8f6","secondary-container": "#9e49e3",
+      "tertiary-fixed-dim": "#59d5fb","primary-container": "#ff6b35","surface": "#fff8f6",
+      "primary-fixed-dim": "#ffb59d","on-surface": "#261814","glass-surface": "rgba(255,255,255,0.7)",
+      "on-secondary-fixed-variant": "#6b00af","secondary-fixed-dim": "#e0b6ff",
+      "on-primary-container": "#5f1900","surface-container": "#ffe9e3","tertiary-container": "#00a7cb",
+      "inverse-primary": "#ffb59d","surface-container-high": "#fde3db","inverse-on-surface": "#ffede8",
+      "surface-dim": "#eed5cd","on-secondary-fixed": "#2e004e","on-primary-fixed-variant": "#832600",
+      "surface-variant": "#f7ddd5","on-tertiary": "#ffffff","primary-fixed": "#ffdbd0",
+      "on-primary-fixed": "#390c00","secondary-fixed": "#f2daff","outline-variant": "#e1bfb5",
+      "on-background": "#261814"
+    },
+    borderRadius: { DEFAULT:"0.25rem", lg:"0.5rem", xl:"0.75rem", full:"9999px", "3xl":"1.5rem", "4xl":"2rem" },
+    spacing: { "section-padding":"32px","unit":"4px","container-margin":"24px","bento-gap":"12px","gutter":"16px" },
+    fontFamily: {
+      "headline-md":["Lexend","sans-serif"],"display-lg":["Lexend","sans-serif"],
+      "label-caps":["Inter","sans-serif"],"body-sm":["Inter","sans-serif"],
+      "display-lg-mobile":["Lexend","sans-serif"],"title-sm":["Lexend","sans-serif"],
+      "body-md":["Inter","sans-serif"]
+    },
+    fontSize: {
+      "headline-md":["24px",{lineHeight:"32px",fontWeight:"600"}],
+      "display-lg":["48px",{lineHeight:"56px",letterSpacing:"-0.02em",fontWeight:"700"}],
+      "label-caps":["12px",{lineHeight:"16px",letterSpacing:"0.05em",fontWeight:"700"}],
+      "body-sm":["14px",{lineHeight:"20px",fontWeight:"400"}],
+      "display-lg-mobile":["32px",{lineHeight:"40px",letterSpacing:"-0.01em",fontWeight:"700"}],
+      "title-sm":["18px",{lineHeight:"24px",fontWeight:"600"}],
+      "body-md":["16px",{lineHeight:"24px",fontWeight:"400"}]
+    }
+  }}
+}
+</script>
+<style>
+.glass-card{background-color:rgba(255,255,255,0.7);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,0.4);box-shadow:0 8px 32px 0 rgba(171,53,0,0.05)}
+.material-symbols-outlined{font-variation-settings:'FILL' 0,'wght' 400,'GRAD' 0,'opsz' 24}
+.material-symbols-outlined[data-weight="fill"]{font-variation-settings:'FILL' 1,'wght' 400,'GRAD' 0,'opsz' 24}
+body{background-color:#fff8f6;background-image:radial-gradient(circle at 15% 50%,rgba(255,107,53,0.12),transparent 45%),radial-gradient(circle at 85% 30%,rgba(76,201,240,0.10),transparent 45%),radial-gradient(circle at 50% 80%,rgba(181,23,158,0.08),transparent 45%);background-attachment:fixed;min-height:100vh}
+.interactive-scale{transition:transform 0.2s cubic-bezier(0.34,1.56,0.64,1),box-shadow 0.2s ease}
+.interactive-scale:active{transform:scale(0.98)}
+@media (hover:hover){.interactive-scale:hover{transform:translateY(-2px);box-shadow:0 12px 40px 0 rgba(171,53,0,0.08)}}
+@keyframes float{0%{transform:translateY(0)}50%{transform:translateY(-10px)}100%{transform:translateY(0)}}
+.animate-float{animation:float 6s ease-in-out infinite}
+.animation-delay-2000{animation-delay:2s}
+.animation-delay-4000{animation-delay:4s}
+.btn-pop{box-shadow:0 4px 0 0 #832600;transition:transform .08s ease,box-shadow .08s ease}
+.btn-pop:active{transform:translateY(4px);box-shadow:none}
+@keyframes fadein{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.animate-fadein{animation:fadein .45s cubic-bezier(0.34,1.56,0.64,1)}
+@media (prefers-reduced-motion: reduce){
+  .animate-float,.animate-fadein{animation:none !important}
+  .interactive-scale,.btn-pop{transition:none !important}
+  html{scroll-behavior:auto}
+  *{scroll-behavior:auto !important}
+}
+</style>
+</head>
+<body class="text-on-surface antialiased overflow-x-hidden selection:bg-primary-container selection:text-on-primary-container">
+
+<!-- Decorative blur blobs -->
+<div class="fixed inset-0 pointer-events-none overflow-hidden -z-10">
+  <div class="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] rounded-full bg-primary-container/25 blur-[100px] animate-float"></div>
+  <div class="absolute top-[20%] right-[-5%] w-[30%] h-[30%] rounded-full bg-skill-listening/25 blur-[80px] animate-float animation-delay-2000"></div>
+  <div class="absolute bottom-[-10%] left-[20%] w-[50%] h-[50%] rounded-full bg-skill-speaking/15 blur-[120px] animate-float animation-delay-4000"></div>
+</div>
+
+<!-- Main container — centered card, NO sidebar -->
+<main class="min-h-screen flex flex-col items-center justify-center p-container-margin md:py-16">
+  <div class="w-full max-w-3xl glass-card rounded-4xl p-8 md:p-12 relative overflow-hidden flex flex-col gap-8">
+
+    <!-- Brand mark -->
+    <div class="flex items-center justify-center gap-3 mb-2">
+      <div class="w-12 h-12 rounded-full bg-primary-container flex items-center justify-center text-2xl shadow-[0_4px_16px_-4px_rgba(255,107,53,0.4)]">🎈</div>
+      <span class="text-title-sm font-headline-md font-bold text-primary">LinguaLoop</span>
+    </div>
+
+    <!-- ============================================================= -->
+    <!-- STATE 1 — QUICK PLACEMENT (the test)                          -->
+    <!-- ============================================================= -->
+    <section id="state-test" class="flex flex-col gap-8">
+
+      <!-- Header -->
+      <div class="text-center space-y-4">
+        <h1 class="font-display-lg-mobile text-display-lg-mobile md:font-display-lg md:text-display-lg text-primary leading-tight">
+          Let's find your starting level
+        </h1>
+        <p class="font-body-md text-body-md text-on-surface-variant max-w-xl mx-auto">
+          A few quick questions across Reading, Listening, Writing &amp; Speaking — about 5 minutes.
+        </p>
+      </div>
+
+      <!-- Progress: dots + "Question N of 8" status (visibility of status) -->
+      <div class="flex flex-col items-center gap-3">
+        <div id="progress-dots" class="flex items-center justify-center gap-2 flex-wrap" aria-hidden="true">
+          <!-- 8 dots, first active -->
+          <span class="w-8 h-2 rounded-full bg-primary-container transition-all"></span>
+          <span class="w-2 h-2 rounded-full bg-outline-variant transition-all"></span>
+          <span class="w-2 h-2 rounded-full bg-outline-variant transition-all"></span>
+          <span class="w-2 h-2 rounded-full bg-outline-variant transition-all"></span>
+          <span class="w-2 h-2 rounded-full bg-outline-variant transition-all"></span>
+          <span class="w-2 h-2 rounded-full bg-outline-variant transition-all"></span>
+          <span class="w-2 h-2 rounded-full bg-outline-variant transition-all"></span>
+          <span class="w-2 h-2 rounded-full bg-outline-variant transition-all"></span>
+        </div>
+        <span class="text-label-caps font-label-caps text-on-surface-variant uppercase" role="status" aria-live="polite">
+          Question <span id="q-current">1</span> of <span id="q-total">8</span>
+        </span>
+      </div>
+
+      <!-- Sample adaptive question card -->
+      <div class="glass-card rounded-3xl p-6 md:p-8 space-y-6 animate-fadein">
+        <!-- Skill badge + CEFR hint -->
+        <div class="flex items-center justify-between">
+          <span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-skill-reading/10 text-skill-reading font-label-caps text-label-caps uppercase">
+            <span class="material-symbols-outlined text-[18px]" data-weight="fill">menu_book</span>
+            Reading
+          </span>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface-container-low text-on-surface-variant font-label-caps text-label-caps uppercase">
+            <span class="material-symbols-outlined text-[16px]">target</span>
+            CEFR · B1
+          </span>
+        </div>
+
+        <!-- Question prompt (gap-fill) -->
+        <div class="space-y-2">
+          <p class="font-title-sm text-title-sm text-on-surface">Choose the word that best completes the sentence:</p>
+          <p class="font-body-md text-body-md text-on-surface leading-relaxed">
+            "She has been living in Madrid <span class="font-bold text-primary">_______</span> three years, so her Spanish is excellent now."
+          </p>
+        </div>
+
+        <!-- 4 radio option cards -->
+        <fieldset class="space-y-3">
+          <legend class="sr-only">Answer options</legend>
+          <label class="cursor-pointer group block relative">
+            <input class="peer sr-only" name="q-answer" type="radio" value="a"/>
+            <div class="glass-card rounded-2xl p-4 flex items-center gap-4 interactive-scale peer-checked:border-skill-reading peer-checked:bg-skill-reading/10 transition-colors">
+              <span class="w-8 h-8 shrink-0 rounded-full border-2 border-outline-variant flex items-center justify-center font-label-caps text-label-caps text-on-surface-variant peer-checked:border-skill-reading peer-checked:bg-skill-reading peer-checked:text-white transition-colors">A</span>
+              <span class="font-body-md text-body-md text-on-surface">since</span>
+            </div>
+          </label>
+          <label class="cursor-pointer group block relative">
+            <input class="peer sr-only" name="q-answer" type="radio" value="b"/>
+            <div class="glass-card rounded-2xl p-4 flex items-center gap-4 interactive-scale peer-checked:border-skill-reading peer-checked:bg-skill-reading/10 transition-colors">
+              <span class="w-8 h-8 shrink-0 rounded-full border-2 border-outline-variant flex items-center justify-center font-label-caps text-label-caps text-on-surface-variant peer-checked:border-skill-reading peer-checked:bg-skill-reading peer-checked:text-white transition-colors">B</span>
+              <span class="font-body-md text-body-md text-on-surface">for</span>
+            </div>
+          </label>
+          <label class="cursor-pointer group block relative">
+            <input class="peer sr-only" name="q-answer" type="radio" value="c"/>
+            <div class="glass-card rounded-2xl p-4 flex items-center gap-4 interactive-scale peer-checked:border-skill-reading peer-checked:bg-skill-reading/10 transition-colors">
+              <span class="w-8 h-8 shrink-0 rounded-full border-2 border-outline-variant flex items-center justify-center font-label-caps text-label-caps text-on-surface-variant peer-checked:border-skill-reading peer-checked:bg-skill-reading peer-checked:text-white transition-colors">C</span>
+              <span class="font-body-md text-body-md text-on-surface">during</span>
+            </div>
+          </label>
+          <label class="cursor-pointer group block relative">
+            <input class="peer sr-only" name="q-answer" type="radio" value="d"/>
+            <div class="glass-card rounded-2xl p-4 flex items-center gap-4 interactive-scale peer-checked:border-skill-reading peer-checked:bg-skill-reading/10 transition-colors">
+              <span class="w-8 h-8 shrink-0 rounded-full border-2 border-outline-variant flex items-center justify-center font-label-caps text-label-caps text-on-surface-variant peer-checked:border-skill-reading peer-checked:bg-skill-reading peer-checked:text-white transition-colors">D</span>
+              <span class="font-body-md text-body-md text-on-surface">from</span>
+            </div>
+          </label>
+        </fieldset>
+      </div>
+
+      <!-- Buttons -->
+      <div class="flex flex-col sm:flex-row justify-between items-center gap-4">
+        <button id="btn-skip" type="button" class="text-label-caps font-label-caps text-on-surface-variant hover:text-primary transition-colors flex items-center gap-1 uppercase">
+          <span class="material-symbols-outlined text-[18px]">skip_next</span> Skip question
+        </button>
+        <div class="flex items-center gap-3 w-full sm:w-auto">
+          <button id="btn-finish" type="button" class="hidden sm:inline-flex text-label-caps font-label-caps text-on-surface-variant hover:text-primary transition-colors items-center gap-1 uppercase" title="Jump to results">
+            Finish now
+          </button>
+          <button id="btn-next" type="button" class="bg-primary text-on-primary font-headline-md text-headline-md py-4 px-8 rounded-full btn-pop flex items-center gap-2 hover:bg-on-primary-fixed-variant transition-colors w-full sm:w-auto justify-center">
+            Next
+            <span class="material-symbols-outlined">arrow_forward</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================= -->
+    <!-- STATE 2 — YOUR STARTING LEVEL (results, hidden initially)     -->
+    <!-- ============================================================= -->
+    <section id="state-results" class="hidden flex-col gap-8">
+
+      <!-- Header -->
+      <div class="text-center space-y-4">
+        <div class="mx-auto w-16 h-16 rounded-full bg-skill-reading/10 text-skill-reading flex items-center justify-center mb-2">
+          <span class="material-symbols-outlined text-3xl" data-weight="fill">verified</span>
+        </div>
+        <h1 class="font-display-lg-mobile text-display-lg-mobile md:font-display-lg md:text-display-lg text-primary leading-tight">
+          Here's where you're starting
+        </h1>
+        <p class="font-body-md text-body-md text-on-surface-variant max-w-xl mx-auto">
+          Based on your answers, here's an estimate for each skill. You'll fine-tune it as you go.
+        </p>
+      </div>
+
+      <!-- Per-skill result cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-bento-gap">
+        <!-- Reading B1 -->
+        <div class="glass-card rounded-2xl p-5 flex items-center gap-4 interactive-scale border-l-4 border-skill-reading">
+          <div class="w-12 h-12 shrink-0 rounded-full bg-skill-reading/10 text-skill-reading flex items-center justify-center">
+            <span class="material-symbols-outlined" data-weight="fill">menu_book</span>
+          </div>
+          <div class="flex-1 min-w-0">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-label-caps text-label-caps uppercase text-on-surface-variant">Reading</span>
+              <span class="font-headline-md text-headline-md text-skill-reading">B1</span>
+            </div>
+            <p class="text-body-sm font-body-sm text-on-surface-variant">Good grasp of everyday texts.</p>
+          </div>
+        </div>
+        <!-- Listening B1 -->
+        <div class="glass-card rounded-2xl p-5 flex items-center gap-4 interactive-scale border-l-4 border-skill-listening">
+          <div class="w-12 h-12 shrink-0 rounded-full bg-skill-listening/10 text-skill-listening flex items-center justify-center">
+            <span class="material-symbols-outlined" data-weight="fill">headphones</span>
+          </div>
+          <div class="flex-1 min-w-0">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-label-caps text-label-caps uppercase text-on-surface-variant">Listening</span>
+              <span class="font-headline-md text-headline-md text-skill-listening">B1</span>
+            </div>
+            <p class="text-body-sm font-body-sm text-on-surface-variant">Follows clear standard speech.</p>
+          </div>
+        </div>
+        <!-- Writing A2 -->
+        <div class="glass-card rounded-2xl p-5 flex items-center gap-4 interactive-scale border-l-4 border-skill-writing">
+          <div class="w-12 h-12 shrink-0 rounded-full bg-skill-writing/10 text-skill-writing flex items-center justify-center">
+            <span class="material-symbols-outlined" data-weight="fill">edit</span>
+          </div>
+          <div class="flex-1 min-w-0">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-label-caps text-label-caps uppercase text-on-surface-variant">Writing</span>
+              <span class="font-headline-md text-headline-md text-skill-writing">A2</span>
+            </div>
+            <p class="text-body-sm font-body-sm text-on-surface-variant">Short texts — room to grow.</p>
+          </div>
+        </div>
+        <!-- Speaking A2 -->
+        <div class="glass-card rounded-2xl p-5 flex items-center gap-4 interactive-scale border-l-4 border-skill-speaking">
+          <div class="w-12 h-12 shrink-0 rounded-full bg-skill-speaking/10 text-skill-speaking flex items-center justify-center">
+            <span class="material-symbols-outlined" data-weight="fill">mic</span>
+          </div>
+          <div class="flex-1 min-w-0">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-label-caps text-label-caps uppercase text-on-surface-variant">Speaking</span>
+              <span class="font-headline-md text-headline-md text-skill-speaking">A2</span>
+            </div>
+            <p class="text-body-sm font-body-sm text-on-surface-variant">Simple exchanges — we'll build it.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Target line -->
+      <div class="glass-card rounded-2xl p-5 flex items-center justify-center gap-3 bg-primary-container/10">
+        <span class="material-symbols-outlined text-primary" data-weight="fill">flag</span>
+        <span class="font-title-sm text-title-sm text-on-surface">Target: <span class="text-primary">IELTS 6.5</span></span>
+      </div>
+
+      <!-- Reassuring copy -->
+      <p class="text-center font-body-md text-body-md text-on-surface-variant max-w-xl mx-auto">
+        <span class="material-symbols-outlined text-skill-reading align-middle mr-1 text-[20px]" data-weight="fill">auto_awesome</span>
+        We've pre-filled your first plan so you can start right away.
+      </p>
+
+      <!-- Primary button -->
+      <div class="flex justify-center">
+        <a href="03-learner-dashboard.html" class="bg-primary text-on-primary font-headline-md text-headline-md py-4 px-8 rounded-full btn-pop flex items-center gap-2 hover:bg-on-primary-fixed-variant transition-colors w-full sm:w-auto justify-center">
+          Go to my plan
+          <span class="material-symbols-outlined">arrow_forward</span>
+        </a>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- Tiny footer -->
+  <p class="text-center text-label-caps font-label-caps text-on-surface-variant mt-6">
+    © 2024 LinguaLoop · Empowering learners worldwide
+  </p>
+</main>
+
+<script>
+  // ---- Placement test state machine: STATE 1 (test) -> STATE 2 (results) ----
+  (function () {
+    var TOTAL = 8;
+    var current = 1;
+
+    var stateTest = document.getElementById('state-test');
+    var stateResults = document.getElementById('state-results');
+    var qCurrent = document.getElementById('q-current');
+    var dots = document.querySelectorAll('#progress-dots span');
+    var btnNext = document.getElementById('btn-next');
+    var btnSkip = document.getElementById('btn-skip');
+    var btnFinish = document.getElementById('btn-finish');
+
+    function refreshDots() {
+      dots.forEach(function (dot, i) {
+        var qNum = i + 1;
+        dot.className = (qNum === current)
+          ? 'w-8 h-2 rounded-full bg-primary-container transition-all'      // active
+          : (qNum < current)
+            ? 'w-2 h-2 rounded-full bg-primary transition-all'              // done
+            : 'w-2 h-2 rounded-full bg-outline-variant transition-all';    // upcoming
+      });
+    }
+
+    function showResults() {
+      stateTest.classList.add('hidden');
+      stateResults.classList.remove('hidden');
+      stateResults.classList.add('flex', 'animate-fadein');
+      // Scroll the results into view (reduced-motion handled in CSS)
+      try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) { window.scrollTo(0, 0); }
+    }
+
+    function advance() {
+      if (current >= TOTAL) {
+        showResults();
+        return;
+      }
+      current += 1;
+      qCurrent.textContent = current;
+      refreshDots();
+      // Reset selected answer for the next "question"
+      var checked = document.querySelector('input[name="q-answer"]:checked');
+      if (checked) checked.checked = false;
+      if (current >= TOTAL) {
+        btnNext.querySelector('span').textContent = 'check';
+        btnNext.childNodes[0].nodeValue = 'See my results ';
+      }
+    }
+
+    if (btnNext) btnNext.addEventListener('click', advance);
+    if (btnSkip) btnSkip.addEventListener('click', advance);
+    if (btnFinish) btnFinish.addEventListener('click', showResults);
+
+    refreshDots();
+  })();
+
+  // Touch state for interactive scale on mobile
+  document.querySelectorAll('.interactive-scale').forEach(function (el) {
+    el.addEventListener('touchstart', function () { el.classList.add('scale-98'); }, { passive: true });
+    el.addEventListener('touchend', function () { el.classList.remove('scale-98'); }, { passive: true });
+  });
+</script>
+
+<script src="lingualoop.js"></script>
+</body>
+</html>

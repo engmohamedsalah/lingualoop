@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LinguaLoop — Practice Modes</title>
+<!--
+  LinguaLoop — Practice Modes (06)
+  Theme: "Vibrant Scholastic" from stitch.withgoogle.com
+  Standalone HTML · inline Tailwind config copied from _head.html
+-->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+<script>
+tailwind.config = {
+  darkMode: "class",
+  theme: { extend: {
+    colors: {
+      "on-tertiary-fixed-variant": "#004e60","error": "#ba1a1a","primary": "#ab3500",
+      "surface-tint": "#ab3500","tertiary-fixed": "#b5ebff","on-secondary": "#ffffff",
+      "skill-listening": "#4CC9F0","secondary": "#8429c8","surface-bright": "#fff8f6",
+      "skill-reading": "#4361EE","on-secondary-container": "#fffbff","on-tertiary-fixed": "#001f28",
+      "surface-container-low": "#fff1ed","surface-container-highest": "#f7ddd5",
+      "skill-writing": "#FB8B24","outline": "#8d7168","skill-speaking": "#B5179E",
+      "on-surface-variant": "#594139","tertiary": "#00677e","background-canvas": "#F8F9FA",
+      "on-tertiary-container": "#003744","on-error-container": "#93000a","on-error": "#ffffff",
+      "on-primary": "#ffffff","surface-container-lowest": "#ffffff","error-container": "#ffdad6",
+      "inverse-surface": "#3c2d28","background": "#fff8f6","secondary-container": "#9e49e3",
+      "tertiary-fixed-dim": "#59d5fb","primary-container": "#ff6b35","surface": "#fff8f6",
+      "primary-fixed-dim": "#ffb59d","on-surface": "#261814","glass-surface": "rgba(255,255,255,0.7)",
+      "on-secondary-fixed-variant": "#6b00af","secondary-fixed-dim": "#e0b6ff",
+      "on-primary-container": "#5f1900","surface-container": "#ffe9e3","tertiary-container": "#00a7cb",
+      "inverse-primary": "#ffb59d","surface-container-high": "#fde3db","inverse-on-surface": "#ffede8",
+      "surface-dim": "#eed5cd","on-secondary-fixed": "#2e004e","on-primary-fixed-variant": "#832600",
+      "surface-variant": "#f7ddd5","on-tertiary": "#ffffff","primary-fixed": "#ffdbd0",
+      "on-primary-fixed": "#390c00","secondary-fixed": "#f2daff","outline-variant": "#e1bfb5",
+      "on-background": "#261814","skill-grammar": "#7C3AED","skill-grammar-bg": "#F3EBFF"
+    },
+    borderRadius: { DEFAULT:"0.25rem", lg:"0.5rem", xl:"0.75rem", full:"9999px" },
+    spacing: { "section-padding":"32px","unit":"4px","container-margin":"24px","bento-gap":"12px","gutter":"16px" },
+    fontFamily: {
+      "headline-md":["Lexend","sans-serif"],"display-lg":["Lexend","sans-serif"],
+      "label-caps":["Inter","sans-serif"],"body-sm":["Inter","sans-serif"],
+      "title-sm":["Lexend","sans-serif"],"body-md":["Inter","sans-serif"]
+    },
+    fontSize: {
+      "headline-md":["24px",{lineHeight:"32px",fontWeight:"600"}],
+      "display-lg":["48px",{lineHeight:"56px",letterSpacing:"-0.02em",fontWeight:"700"}],
+      "label-caps":["12px",{lineHeight:"16px",letterSpacing:"0.05em",fontWeight:"700"}],
+      "body-sm":["14px",{lineHeight:"20px",fontWeight:"400"}],
+      "title-sm":["18px",{lineHeight:"24px",fontWeight:"600"}],
+      "body-md":["16px",{lineHeight:"24px",fontWeight:"400"}]
+    }
+  }}
+}
+</script>
+<style>
+.glass-card{background-color:rgba(255,255,255,0.7);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,0.4);box-shadow:0 4px 6px -1px rgba(251,139,36,0.15),0 2px 4px -1px rgba(251,139,36,0.1)}
+.glass-nav{background-color:rgba(255,255,255,0.7);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,0.4)}
+.blur-blob{position:fixed;filter:blur(80px);z-index:0;opacity:0.5;border-radius:9999px}
+.material-symbols-outlined{font-variation-settings:'FILL' 0,'wght' 400,'GRAD' 0,'opsz' 24}
+body{background-color:#fff8f6;background-image:radial-gradient(circle at 15% 50%,rgba(255,107,53,0.08),transparent 25%),radial-gradient(circle at 85% 30%,rgba(67,97,238,0.08),transparent 25%),radial-gradient(circle at 50% 80%,rgba(181,23,158,0.06),transparent 25%);background-attachment:fixed}
+.bento-hover{transition:transform 0.2s cubic-bezier(0.4,0,0.2,1),box-shadow 0.2s cubic-bezier(0.4,0,0.2,1)}
+.bento-hover:hover{transform:translateY(-2px);box-shadow:0 8px 32px -12px rgba(171,53,0,0.1)}
+.mode-pill{transition:all 0.2s ease}
+.mode-pill:hover{transform:translateY(-1px)}
+</style>
+</head>
+<body class="text-on-surface font-body-md antialiased min-h-screen flex flex-col md:flex-row relative overflow-x-hidden">
+
+<!-- Blur blobs -->
+<div class="blur-blob bg-primary-container w-96 h-96 top-[-10%] left-[15%]"></div>
+<div class="blur-blob bg-skill-listening w-80 h-80 bottom-[5%] right-[-5%]"></div>
+<div class="blur-blob bg-skill-grammar w-72 h-72 top-[40%] left-[-10%] opacity-30"></div>
+
+<!-- Sidebar (Desktop) -->
+<nav class="hidden md:flex flex-col h-screen p-4 gap-1 bg-surface w-64 border-r border-outline-variant shadow-md shrink-0 sticky top-0 z-40 overflow-y-auto">
+  <div class="flex items-center justify-between px-2 py-6 mb-2">
+    <div class="flex items-center gap-3">
+      <div class="w-10 h-10 rounded-xl bg-primary-container/20 flex items-center justify-center border border-primary-container/30">
+        <span class="material-symbols-outlined text-primary text-2xl" data-weight="fill">school</span>
+      </div>
+      <div>
+        <h1 class="text-title-sm font-title-sm text-primary font-bold tracking-tight">LinguaLoop</h1>
+        <p class="text-label-caps font-label-caps text-on-surface-variant/80" data-ll-logosub>Your English Journey</p>
+      </div>
+    </div>
+    <a href="23-notifications.html" class="relative text-on-surface-variant hover:text-primary transition-colors" title="Notifications">
+      <span class="material-symbols-outlined">notifications</span>
+      <span class="absolute -top-1 -right-1 w-4 h-4 bg-error text-on-error text-[9px] font-bold rounded-full flex items-center justify-center">3</span>
+    </a>
+  </div>
+  <div class="flex flex-col gap-1 flex-grow">
+    <p class="text-label-caps font-label-caps text-on-surface-variant/60 px-4 pb-1">LEARN</p>
+    <a class="text-on-surface-variant flex items-center gap-3 px-4 py-2.5 hover:bg-surface-container-high rounded-xl hover:text-primary transition-colors" href="03-learner-dashboard.html"><span class="material-symbols-outlined">home</span><span class="text-label-caps font-label-caps">Home</span></a>
+    <a class="text-on-surface-variant flex items-center gap-3 px-4 py-2.5 hover:bg-surface-container-high rounded-xl hover:text-primary transition-colors" href="05-study-plan.html"><span class="material-symbols-outlined">menu_book</span><span class="text-label-caps font-label-caps">Study Plan</span></a>
+    <a class="bg-primary-container text-on-primary-container rounded-xl flex items-center gap-3 px-4 py-2.5 shadow-sm border border-primary-container/50 scale-[0.98]" href="06-practice-modes.html"><span class="material-symbols-outlined" data-weight="fill">school</span><span class="text-label-caps font-label-caps">Practice</span></a>
+    <a class="text-on-surface-variant flex items-center gap-3 px-4 py-2.5 hover:bg-surface-container-high rounded-xl hover:text-primary transition-colors" href="07-writing-feedback.html"><span class="material-symbols-outlined">edit_note</span><span class="text-label-caps font-label-caps">Writing</span></a>
+    <a class="text-on-surface-variant flex items-center gap-3 px-4 py-2.5 hover:bg-surface-container-high rounded-xl hover:text-primary transition-colors" href="08-speaking.html"><span class="material-symbols-outlined">mic</span><span class="text-label-caps font-label-caps">Speaking</span></a>
+    <a class="text-on-surface-variant flex items-center gap-3 px-4 py-2.5 hover:bg-surface-container-high rounded-xl hover:text-primary transition-colors" href="09-progress.html"><span class="material-symbols-outlined">leaderboard</span><span class="text-label-caps font-label-caps">Progress</span></a>
+
+    <p class="text-label-caps font-label-caps text-on-surface-variant/60 px-4 pb-1 pt-4">MY LESSONS</p>
+    <a class="text-on-surface-variant flex items-center gap-3 px-4 py-2.5 hover:bg-surface-container-high rounded-xl hover:text-primary transition-colors" href="20-my-lessons.html"><span class="material-symbols-outlined">auto_stories</span><span class="text-label-caps font-label-caps">My Lessons</span></a>
+    <a class="text-on-surface-variant flex items-center gap-3 px-4 py-2.5 hover:bg-surface-container-high rounded-xl hover:text-primary transition-colors" href="04-session-capture.html"><span class="material-symbols-outlined">add_circle</span><span class="text-label-caps font-label-caps">Add Lesson</span></a>
+    <a class="text-on-surface-variant flex items-center gap-3 px-4 py-2.5 hover:bg-surface-container-high rounded-xl hover:text-primary transition-colors" href="22-language-review.html"><span class="material-symbols-outlined">style</span><span class="text-label-caps font-label-caps">Review</span></a>
+  </div>
+  <a href="01-teacher-dashboard.html" class="flex items-center gap-2 px-4 py-2 mb-2 text-label-caps font-label-caps text-on-surface-variant hover:text-primary transition-colors">
+    <span class="material-symbols-outlined text-[18px]">sync_alt</span> Switch to Teacher view
+  </a>
+  <div class="flex items-center gap-3 px-4 py-3 bg-surface-container-lowest/50 rounded-xl border border-outline-variant/30" data-ll-profile>
+    <div class="w-8 h-8 rounded-full bg-tertiary-container flex items-center justify-center text-on-primary text-label-caps font-bold" data-ll-avatar>A</div>
+    <div>
+      <div class="text-body-sm font-bold text-on-surface" data-ll-name>Ahmed K.</div>
+      <div class="text-label-caps text-on-surface-variant" data-ll-sub>Learner · IELTS 6.5</div>
+    </div>
+  </div>
+</nav>
+
+<!-- TopAppBar (Mobile) -->
+<header class="fixed top-0 w-full z-50 flex justify-between items-center px-container-margin h-16 glass-nav border-b border-white/40 shadow-sm lg:hidden">
+  <h1 class="text-headline-md font-headline-md font-bold text-primary">LinguaLoop</h1>
+  <div class="flex gap-4 text-primary items-center">
+    <span class="material-symbols-outlined cursor-pointer">local_fire_department</span>
+    <span class="material-symbols-outlined cursor-pointer">notifications</span>
+    <div class="w-8 h-8 rounded-full bg-tertiary-container"></div>
+  </div>
+</header>
+
+<!-- Main Content -->
+<main class="flex-1 lg:ml-64 pt-20 lg:pt-8 px-container-margin pb-32 lg:pb-12 max-w-[1100px] mx-auto w-full relative z-10">
+
+  <!-- Breadcrumb / back -->
+  <div class="flex items-center gap-2 text-body-sm font-body-sm text-on-surface-variant mb-4">
+    <a href="05-study-plan.html" class="hover:text-primary transition-colors flex items-center gap-1">
+      <span class="material-symbols-outlined text-[18px]">arrow_back</span> Study Plan
+    </a>
+    <span class="text-outline-variant">/</span>
+    <span class="text-on-surface font-semibold">Practice</span>
+  </div>
+
+  <!-- Header -->
+  <header class="mb-6">
+    <div class="flex flex-wrap items-center gap-3 mb-2">
+      <h1 class="text-display-lg-mobile md:text-headline-md font-display-lg-mobile md:font-headline-md text-on-surface">Present perfect + since/for</h1>
+    </div>
+    <div class="flex flex-wrap items-center gap-2">
+      <span class="inline-flex items-center gap-1.5 bg-skill-grammar-bg text-skill-grammar text-label-caps font-label-caps font-bold px-3 py-1 rounded-full">
+        <span class="material-symbols-outlined text-[14px]">spellcheck</span> Grammar
+      </span>
+      <span class="inline-flex items-center gap-1.5 bg-surface-container-high text-on-surface text-label-caps font-label-caps font-bold px-3 py-1 rounded-full">
+        B1 · Intermediate
+      </span>
+      <span class="text-body-sm font-body-sm text-on-surface-variant ml-1">Item 1 of 3 · ~2 min</span>
+    </div>
+  </header>
+
+  <!-- Mode switcher pills -->
+  <div class="glass-card rounded-2xl p-4 mb-6">
+    <div class="flex items-center justify-between flex-wrap gap-3">
+      <div class="flex items-center gap-2">
+        <span class="material-symbols-outlined text-on-surface-variant text-[20px]">visibility</span>
+        <span class="text-label-caps font-label-caps text-on-surface-variant uppercase">See it your way</span>
+      </div>
+      <div class="flex flex-wrap gap-2" id="mode-switch">
+        <!-- Seeing -->
+        <button data-mode="visual" class="mode-pill flex items-center gap-2 px-4 py-2 rounded-full border border-outline-variant text-on-surface-variant hover:bg-surface-container-high transition-colors text-label-caps font-label-caps font-bold">
+          <span class="material-symbols-outlined text-[18px]">visibility</span> Seeing
+        </button>
+        <!-- Reading (active) -->
+        <button data-mode="reading" class="mode-pill flex items-center gap-2 px-4 py-2 rounded-full bg-primary-container text-on-primary border border-primary-container shadow-[0_4px_12px_-2px_rgba(255,107,53,0.4)] text-label-caps font-label-caps font-bold scale-[0.98]">
+          <span class="material-symbols-outlined text-[18px]" style="font-variation-settings:'FILL' 1;">menu_book</span> Reading
+        </button>
+        <!-- Hearing -->
+        <button data-mode="auditory" class="mode-pill flex items-center gap-2 px-4 py-2 rounded-full border border-outline-variant text-on-surface-variant hover:bg-surface-container-high transition-colors text-label-caps font-label-caps font-bold">
+          <span class="material-symbols-outlined text-[18px]">headphones</span> Hearing
+        </button>
+        <!-- Doing -->
+        <button data-mode="interactive" class="mode-pill flex items-center gap-2 px-4 py-2 rounded-full border border-outline-variant text-on-surface-variant hover:bg-surface-container-high transition-colors text-label-caps font-label-caps font-bold">
+          <span class="material-symbols-outlined text-[18px]">back_hand</span> Doing
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Content panels — one per learning mode (C1: 'see it your way') -->
+  <!-- READING panel (default) -->
+  <div data-panel="reading" class="glass-card rounded-2xl p-6 md:p-8 mb-6 bento-hover">
+    <div class="flex items-center gap-3 mb-5">
+      <div class="w-11 h-11 rounded-xl bg-skill-reading/10 text-skill-reading flex items-center justify-center">
+        <span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1;">menu_book</span>
+      </div>
+      <div>
+        <h2 class="text-title-sm font-title-sm text-on-surface">The Rule · Reading mode</h2>
+        <p class="text-body-sm font-body-sm text-on-surface-variant">How since &amp; for work with the present perfect</p>
+      </div>
+    </div>
+
+    <!-- Rule body -->
+    <div class="space-y-4 text-body-md font-body-md text-on-surface leading-relaxed">
+      <p>
+        The <strong>present perfect</strong> describes something that started in the past and
+        <span class="bg-skill-grammar-bg text-skill-grammar px-1.5 py-0.5 rounded font-semibold">continues to now</span>.
+        Use it with a time expression to say <em>how long</em>.
+      </p>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <!-- since -->
+        <div class="bg-surface-container-low rounded-xl p-4 border border-outline-variant/40">
+          <div class="flex items-center gap-2 mb-1">
+            <span class="material-symbols-outlined text-skill-grammar text-[20px]">flag</span>
+            <span class="font-headline-md font-bold text-skill-grammar">since</span>
+          </div>
+          <p class="text-body-sm font-body-sm text-on-surface-variant">A <strong class="text-on-surface">specific starting point</strong> in time — a point on the calendar.</p>
+          <p class="text-body-sm font-body-sm text-on-surface-variant mt-1 italic">since 2018 · since Monday · since I was ten</p>
+        </div>
+        <!-- for -->
+        <div class="bg-surface-container-low rounded-xl p-4 border border-outline-variant/40">
+          <div class="flex items-center gap-2 mb-1">
+            <span class="material-symbols-outlined text-skill-grammar text-[20px]">schedule</span>
+            <span class="font-headline-md font-bold text-skill-grammar">for</span>
+          </div>
+          <p class="text-body-sm font-body-sm text-on-surface-variant">A <strong class="text-on-surface">duration</strong> of time — a length, not a point.</p>
+          <p class="text-body-sm font-body-sm text-on-surface-variant mt-1 italic">for three years · for two hours · for a long time</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Example box -->
+    <div class="mt-6 bg-surface-container-lowest/60 border-l-4 border-skill-reading rounded-r-xl p-5">
+      <div class="flex items-center gap-2 mb-2">
+        <span class="material-symbols-outlined text-skill-reading text-[18px]">lightbulb</span>
+        <span class="text-label-caps font-label-caps text-skill-reading uppercase font-bold">Example</span>
+      </div>
+      <p class="text-body-md font-body-md text-on-surface leading-relaxed">
+        He has written stories
+        <mark class="bg-skill-grammar-bg text-skill-grammar px-1.5 py-0.5 rounded font-bold">since</mark>
+        he was a child.
+      </p>
+      <p class="text-body-sm font-body-sm text-on-surface-variant mt-2">
+        → <em>since</em> marks the start point (childhood). With <em>for</em> it becomes:
+        <span class="text-on-surface">"He has written stories <mark class="bg-skill-grammar-bg text-skill-grammar px-1.5 py-0.5 rounded font-bold">for</mark> many years."</span>
+      </p>
+    </div>
+  </div>
+
+  <!-- VISUAL panel (timeline diagram) -->
+  <div data-panel="visual" class="glass-card rounded-2xl p-6 md:p-8 mb-6 bento-hover hidden">
+    <div class="flex items-center gap-3 mb-5">
+      <div class="w-11 h-11 rounded-xl bg-skill-speaking/10 text-skill-speaking flex items-center justify-center">
+        <span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1;">timeline</span>
+      </div>
+      <div>
+        <h2 class="text-title-sm font-title-sm text-on-surface">The Timeline · Visual mode</h2>
+        <p class="text-body-sm font-body-sm text-on-surface-variant">See since &amp; for as points and spans on a line</p>
+      </div>
+    </div>
+    <div class="bg-surface-container-low rounded-xl p-6 border border-outline-variant/40">
+      <div class="relative h-24">
+        <div class="absolute left-0 right-0 top-1/2 h-1 bg-skill-reading rounded-full"></div>
+        <div class="absolute left-[15%] top-1/2 -translate-y-1/2 w-4 h-4 rounded-full bg-skill-grammar border-2 border-white shadow"></div>
+        <div class="absolute left-[15%] top-[calc(50%+16px)] text-label-caps font-label-caps text-skill-grammar">since childhood</div>
+        <div class="absolute right-[5%] top-1/2 -translate-y-1/2 flex items-center gap-1 text-skill-reading"><span class="material-symbols-outlined">arrow_forward</span><span class="text-label-caps font-label-caps">now</span></div>
+        <div class="absolute left-[15%] right-[10%] top-[calc(50%-26px)] text-center text-label-caps font-label-caps text-on-surface-variant">↔ for many years (the whole span)</div>
+      </div>
+    </div>
+    <p class="text-body-sm font-body-sm text-on-surface-variant mt-4"><strong class="text-skill-grammar">since</strong> = the dot (a start point) · <strong class="text-skill-grammar">for</strong> = the whole arrow (a duration).</p>
+  </div>
+
+  <!-- AUDITORY panel (audio explanation) -->
+  <div data-panel="auditory" class="glass-card rounded-2xl p-6 md:p-8 mb-6 bento-hover hidden">
+    <div class="flex items-center gap-3 mb-5">
+      <div class="w-11 h-11 rounded-xl bg-skill-listening/10 text-skill-listening flex items-center justify-center">
+        <span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1;">headphones</span>
+      </div>
+      <div>
+        <h2 class="text-title-sm font-title-sm text-on-surface">Hear it · Auditory mode</h2>
+        <p class="text-body-sm font-body-sm text-on-surface-variant">Listen to the rule, then the example aloud</p>
+      </div>
+    </div>
+    <div class="bg-surface-container-low rounded-xl p-5 border border-outline-variant/40 flex items-center gap-4">
+      <button class="w-14 h-14 rounded-full bg-skill-listening text-white flex items-center justify-center shadow-[0_4px_0_0_#3a9cbf] active:translate-y-[4px] active:shadow-none transition-all shrink-0"><span class="material-symbols-outlined text-[28px]" style="font-variation-settings:'FILL' 1;">play_arrow</span></button>
+      <div class="flex-1">
+        <div class="flex items-center gap-1 h-8">
+          <span class="w-1 bg-skill-listening rounded-full" style="height:40%"></span><span class="w-1 bg-skill-listening rounded-full" style="height:70%"></span><span class="w-1 bg-skill-listening rounded-full" style="height:100%"></span><span class="w-1 bg-skill-listening rounded-full" style="height:55%"></span><span class="w-1 bg-skill-listening rounded-full" style="height:80%"></span><span class="w-1 bg-skill-listening/40 rounded-full" style="height:30%"></span><span class="w-1 bg-skill-listening/40 rounded-full" style="height:60%"></span><span class="w-1 bg-skill-listening/40 rounded-full" style="height:45%"></span>
+        </div>
+        <p class="text-label-caps font-label-caps text-on-surface-variant mt-2">0:00 / 0:42 · "Present perfect with since and for…"</p>
+      </div>
+    </div>
+    <p class="text-body-md font-body-md text-on-surface mt-4 italic">"He has written stories <strong class="text-skill-grammar">since</strong> he was a child."</p>
+    <button class="mt-3 flex items-center gap-2 text-skill-listening text-label-caps font-label-caps font-bold"><span class="material-symbols-outlined text-[18px]">replay</span> Replay slowly</button>
+  </div>
+
+  <!-- INTERACTIVE panel (drag-to-build) -->
+  <div data-panel="interactive" class="glass-card rounded-2xl p-6 md:p-8 mb-6 bento-hover hidden">
+    <div class="flex items-center gap-3 mb-5">
+      <div class="w-11 h-11 rounded-xl bg-skill-writing/10 text-skill-writing flex items-center justify-center">
+        <span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1;">back_hand</span>
+      </div>
+      <div>
+        <h2 class="text-title-sm font-title-sm text-on-surface">Build it · Interactive mode</h2>
+        <p class="text-body-sm font-body-sm text-on-surface-variant">Tap the words to complete the sentence</p>
+      </div>
+    </div>
+    <div class="bg-surface-container-lowest/60 border border-outline-variant/40 rounded-xl p-5 mb-4">
+      <p class="text-body-md font-body-md text-on-surface leading-loose">He <span class="inline-block bg-skill-writing/15 text-skill-writing px-2 py-0.5 rounded font-semibold">has written</span> stories <span class="inline-block border-2 border-dashed border-skill-writing/50 text-on-surface-variant px-3 py-0.5 rounded">____</span> he was a child.</p>
+    </div>
+    <div class="flex flex-wrap gap-2">
+      <button class="px-4 py-2 rounded-full bg-skill-grammar/10 text-skill-grammar border border-skill-grammar/30 text-label-caps font-label-caps font-bold hover:bg-skill-grammar/20 transition-colors">since</button>
+      <button class="px-4 py-2 rounded-full bg-surface-container text-on-surface-variant border border-outline-variant text-label-caps font-label-caps font-bold hover:bg-surface-container-high transition-colors">for</button>
+      <button class="px-4 py-2 rounded-full bg-surface-container text-on-surface-variant border border-outline-variant text-label-caps font-label-caps font-bold hover:bg-surface-container-high transition-colors">during</button>
+      <button class="px-4 py-2 rounded-full bg-surface-container text-on-surface-variant border border-outline-variant text-label-caps font-label-caps font-bold hover:bg-surface-container-high transition-colors">ago</button>
+    </div>
+    <p class="text-label-caps font-label-caps text-skill-writing mt-3 flex items-center gap-1"><span class="material-symbols-outlined text-[16px]">lightbulb</span> Hint: the blank needs a start point.</p>
+  </div>
+
+  <script>
+  // C1 + C2: functional 'see it your way' mode switch, persisted via LinguaLoop.
+  (function(){
+    var sw = document.getElementById('mode-switch');
+    if(!sw) return;
+    var pills = sw.querySelectorAll('[data-mode]');
+    var panels = document.querySelectorAll('[data-panel]');
+    function activate(mode){
+      panels.forEach(function(p){ p.classList.toggle('hidden', p.getAttribute('data-panel') !== mode); });
+      pills.forEach(function(btn){
+        var on = btn.getAttribute('data-mode') === mode;
+        btn.classList.toggle('bg-primary-container', on);
+        btn.classList.toggle('text-on-primary', on);
+        btn.classList.toggle('border-primary-container', on);
+        btn.classList.toggle('scale-[0.98]', on);
+        btn.classList.toggle('text-on-surface-variant', !on);
+        btn.classList.toggle('border-outline-variant', !on);
+      });
+      try{ if(window.LinguaLoop){ var modes=LinguaLoop.getModes(); modes=[mode].concat(modes.filter(function(m){return m!==mode;})); LinguaLoop.setModes(modes);} }catch(e){}
+    }
+    pills.forEach(function(btn){ btn.addEventListener('click', function(){ activate(btn.getAttribute('data-mode')); }); });
+    // On load, lead with the learner's saved top mode (default reading).
+    try{
+      var saved = (window.LinguaLoop && LinguaLoop.getModes()[0]) || 'reading';
+      var valid = ['visual','reading','auditory','interactive'];
+      activate(valid.indexOf(saved)>-1 ? saved : 'reading');
+    }catch(e){ activate('reading'); }
+  })();
+  </script>
+
+  <!-- Try this as -->
+  <div class="glass-card rounded-2xl p-6 mb-6">
+    <div class="flex items-center gap-2 mb-4">
+      <span class="material-symbols-outlined text-primary text-[20px]">swap_horiz</span>
+      <h2 class="text-title-sm font-title-sm text-on-surface">Try this as</h2>
+      <span class="text-body-sm font-body-sm text-on-surface-variant">— same rule, a different sense</span>
+    </div>
+    <div class="flex flex-wrap gap-3">
+      <button class="mode-pill flex items-center gap-2 px-5 py-2.5 rounded-full bg-surface-container text-on-surface border border-outline-variant hover:border-skill-speaking hover:bg-skill-speaking/5 transition-colors">
+        <span class="material-symbols-outlined text-skill-speaking text-[18px]">timeline</span>
+        <span class="text-label-caps font-label-caps font-bold">Timeline</span>
+      </button>
+      <button class="mode-pill flex items-center gap-2 px-5 py-2.5 rounded-full bg-surface-container text-on-surface border border-outline-variant hover:border-skill-listening hover:bg-skill-listening/5 transition-colors">
+        <span class="material-symbols-outlined text-skill-listening text-[18px]">headphones</span>
+        <span class="text-label-caps font-label-caps font-bold">Hear it</span>
+      </button>
+      <button class="mode-pill flex items-center gap-2 px-5 py-2.5 rounded-full bg-surface-container text-on-surface border border-outline-variant hover:border-skill-writing hover:bg-skill-writing/5 transition-colors">
+        <span class="material-symbols-outlined text-skill-writing text-[18px]">build</span>
+        <span class="text-label-caps font-label-caps font-bold">Build one</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Action buttons -->
+  <div class="flex flex-col sm:flex-row gap-3 justify-between items-stretch sm:items-center">
+    <button class="flex items-center justify-center gap-2 px-6 py-3 rounded-full border border-outline-variant text-on-surface-variant hover:bg-surface-container-high transition-colors text-label-caps font-label-caps font-bold">
+      <span class="material-symbols-outlined text-[18px]">check</span> Got it
+    </button>
+    <div class="flex items-center gap-3">
+      <span class="text-body-sm font-body-sm text-on-surface-variant hidden sm:inline">2 exercises left</span>
+      <a href="07-writing-feedback.html" class="flex items-center gap-2 px-6 py-3 rounded-full bg-primary text-on-primary hover:bg-on-primary-fixed-variant transition-colors text-label-caps font-label-caps font-bold shadow-[0_4px_12px_-2px_rgba(171,53,0,0.3)]">
+        Practice <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+      </a>
+    </div>
+  </div>
+
+</main>
+
+<!-- Bottom Nav (Mobile) -->
+<nav class="lg:hidden fixed bottom-0 w-full bg-surface border-t border-outline-variant shadow-[0_-2px_10px_rgba(0,0,0,0.05)] z-50 px-2 py-3 flex justify-around items-center">
+  <a class="flex flex-col items-center gap-1 text-on-surface-variant p-2" href="03-learner-dashboard.html">
+    <span class="material-symbols-outlined">home</span><span class="text-[10px] font-label-caps font-bold">Home</span>
+  </a>
+  <a class="flex flex-col items-center gap-1 text-on-surface-variant p-2" href="05-study-plan.html">
+    <span class="material-symbols-outlined">menu_book</span><span class="text-[10px] font-label-caps font-bold">Study</span>
+  </a>
+  <a class="flex flex-col items-center gap-1 text-on-surface-variant p-2" href="20-my-lessons.html">
+    <span class="material-symbols-outlined">auto_stories</span><span class="text-[10px] font-label-caps font-bold">Lessons</span>
+  </a>
+  <a class="flex flex-col items-center gap-1 text-primary bg-primary-container/30 px-3 py-2 rounded-xl" href="22-language-review.html">
+    <span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1;">style</span><span class="text-[10px] font-label-caps font-bold">Review</span>
+  </a>
+  <a class="flex flex-col items-center gap-1 text-on-surface-variant p-2" href="09-progress.html">
+    <span class="material-symbols-outlined">leaderboard</span><span class="text-[10px] font-label-caps font-bold">Progress</span>
+  </a>
+</nav>
+
+<script src="lingualoop.js"></script>
+</body>
+</html>

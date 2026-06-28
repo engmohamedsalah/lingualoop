@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LinguaLoop — Onboarding</title>
+<!--
+  LinguaLoop — Onboarding (10)
+  Theme: "Vibrant Scholastic" from stitch.withgoogle.com
+  Standalone HTML · inline Tailwind config copied from _head.html
+  NO sidebar — pre-login setup centered card layout.
+-->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+<script>
+tailwind.config = {
+  darkMode: "class",
+  theme: { extend: {
+    colors: {
+      "on-tertiary-fixed-variant": "#004e60","error": "#ba1a1a","primary": "#ab3500",
+      "surface-tint": "#ab3500","tertiary-fixed": "#b5ebff","on-secondary": "#ffffff",
+      "skill-listening": "#4CC9F0","secondary": "#8429c8","surface-bright": "#fff8f6",
+      "skill-reading": "#4361EE","on-secondary-container": "#fffbff","on-tertiary-fixed": "#001f28",
+      "surface-container-low": "#fff1ed","surface-container-highest": "#f7ddd5",
+      "skill-writing": "#FB8B24","outline": "#8d7168","skill-speaking": "#B5179E",
+      "on-surface-variant": "#594139","tertiary": "#00677e","background-canvas": "#F8F9FA",
+      "on-tertiary-container": "#003744","on-error-container": "#93000a","on-error": "#ffffff",
+      "on-primary": "#ffffff","surface-container-lowest": "#ffffff","error-container": "#ffdad6",
+      "inverse-surface": "#3c2d28","background": "#fff8f6","secondary-container": "#9e49e3",
+      "tertiary-fixed-dim": "#59d5fb","primary-container": "#ff6b35","surface": "#fff8f6",
+      "primary-fixed-dim": "#ffb59d","on-surface": "#261814","glass-surface": "rgba(255,255,255,0.7)",
+      "on-secondary-fixed-variant": "#6b00af","secondary-fixed-dim": "#e0b6ff",
+      "on-primary-container": "#5f1900","surface-container": "#ffe9e3","tertiary-container": "#00a7cb",
+      "inverse-primary": "#ffb59d","surface-container-high": "#fde3db","inverse-on-surface": "#ffede8",
+      "surface-dim": "#eed5cd","on-secondary-fixed": "#2e004e","on-primary-fixed-variant": "#832600",
+      "surface-variant": "#f7ddd5","on-tertiary": "#ffffff","primary-fixed": "#ffdbd0",
+      "on-primary-fixed": "#390c00","secondary-fixed": "#f2daff","outline-variant": "#e1bfb5",
+      "on-background": "#261814"
+    },
+    borderRadius: { DEFAULT:"0.25rem", lg:"0.5rem", xl:"0.75rem", full:"9999px", "3xl":"1.5rem", "4xl":"2rem" },
+    spacing: { "section-padding":"32px","unit":"4px","container-margin":"24px","bento-gap":"12px","gutter":"16px" },
+    fontFamily: {
+      "headline-md":["Lexend","sans-serif"],"display-lg":["Lexend","sans-serif"],
+      "label-caps":["Inter","sans-serif"],"body-sm":["Inter","sans-serif"],
+      "display-lg-mobile":["Lexend","sans-serif"],"title-sm":["Lexend","sans-serif"],
+      "body-md":["Inter","sans-serif"]
+    },
+    fontSize: {
+      "headline-md":["24px",{lineHeight:"32px",fontWeight:"600"}],
+      "display-lg":["48px",{lineHeight:"56px",letterSpacing:"-0.02em",fontWeight:"700"}],
+      "label-caps":["12px",{lineHeight:"16px",letterSpacing:"0.05em",fontWeight:"700"}],
+      "body-sm":["14px",{lineHeight:"20px",fontWeight:"400"}],
+      "display-lg-mobile":["32px",{lineHeight:"40px",letterSpacing:"-0.01em",fontWeight:"700"}],
+      "title-sm":["18px",{lineHeight:"24px",fontWeight:"600"}],
+      "body-md":["16px",{lineHeight:"24px",fontWeight:"400"}]
+    }
+  }}
+}
+</script>
+<style>
+.glass-card{background-color:rgba(255,255,255,0.7);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,0.4);box-shadow:0 8px 32px 0 rgba(171,53,0,0.05)}
+.material-symbols-outlined{font-variation-settings:'FILL' 0,'wght' 400,'GRAD' 0,'opsz' 24}
+.material-symbols-outlined[data-weight="fill"]{font-variation-settings:'FILL' 1,'wght' 400,'GRAD' 0,'opsz' 24}
+body{background-color:#fff8f6;background-image:radial-gradient(circle at 15% 50%,rgba(255,107,53,0.12),transparent 45%),radial-gradient(circle at 85% 30%,rgba(76,201,240,0.10),transparent 45%),radial-gradient(circle at 50% 80%,rgba(181,23,158,0.08),transparent 45%);background-attachment:fixed;min-height:100vh}
+.interactive-scale{transition:transform 0.2s cubic-bezier(0.34,1.56,0.64,1),box-shadow 0.2s ease}
+.interactive-scale:active{transform:scale(0.98)}
+@media (hover:hover){.interactive-scale:hover{transform:translateY(-2px);box-shadow:0 12px 40px 0 rgba(171,53,0,0.08)}}
+@keyframes float{0%{transform:translateY(0)}50%{transform:translateY(-10px)}100%{transform:translateY(0)}}
+.animate-float{animation:float 6s ease-in-out infinite}
+.animation-delay-2000{animation-delay:2s}
+.animation-delay-4000{animation-delay:4s}
+</style>
+</head>
+<body class="text-on-surface antialiased overflow-x-hidden selection:bg-primary-container selection:text-on-primary-container">
+
+<!-- Decorative blur blobs -->
+<div class="fixed inset-0 pointer-events-none overflow-hidden -z-10">
+  <div class="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] rounded-full bg-primary-container/25 blur-[100px] animate-float"></div>
+  <div class="absolute top-[20%] right-[-5%] w-[30%] h-[30%] rounded-full bg-skill-listening/25 blur-[80px] animate-float animation-delay-2000"></div>
+  <div class="absolute bottom-[-10%] left-[20%] w-[50%] h-[50%] rounded-full bg-skill-speaking/15 blur-[120px] animate-float animation-delay-4000"></div>
+</div>
+
+<!-- Main container — centered card, NO sidebar -->
+<main class="min-h-screen flex flex-col items-center justify-center p-container-margin md:py-16">
+  <div class="w-full max-w-3xl glass-card rounded-4xl p-8 md:p-12 relative overflow-hidden flex flex-col gap-8">
+
+    <!-- Brand mark -->
+    <div class="flex items-center justify-center gap-3 mb-2">
+      <div class="w-12 h-12 rounded-full bg-primary-container flex items-center justify-center text-2xl shadow-[0_4px_16px_-4px_rgba(255,107,53,0.4)]">🎈</div>
+      <span class="text-title-sm font-headline-md font-bold text-primary">LinguaLoop</span>
+    </div>
+
+    <!-- Header -->
+    <div class="text-center space-y-4">
+      <h1 class="font-display-lg-mobile text-display-lg-mobile md:font-display-lg md:text-display-lg text-primary leading-tight">
+        Let's set up how LinguaLoop feels for you
+      </h1>
+      <p class="font-body-md text-body-md text-on-surface-variant max-w-xl mx-auto">
+        You can change all of this anytime in Settings.
+      </p>
+    </div>
+
+    <!-- Progress dots -->
+    <div class="flex items-center justify-center gap-2">
+      <span class="w-8 h-2 rounded-full bg-primary-container transition-all"></span>
+      <span class="w-2 h-2 rounded-full bg-outline-variant"></span>
+      <span class="w-2 h-2 rounded-full bg-outline-variant"></span>
+      <span class="w-2 h-2 rounded-full bg-outline-variant"></span>
+      <span class="text-label-caps font-label-caps text-on-surface-variant ml-3">Step 1 of 4 · Preferences</span>
+    </div>
+
+    <!-- Bento Grid: Learning Styles -->
+    <div class="space-y-4">
+      <h2 class="font-title-sm text-title-sm text-on-surface">How do you like to learn?</h2>
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-bento-gap">
+        <!-- Seeing -->
+        <label class="cursor-pointer group relative">
+          <input checked class="peer sr-only" name="learning_style" type="checkbox" value="visual"/>
+          <div class="glass-card rounded-2xl p-4 flex flex-col items-center justify-center gap-3 h-32 interactive-scale peer-checked:border-skill-speaking peer-checked:bg-skill-speaking/10 transition-colors">
+            <div class="w-12 h-12 rounded-full bg-skill-speaking/10 text-skill-speaking flex items-center justify-center group-hover:bg-skill-speaking/20 transition-colors">
+              <span class="material-symbols-outlined" data-weight="fill">visibility</span>
+            </div>
+            <span class="font-label-caps text-label-caps text-on-surface uppercase text-center">Seeing</span>
+            <div class="absolute top-2 right-2 opacity-0 peer-checked:opacity-100 transition-opacity text-skill-speaking">
+              <span class="material-symbols-outlined text-sm" data-weight="fill">check_circle</span>
+            </div>
+          </div>
+        </label>
+        <!-- Reading -->
+        <label class="cursor-pointer group relative">
+          <input checked class="peer sr-only" name="learning_style" type="checkbox" value="reading"/>
+          <div class="glass-card rounded-2xl p-4 flex flex-col items-center justify-center gap-3 h-32 interactive-scale peer-checked:border-skill-reading peer-checked:bg-skill-reading/10 transition-colors">
+            <div class="w-12 h-12 rounded-full bg-skill-reading/10 text-skill-reading flex items-center justify-center group-hover:bg-skill-reading/20 transition-colors">
+              <span class="material-symbols-outlined" data-weight="fill">menu_book</span>
+            </div>
+            <span class="font-label-caps text-label-caps text-on-surface uppercase text-center">Reading</span>
+            <div class="absolute top-2 right-2 opacity-0 peer-checked:opacity-100 transition-opacity text-skill-reading">
+              <span class="material-symbols-outlined text-sm" data-weight="fill">check_circle</span>
+            </div>
+          </div>
+        </label>
+        <!-- Hearing -->
+        <label class="cursor-pointer group relative">
+          <input class="peer sr-only" name="learning_style" type="checkbox" value="auditory"/>
+          <div class="glass-card rounded-2xl p-4 flex flex-col items-center justify-center gap-3 h-32 interactive-scale peer-checked:border-skill-listening peer-checked:bg-skill-listening/10 transition-colors">
+            <div class="w-12 h-12 rounded-full bg-skill-listening/10 text-skill-listening flex items-center justify-center group-hover:bg-skill-listening/20 transition-colors">
+              <span class="material-symbols-outlined" data-weight="fill">headphones</span>
+            </div>
+            <span class="font-label-caps text-label-caps text-on-surface uppercase text-center">Hearing</span>
+            <div class="absolute top-2 right-2 opacity-0 peer-checked:opacity-100 transition-opacity text-skill-listening">
+              <span class="material-symbols-outlined text-sm" data-weight="fill">check_circle</span>
+            </div>
+          </div>
+        </label>
+        <!-- Doing -->
+        <label class="cursor-pointer group relative">
+          <input class="peer sr-only" name="learning_style" type="checkbox" value="interactive"/>
+          <div class="glass-card rounded-2xl p-4 flex flex-col items-center justify-center gap-3 h-32 interactive-scale peer-checked:border-skill-writing peer-checked:bg-skill-writing/10 transition-colors">
+            <div class="w-12 h-12 rounded-full bg-skill-writing/10 text-skill-writing flex items-center justify-center group-hover:bg-skill-writing/20 transition-colors">
+              <span class="material-symbols-outlined" data-weight="fill">back_hand</span>
+            </div>
+            <span class="font-label-caps text-label-caps text-on-surface uppercase text-center">Doing</span>
+            <div class="absolute top-2 right-2 opacity-0 peer-checked:opacity-100 transition-opacity text-skill-writing">
+              <span class="material-symbols-outlined text-sm" data-weight="fill">check_circle</span>
+            </div>
+          </div>
+        </label>
+      </div>
+      <p class="text-body-sm font-body-sm text-on-surface-variant">Pick as many as you like — we'll show every concept in each style you choose.</p>
+    </div>
+
+    <!-- Two-column settings: Vibe & Mascot -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+      <!-- Vibe segmented control -->
+      <div class="space-y-4">
+        <div class="flex items-center justify-between">
+          <h2 class="font-title-sm text-title-sm text-on-surface">Interface Vibe</h2>
+          <span class="material-symbols-outlined text-on-surface-variant text-sm">info</span>
+        </div>
+        <div class="bg-surface-container-low rounded-xl p-1 flex">
+          <label class="flex-1 text-center cursor-pointer relative">
+            <input checked class="peer sr-only" name="vibe" type="radio" value="playful"/>
+            <div class="py-2 px-4 rounded-lg font-label-caps text-label-caps uppercase transition-colors peer-checked:bg-primary-container peer-checked:shadow-sm peer-checked:text-on-primary text-on-surface-variant">
+              Playful
+            </div>
+          </label>
+          <label class="flex-1 text-center cursor-pointer relative">
+            <input class="peer sr-only" name="vibe" type="radio" value="calm"/>
+            <div class="py-2 px-4 rounded-lg font-label-caps text-label-caps uppercase transition-colors peer-checked:bg-white peer-checked:shadow-sm peer-checked:text-tertiary text-on-surface-variant">
+              Calm
+            </div>
+          </label>
+          <label class="flex-1 text-center cursor-pointer relative">
+            <input class="peer sr-only" name="vibe" type="radio" value="focused"/>
+            <div class="py-2 px-4 rounded-lg font-label-caps text-label-caps uppercase transition-colors peer-checked:bg-white peer-checked:shadow-sm peer-checked:text-on-surface text-on-surface-variant">
+              Focused
+            </div>
+          </label>
+        </div>
+        <p class="text-body-sm font-body-sm text-on-surface-variant">Playful gives you warm colors, animations &amp; Loopie.</p>
+      </div>
+
+      <!-- Mascot toggle -->
+      <div class="space-y-4">
+        <div class="flex items-center justify-between">
+          <h2 class="font-title-sm text-title-sm text-on-surface">Loopie, the Mascot</h2>
+        </div>
+        <div class="glass-card rounded-xl p-4 flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center overflow-hidden">
+              <span class="material-symbols-outlined text-on-primary-container" data-weight="fill">smart_toy</span>
+            </div>
+            <div class="flex flex-col">
+              <span class="font-body-sm text-body-sm text-on-surface font-semibold">Cheerleader &amp; Guide</span>
+              <span class="text-label-caps font-label-caps text-on-surface-variant">Bubbles of encouragement</span>
+            </div>
+          </div>
+          <!-- Toggle Switch -->
+          <label class="relative inline-flex items-center cursor-pointer">
+            <input checked class="sr-only peer" type="checkbox"/>
+            <div class="w-11 h-6 bg-surface-variant peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border-surface-variant after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+          </label>
+        </div>
+        <p class="text-body-sm font-body-sm text-on-surface-variant">Turn off for a quieter, distraction-free experience.</p>
+      </div>
+    </div>
+
+    <!-- Continue button -->
+    <div class="pt-6 mt-2 border-t border-outline-variant/30 flex flex-col sm:flex-row justify-between items-center gap-4">
+      <a href="03-learner-dashboard.html" class="text-label-caps font-label-caps text-on-surface-variant hover:text-primary transition-colors flex items-center gap-1">
+        <span class="material-symbols-outlined text-[18px]">arrow_back</span> Skip for now
+      </a>
+      <a href="13-placement.html" id="ll-continue" class="bg-primary text-on-primary font-headline-md text-headline-md py-4 px-8 rounded-full interactive-scale shadow-[0_4px_12px_-2px_rgba(171,53,0,0.3)] flex items-center gap-2 hover:bg-on-primary-fixed-variant transition-colors w-full sm:w-auto justify-center">
+        Continue to placement
+        <span class="material-symbols-outlined">arrow_forward</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- Tiny footer -->
+  <p class="text-center text-label-caps font-label-caps text-on-surface-variant mt-6">
+    © 2024 LinguaLoop · Empowering learners worldwide
+  </p>
+</main>
+
+<script>
+  // Touch state for interactive scale on mobile
+  document.querySelectorAll('.interactive-scale').forEach(el => {
+    el.addEventListener('touchstart', () => el.classList.add('scale-98'), {passive: true});
+    el.addEventListener('touchend', () => el.classList.remove('scale-98'), {passive: true});
+  });
+</script>
+
+<script src="lingualoop.js"></script>
+<script>
+// C2: persist onboarding selections (modes + vibe + mascot) before continuing.
+(function(){
+  function collect(){
+    var modes=[]; document.querySelectorAll('input[name="learning_style"]:checked').forEach(function(i){modes.push(i.value);});
+    if(!modes.length) modes=['reading'];
+    var vibeEl=document.querySelector('input[name="vibe"]:checked');
+    var vibe=vibeEl?vibeEl.value:'playful';
+    var mascot=document.querySelector('input[type="checkbox"]:not([name])');
+    try{
+      if(window.LinguaLoop){ LinguaLoop.setModes(modes); LinguaLoop.setVibe(vibe); LinguaLoop.setMascot(mascot&&mascot.checked?'on':'off'); }
+    }catch(e){}
+  }
+  var go=document.getElementById('ll-continue');
+  if(go) go.addEventListener('click', collect);
+  // also save live so a refresh keeps state
+  document.querySelectorAll('input[name="learning_style"],input[name="vibe"]').forEach(function(i){ i.addEventListener('change', collect); });
+})();
+</script>
+</body>
+</html>

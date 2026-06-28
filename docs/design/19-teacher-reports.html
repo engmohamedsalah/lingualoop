@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>LinguaLoop — Reports</title>
+<!-- Tailwind CDN -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Material Symbols Outlined -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<!-- Google Fonts: Lexend + Inter -->
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700&family=Inter:wght@400;500;700&display=swap" rel="stylesheet"/>
+<script>
+tailwind.config = {
+  darkMode: "class",
+  theme: { extend: {
+    colors: {
+      "on-tertiary-fixed-variant": "#004e60","error": "#ba1a1a","primary": "#ab3500",
+      "surface-tint": "#ab3500","tertiary-fixed": "#b5ebff","on-secondary": "#ffffff",
+      "skill-listening": "#4CC9F0","secondary": "#8429c8","surface-bright": "#fff8f6",
+      "skill-reading": "#4361EE","on-secondary-container": "#fffbff","on-tertiary-fixed": "#001f28",
+      "surface-container-low": "#fff1ed","surface-container-highest": "#f7ddd5",
+      "skill-writing": "#FB8B24","outline": "#8d7168","skill-speaking": "#B5179E",
+      "on-surface-variant": "#594139","tertiary": "#00677e","background-canvas": "#F8F9FA",
+      "on-tertiary-container": "#003744","on-error-container": "#93000a","on-error": "#ffffff",
+      "on-primary": "#ffffff","surface-container-lowest": "#ffffff","error-container": "#ffdad6",
+      "inverse-surface": "#3c2d28","background": "#fff8f6","secondary-container": "#9e49e3",
+      "tertiary-fixed-dim": "#59d5fb","primary-container": "#ff6b35","surface": "#fff8f6",
+      "primary-fixed-dim": "#ffb59d","on-surface": "#261814","glass-surface": "rgba(255,255,255,0.7)",
+      "on-secondary-fixed-variant": "#6b00af","secondary-fixed-dim": "#e0b6ff",
+      "on-primary-container": "#5f1900","surface-container": "#ffe9e3","tertiary-container": "#00a7cb",
+      "inverse-primary": "#ffb59d","surface-container-high": "#fde3db","inverse-on-surface": "#ffede8",
+      "surface-dim": "#eed5cd","on-secondary-fixed": "#2e004e","on-primary-fixed-variant": "#832600",
+      "surface-variant": "#f7ddd5","on-tertiary": "#ffffff","primary-fixed": "#ffdbd0",
+      "on-primary-fixed": "#390c00","secondary-fixed": "#f2daff","outline-variant": "#e1bfb5",
+      "on-background": "#261814"
+    },
+    borderRadius: { DEFAULT:"0.25rem", lg:"0.5rem", xl:"0.75rem", full:"9999px" },
+    spacing: { "section-padding":"32px","unit":"4px","container-margin":"24px","bento-gap":"12px","gutter":"16px" },
+    fontFamily: {
+      "headline-md":["Lexend","sans-serif"],"display-lg":["Lexend","sans-serif"],
+      "label-caps":["Inter","sans-serif"],"body-sm":["Inter","sans-serif"],
+      "title-sm":["Lexend","sans-serif"],"body-md":["Inter","sans-serif"]
+    },
+    fontSize: {
+      "headline-md":["24px",{lineHeight:"32px",fontWeight:"600"}],
+      "display-lg":["48px",{lineHeight:"56px",letterSpacing:"-0.02em",fontWeight:"700"}],
+      "label-caps":["12px",{lineHeight:"16px",letterSpacing:"0.05em",fontWeight:"700"}],
+      "body-sm":["14px",{lineHeight:"20px",fontWeight:"400"}],
+      "title-sm":["18px",{lineHeight:"24px",fontWeight:"600"}],
+      "body-md":["16px",{lineHeight:"24px",fontWeight:"400"}]
+    }
+  }}
+}
+</script>
+<style>
+.material-symbols-outlined{font-variation-settings:'FILL' 0,'wght' 400,'GRAD' 0,'opsz' 24}
+.material-symbols-outlined[data-weight="fill"]{font-variation-settings:'FILL' 1,'wght' 400,'GRAD' 0,'opsz' 24}
+body{background-color:#fff8f6;background-image:radial-gradient(circle at 15% 50%, rgba(255,107,53,0.08), transparent 25%),radial-gradient(circle at 85% 30%, rgba(67,97,238,0.08), transparent 25%);background-attachment:fixed}
+.glass-card{background-color:rgba(255,255,255,0.7);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,0.4);box-shadow:0 4px 6px -1px rgba(251,139,36,0.15),0 2px 4px -1px rgba(251,139,36,0.1)}
+.blur-blob{position:absolute;border-radius:9999px;filter:blur(80px);z-index:0;pointer-events:none}
+.bento-hover{transition:transform 0.2s cubic-bezier(0.4,0,0.2,1),box-shadow 0.2s cubic-bezier(0.4,0,0.2,1)}
+.bento-hover:hover{transform:translateY(-2px);box-shadow:0 8px 32px -12px rgba(171,53,0,0.1)}
+.spark-bar{transition:height 0.4s cubic-bezier(0.4,0,0.2,1)}
+.heat-cell{transition:transform 0.15s ease}
+.heat-cell:hover{transform:scale(1.18)}
+.range-btn.active{background-color:#ff6b35;color:#5f1900;box-shadow:0 2px 0 0 #832600}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:0.001ms!important;transition-duration:0.001ms!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+<body data-role="teacher" class="text-on-background font-body-md min-h-screen flex antialiased">
+<!-- ===========================================================
+  LinguaLoop — TEACHER APP sidebar fragment (teacher-only nav)
+  =========================================================== -->
+<!-- Mobile Top App Bar -->
+<header class="md:hidden glass-card fixed top-0 w-full z-50 flex justify-between items-center px-container-margin h-16 border-b border-outline-variant/30">
+  <div class="flex items-center gap-3">
+    <span class="material-symbols-outlined text-primary text-[28px]" data-weight="fill">school</span>
+    <span class="text-title-sm font-title-sm font-bold text-primary">LinguaLoop</span>
+    <span class="text-[10px] uppercase tracking-wider bg-primary-container/20 text-primary px-2 py-0.5 rounded-full font-bold">Teacher</span>
+  </div>
+  <span class="material-symbols-outlined text-on-surface-variant">menu</span>
+</header>
+<!-- SideNavBar (teacher-only) -->
+<nav class="hidden md:flex flex-col h-screen p-4 gap-1 bg-surface w-64 border-r border-outline-variant shadow-md shrink-0 sticky top-0 z-40 overflow-y-auto">
+  <div class="flex items-center gap-3 px-2 py-6 mb-2">
+    <div class="w-10 h-10 rounded-xl bg-primary-container/20 flex items-center justify-center border border-primary-container/30">
+      <span class="material-symbols-outlined text-primary text-2xl" data-weight="fill">school</span>
+    </div>
+    <div>
+      <h1 class="text-title-sm font-title-sm text-primary font-bold tracking-tight">LinguaLoop</h1>
+      <p class="text-label-caps font-label-caps text-on-surface-variant/80" data-ll-logosub>Teacher Portal</p>
+    </div>
+  </div>
+
+  <div class="flex flex-col gap-1 flex-grow">
+    <p class="text-label-caps font-label-caps text-on-surface-variant/60 px-4 pb-1">WORKSPACE</p>
+    <a class="text-on-surface-variant flex items-center gap-3 px-4 py-2.5 hover:bg-surface-container-high rounded-xl hover:text-primary transition-colors" href="01-teacher-dashboard.html"><span class="material-symbols-outlined">dashboard</span><span class="text-label-caps font-label-caps">Dashboard</span></a>
+    <a class="text-on-surface-variant flex items-center gap-3 px-4 py-2.5 hover:bg-surface-container-high rounded-xl hover:text-primary transition-colors" href="14-teacher-students.html"><span class="material-symbols-outlined">groups</span><span class="text-label-caps font-label-caps">Students</span></a>
+    <a class="text-on-surface-variant flex items-center gap-3 px-4 py-2.5 hover:bg-surface-container-high rounded-xl hover:text-primary transition-colors" href="18-teacher-assignments.html"><span class="material-symbols-outlined">assignment</span><span class="text-label-caps font-label-caps">Assignments</span></a>
+    <a class="bg-primary-container text-on-primary-container rounded-xl flex items-center gap-3 px-4 py-2.5 shadow-sm border border-primary-container/50 scale-[0.98]" href="19-teacher-reports.html"><span class="material-symbols-outlined" data-weight="fill">monitoring</span><span class="text-label-caps font-label-caps">Reports</span></a>
+
+    <p class="text-label-caps font-label-caps text-on-surface-variant/60 px-4 pb-1 pt-4">ENGAGE</p>
+    <a class="text-on-surface-variant flex items-center gap-3 px-4 py-2.5 hover:bg-surface-container-high rounded-xl hover:text-primary transition-colors" href="15-teacher-messages.html"><span class="material-symbols-outlined">forum</span><span class="text-label-caps font-label-caps">Messages</span><span class="ml-auto text-[10px] bg-error text-on-error px-1.5 py-0.5 rounded-full font-bold">3</span></a>
+    <a class="text-on-surface-variant flex items-center gap-3 px-4 py-2.5 hover:bg-surface-container-high rounded-xl hover:text-primary transition-colors" href="16-teacher-leaderboard.html"><span class="material-symbols-outlined">trophy</span><span class="text-label-caps font-label-caps">Leaderboard</span></a>
+    <a class="text-on-surface-variant flex items-center gap-3 px-4 py-2.5 hover:bg-surface-container-high rounded-xl hover:text-primary transition-colors" href="17-teacher-challenges.html"><span class="material-symbols-outlined">exercise</span><span class="text-label-caps font-label-caps">Challenges</span></a>
+
+    <p class="text-label-caps font-label-caps text-on-surface-variant/60 px-4 pb-1 pt-4">TOOLS</p>
+    <a class="text-on-surface-variant flex items-center gap-3 px-4 py-2.5 hover:bg-surface-container-high rounded-xl hover:text-primary transition-colors" href="02-teacher-add-notes.html"><span class="material-symbols-outlined">edit_note</span><span class="text-label-caps font-label-caps">Notes</span></a>
+    <a class="text-on-surface-variant flex items-center gap-3 px-4 py-2.5 hover:bg-surface-container-high rounded-xl hover:text-primary transition-colors" href="24-teacher-add-items.html"><span class="material-symbols-outlined">library_add</span><span class="text-label-caps font-label-caps">Add Items</span></a>
+  </div>
+
+  <!-- Switch to learner view -->
+  <a href="03-learner-dashboard.html" class="flex items-center gap-2 px-4 py-2 mb-2 text-label-caps font-label-caps text-on-surface-variant hover:text-primary transition-colors">
+    <span class="material-symbols-outlined text-[18px]">sync_alt</span> Switch to Learner view
+  </a>
+  <div class="flex items-center gap-3 px-4 py-3 bg-surface-container-lowest/50 rounded-xl border border-outline-variant/30" data-ll-profile>
+    <div class="w-8 h-8 rounded-full bg-tertiary-container flex items-center justify-center text-on-primary text-label-caps font-bold" data-ll-avatar>N</div>
+    <div class="flex flex-col">
+      <span class="text-body-sm font-body-sm font-semibold text-on-surface" data-ll-name>Nancy Okafor</span>
+      <span class="text-[10px] uppercase tracking-wider text-on-surface-variant font-medium" data-ll-sub>Teacher · English</span>
+    </div>
+  </div>
+</nav>
+
+<!-- ===================== MAIN ===================== -->
+<main class="flex-1 w-full max-w-7xl mx-auto p-container-margin pt-24 md:pt-container-margin pb-32 md:pb-container-margin flex flex-col gap-bento-gap relative">
+  <div class="blur-blob bg-primary-container/30 w-72 h-72 -top-10 right-10"></div>
+  <div class="blur-blob bg-skill-reading/20 w-72 h-72 top-96 -left-10"></div>
+
+  <!-- Header -->
+  <header class="relative z-10 flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+    <div>
+      <div class="flex items-center gap-2 text-on-surface-variant mb-1">
+        <span class="material-symbols-outlined text-primary" data-weight="fill">monitoring</span>
+        <span class="text-label-caps font-label-caps uppercase">Analytics</span>
+      </div>
+      <h1 class="text-headline-md font-headline-md text-on-surface">Reports</h1>
+      <p class="text-body-sm font-body-sm text-on-surface-variant">Morning Cohort · last 30 days</p>
+    </div>
+    <div class="flex flex-wrap items-center gap-2">
+      <!-- Date-range selector -->
+      <div class="flex items-center gap-1 p-1 glass-card rounded-full" role="group" aria-label="Date range">
+        <button class="range-btn text-label-caps font-label-caps px-3 py-1.5 rounded-full text-on-surface-variant hover:text-primary transition-colors">7d</button>
+        <button class="range-btn active text-label-caps font-label-caps px-3 py-1.5 rounded-full text-on-surface-variant transition-colors">30d</button>
+        <button class="range-btn text-label-caps font-label-caps px-3 py-1.5 rounded-full text-on-surface-variant hover:text-primary transition-colors">90d</button>
+        <button class="range-btn text-label-caps font-label-caps px-3 py-1.5 rounded-full text-on-surface-variant hover:text-primary transition-colors">Term</button>
+      </div>
+      <button class="flex items-center gap-2 bg-surface-container-lowest text-on-surface border border-outline-variant text-label-caps font-label-caps px-4 py-2.5 rounded-xl shadow-[0_4px_0_0_#e1bfb5] active:translate-y-[4px] active:shadow-none transition-all">
+        <span class="material-symbols-outlined text-[18px]">picture_as_pdf</span> Export PDF
+      </button>
+      <button class="flex items-center gap-2 bg-primary text-on-primary text-label-caps font-label-caps px-4 py-2.5 rounded-xl shadow-[0_4px_0_0_#832600] active:translate-y-[4px] active:shadow-none transition-all">
+        <span class="material-symbols-outlined text-[18px]">table_view</span> Export CSV
+      </button>
+    </div>
+  </header>
+
+  <!-- KPI cards row (bento) -->
+  <section class="relative z-10 grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-bento-gap">
+    <!-- Active learners -->
+    <div class="glass-card bento-hover rounded-xl p-4 flex flex-col gap-3">
+      <div class="flex items-center justify-between">
+        <span class="text-label-caps font-label-caps text-on-surface-variant uppercase">Active learners</span>
+        <span class="material-symbols-outlined text-primary text-[20px]">groups</span>
+      </div>
+      <div class="flex items-end gap-2">
+        <span class="text-headline-md font-headline-md text-on-surface">19/24</span>
+        <span class="text-body-sm font-body-sm text-on-surface-variant mb-1">79%</span>
+      </div>
+      <div class="flex items-end justify-between gap-2">
+        <div class="flex items-end gap-1 h-8" aria-hidden="true">
+          <div class="spark-bar w-1.5 bg-primary-container/40 rounded-sm" style="height:40%"></div>
+          <div class="spark-bar w-1.5 bg-primary-container/50 rounded-sm" style="height:55%"></div>
+          <div class="spark-bar w-1.5 bg-primary-container/60 rounded-sm" style="height:45%"></div>
+          <div class="spark-bar w-1.5 bg-primary-container/70 rounded-sm" style="height:70%"></div>
+          <div class="spark-bar w-1.5 bg-primary-container/80 rounded-sm" style="height:80%"></div>
+          <div class="spark-bar w-1.5 bg-primary-container rounded-sm" style="height:95%"></div>
+        </div>
+        <span class="flex items-center gap-0.5 text-body-sm font-semibold text-tertiary"><span class="material-symbols-outlined text-[16px]">trending_up</span>+3</span>
+      </div>
+    </div>
+    <!-- Avg CEFR gain -->
+    <div class="glass-card bento-hover rounded-xl p-4 flex flex-col gap-3">
+      <div class="flex items-center justify-between">
+        <span class="text-label-caps font-label-caps text-on-surface-variant uppercase">Avg CEFR gain</span>
+        <span class="material-symbols-outlined text-skill-reading text-[20px]">school</span>
+      </div>
+      <div class="flex items-end gap-2">
+        <span class="text-headline-md font-headline-md text-on-surface">+0.4</span>
+        <span class="text-body-sm font-body-sm text-on-surface-variant mb-1">levels</span>
+      </div>
+      <div class="flex items-end justify-between gap-2">
+        <div class="flex items-end gap-1 h-8" aria-hidden="true">
+          <div class="spark-bar w-1.5 bg-skill-reading/30 rounded-sm" style="height:30%"></div>
+          <div class="spark-bar w-1.5 bg-skill-reading/40 rounded-sm" style="height:42%"></div>
+          <div class="spark-bar w-1.5 bg-skill-reading/55 rounded-sm" style="height:50%"></div>
+          <div class="spark-bar w-1.5 bg-skill-reading/65 rounded-sm" style="height:62%"></div>
+          <div class="spark-bar w-1.5 bg-skill-reading/80 rounded-sm" style="height:78%"></div>
+          <div class="spark-bar w-1.5 bg-skill-reading rounded-sm" style="height:88%"></div>
+        </div>
+        <span class="flex items-center gap-0.5 text-body-sm font-semibold text-tertiary"><span class="material-symbols-outlined text-[16px]">trending_up</span>+0.1</span>
+      </div>
+    </div>
+    <!-- Total practice -->
+    <div class="glass-card bento-hover rounded-xl p-4 flex flex-col gap-3">
+      <div class="flex items-center justify-between">
+        <span class="text-label-caps font-label-caps text-on-surface-variant uppercase">Total practice</span>
+        <span class="material-symbols-outlined text-skill-writing text-[20px]">timer</span>
+      </div>
+      <div class="flex items-end gap-2">
+        <span class="text-headline-md font-headline-md text-on-surface">142</span>
+        <span class="text-body-sm font-body-sm text-on-surface-variant mb-1">hrs</span>
+      </div>
+      <div class="flex items-end justify-between gap-2">
+        <div class="flex items-end gap-1 h-8" aria-hidden="true">
+          <div class="spark-bar w-1.5 bg-skill-writing/40 rounded-sm" style="height:55%"></div>
+          <div class="spark-bar w-1.5 bg-skill-writing/50 rounded-sm" style="height:48%"></div>
+          <div class="spark-bar w-1.5 bg-skill-writing/60 rounded-sm" style="height:65%"></div>
+          <div class="spark-bar w-1.5 bg-skill-writing/70 rounded-sm" style="height:60%"></div>
+          <div class="spark-bar w-1.5 bg-skill-writing/85 rounded-sm" style="height:85%"></div>
+          <div class="spark-bar w-1.5 bg-skill-writing rounded-sm" style="height:92%"></div>
+        </div>
+        <span class="flex items-center gap-0.5 text-body-sm font-semibold text-tertiary"><span class="material-symbols-outlined text-[16px]">trending_up</span>+18h</span>
+      </div>
+    </div>
+    <!-- Retention -->
+    <div class="glass-card bento-hover rounded-xl p-4 flex flex-col gap-3">
+      <div class="flex items-center justify-between">
+        <span class="text-label-caps font-label-caps text-on-surface-variant uppercase">Retention</span>
+        <span class="material-symbols-outlined text-skill-speaking text-[20px]">favorite</span>
+      </div>
+      <div class="flex items-end gap-2">
+        <span class="text-headline-md font-headline-md text-on-surface">88%</span>
+        <span class="text-body-sm font-body-sm text-on-surface-variant mb-1">30-day</span>
+      </div>
+      <div class="flex items-end justify-between gap-2">
+        <div class="flex items-end gap-1 h-8" aria-hidden="true">
+          <div class="spark-bar w-1.5 bg-skill-speaking/40 rounded-sm" style="height:80%"></div>
+          <div class="spark-bar w-1.5 bg-skill-speaking/50 rounded-sm" style="height:75%"></div>
+          <div class="spark-bar w-1.5 bg-skill-speaking/60 rounded-sm" style="height:82%"></div>
+          <div class="spark-bar w-1.5 bg-skill-speaking/70 rounded-sm" style="height:78%"></div>
+          <div class="spark-bar w-1.5 bg-skill-speaking/85 rounded-sm" style="height:72%"></div>
+          <div class="spark-bar w-1.5 bg-skill-speaking rounded-sm" style="height:88%"></div>
+        </div>
+        <span class="flex items-center gap-0.5 text-body-sm font-semibold text-error"><span class="material-symbols-outlined text-[16px]">trending_down</span>-2%</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Charts row -->
+  <section class="relative z-10 grid grid-cols-1 lg:grid-cols-3 gap-bento-gap">
+    <!-- Class CEFR progress chart (SVG line, 6 weeks, 4 skills) -->
+    <div class="glass-card rounded-xl p-5 lg:col-span-2 flex flex-col gap-4">
+      <div class="flex items-center justify-between flex-wrap gap-2">
+        <div>
+          <h2 class="text-title-sm font-title-sm text-on-surface">Class CEFR progress</h2>
+          <p class="text-body-sm font-body-sm text-on-surface-variant">Average mastery trend · last 6 weeks</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-3 text-label-caps font-label-caps">
+          <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-skill-reading"></span>Reading</span>
+          <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-skill-listening"></span>Listening</span>
+          <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-skill-writing"></span>Writing</span>
+          <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-skill-speaking"></span>Speaking</span>
+        </div>
+      </div>
+      <div class="relative">
+        <svg viewBox="0 0 600 240" class="w-full h-auto" role="img" aria-label="Line chart of average skill mastery over 6 weeks">
+          <!-- grid lines -->
+          <g stroke="#e1bfb5" stroke-width="1">
+            <line x1="40" y1="20" x2="590" y2="20"/>
+            <line x1="40" y1="70" x2="590" y2="70"/>
+            <line x1="40" y1="120" x2="590" y2="120"/>
+            <line x1="40" y1="170" x2="590" y2="170"/>
+            <line x1="40" y1="200" x2="590" y2="200"/>
+          </g>
+          <!-- y labels -->
+          <g fill="#594139" font-size="10" font-family="Inter">
+            <text x="8" y="24">C1</text>
+            <text x="8" y="74">B2</text>
+            <text x="8" y="124">B1</text>
+            <text x="8" y="174">A2</text>
+            <text x="8" y="204">A1</text>
+          </g>
+          <!-- x labels -->
+          <g fill="#594139" font-size="10" font-family="Inter" text-anchor="middle">
+            <text x="70" y="228">W1</text>
+            <text x="173" y="228">W2</text>
+            <text x="276" y="228">W3</text>
+            <text x="379" y="228">W4</text>
+            <text x="482" y="228">W5</text>
+            <text x="570" y="228">W6</text>
+          </g>
+          <!-- Reading -->
+          <polyline fill="none" stroke="#4361EE" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"
+            points="70,150 173,140 276,122 379,110 482,92 570,78"/>
+          <!-- Listening -->
+          <polyline fill="none" stroke="#4CC9F0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"
+            points="70,165 173,158 276,150 379,132 482,120 570,108"/>
+          <!-- Writing -->
+          <polyline fill="none" stroke="#FB8B24" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"
+            points="70,178 173,170 276,172 379,160 482,150 570,138"/>
+          <!-- Speaking -->
+          <polyline fill="none" stroke="#B5179E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"
+            points="70,185 173,175 276,168 379,158 482,144 570,130"/>
+          <!-- end dots -->
+          <circle cx="570" cy="78" r="4" fill="#4361EE"/>
+          <circle cx="570" cy="108" r="4" fill="#4CC9F0"/>
+          <circle cx="570" cy="138" r="4" fill="#FB8B24"/>
+          <circle cx="570" cy="130" r="4" fill="#B5179E"/>
+        </svg>
+      </div>
+    </div>
+
+    <!-- Engagement heatmap (7x4 grid) -->
+    <div class="glass-card rounded-xl p-5 flex flex-col gap-4">
+      <div>
+        <h2 class="text-title-sm font-title-sm text-on-surface">Engagement heatmap</h2>
+        <p class="text-body-sm font-body-sm text-on-surface-variant">Daily active intensity · 4 weeks</p>
+      </div>
+      <div class="flex gap-2">
+        <!-- day labels -->
+        <div class="grid grid-rows-7 gap-1.5 text-[10px] text-on-surface-variant font-medium pt-0">
+          <span class="h-6 flex items-center">Mon</span>
+          <span class="h-6 flex items-center">Tue</span>
+          <span class="h-6 flex items-center">Wed</span>
+          <span class="h-6 flex items-center">Thu</span>
+          <span class="h-6 flex items-center">Fri</span>
+          <span class="h-6 flex items-center">Sat</span>
+          <span class="h-6 flex items-center">Sun</span>
+        </div>
+        <div class="grid grid-cols-4 gap-1.5 flex-1" aria-label="Engagement heatmap 7 days by 4 weeks">
+          <!-- each column = a week; cells flow row-major within col via nested grids -->
+          <div class="grid grid-rows-7 gap-1.5">
+            <div class="heat-cell h-6 rounded bg-primary-container/30" title="Mon W1"></div>
+            <div class="heat-cell h-6 rounded bg-primary-container/60" title="Tue W1"></div>
+            <div class="heat-cell h-6 rounded bg-primary-container/80" title="Wed W1"></div>
+            <div class="heat-cell h-6 rounded bg-primary-container/50" title="Thu W1"></div>
+            <div class="heat-cell h-6 rounded bg-primary-container" title="Fri W1"></div>
+            <div class="heat-cell h-6 rounded bg-primary-container/20" title="Sat W1"></div>
+            <div class="heat-cell h-6 rounded bg-primary-container/10" title="Sun W1"></div>
+          </div>
+          <div class="grid grid-rows-7 gap-1.5">
+            <div class="heat-cell h-6 rounded bg-primary-container/50" title="Mon W2"></div>
+            <div class="heat-cell h-6 rounded bg-primary-container/40" title="Tue W2"></div>
+            <div class="heat-cell h-6 rounded bg-primary-container/70" title="Wed W2"></div>
+            <div class="heat-cell h-6 rounded bg-primary-container" title="Thu W2"></div>
+            <div class="heat-cell h-6 rounded bg-primary-container/90" title="Fri W2"></div>
+            <div class="heat-cell h-6 rounded bg-primary-container/30" title="Sat W2"></div>
+            <div class="heat-cell h-6 rounded bg-primary-container/20" title="Sun W2"></div>
+          </div>
+          <div class="grid grid-rows-7 gap-1.5">
+            <div class="heat-cell h-6 rounded bg-primary-container/70" title="Mon W3"></div>
+            <div class="heat-cell h-6 rounded bg-primary-container/80" title="Tue W3"></div>
+            <div class="heat-cell h-6 rounded bg-primary-container/60" title="Wed W3"></div>
+            <div class="heat-cell h-6 rounded bg-primary-container/90" title="Thu W3"></div>
+            <div class="heat-cell h-6 rounded bg-primary-container" title="Fri W3"></div>
+            <div class="heat-cell h-6 rounded bg-primary-container/40" title="Sat W3"></div>
+            <div class="heat-cell h-6 rounded bg-primary-container/30" title="Sun W3"></div>
+          </div>
+          <div class="grid grid-rows-7 gap-1.5">
+            <div class="heat-cell h-6 rounded bg-primary-container/90" title="Mon W4"></div>
+            <div class="heat-cell h-6 rounded bg-primary-container" title="Tue W4"></div>
+            <div class="heat-cell h-6 rounded bg-primary-container/80" title="Wed W4"></div>
+            <div class="heat-cell h-6 rounded bg-primary-container/70" title="Thu W4"></div>
+            <div class="heat-cell h-6 rounded bg-primary-container" title="Fri W4"></div>
+            <div class="heat-cell h-6 rounded bg-primary-container/50" title="Sat W4"></div>
+            <div class="heat-cell h-6 rounded bg-primary-container/20" title="Sun W4"></div>
+          </div>
+        </div>
+      </div>
+      <div class="flex items-center justify-end gap-1.5 text-[10px] text-on-surface-variant">
+        <span>Less</span>
+        <span class="w-3 h-3 rounded-sm bg-primary-container/20"></span>
+        <span class="w-3 h-3 rounded-sm bg-primary-container/50"></span>
+        <span class="w-3 h-3 rounded-sm bg-primary-container/80"></span>
+        <span class="w-3 h-3 rounded-sm bg-primary-container"></span>
+        <span>More</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- At-risk + Skill breakdown row -->
+  <section class="relative z-10 grid grid-cols-1 lg:grid-cols-3 gap-bento-gap">
+    <!-- AT-RISK panel -->
+    <div class="glass-card rounded-xl p-5 lg:col-span-2 flex flex-col gap-4 border-l-4 border-error">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="material-symbols-outlined text-error" data-weight="fill">warning</span>
+          <h2 class="text-title-sm font-title-sm text-on-surface">Needs intervention</h2>
+        </div>
+        <span class="text-[10px] uppercase tracking-wider bg-error-container text-on-error-container px-2 py-1 rounded-full font-bold">3 at risk</span>
+      </div>
+
+      <!-- Amir -->
+      <div class="flex items-center gap-3 flex-wrap sm:flex-nowrap p-3 rounded-xl bg-surface-container-lowest/60 border border-outline-variant/30">
+        <div class="w-10 h-10 rounded-full bg-skill-speaking/20 flex items-center justify-center text-skill-speaking font-bold shrink-0">AK</div>
+        <div class="flex-1 min-w-0">
+          <p class="text-body-md font-semibold text-on-surface">Amir Khaled</p>
+          <p class="text-body-sm font-body-sm text-error flex items-center gap-1"><span class="material-symbols-outlined text-[16px]">schedule</span>inactive 6 days</p>
+        </div>
+        <a href="15-teacher-messages.html" class="flex items-center gap-1.5 bg-primary text-on-primary text-label-caps font-label-caps px-4 py-2.5 rounded-xl shadow-[0_4px_0_0_#832600] active:translate-y-[4px] active:shadow-none transition-all shrink-0">
+          <span class="material-symbols-outlined text-[18px]">notifications_active</span> Send nudge
+        </a>
+      </div>
+
+      <!-- Sarah -->
+      <div class="flex items-center gap-3 flex-wrap sm:flex-nowrap p-3 rounded-xl bg-surface-container-lowest/60 border border-outline-variant/30">
+        <div class="w-10 h-10 rounded-full bg-skill-writing/20 flex items-center justify-center text-skill-writing font-bold shrink-0">SJ</div>
+        <div class="flex-1 min-w-0">
+          <p class="text-body-md font-semibold text-on-surface">Sarah Johnson</p>
+          <p class="text-body-sm font-body-sm text-error flex items-center gap-1"><span class="material-symbols-outlined text-[16px]">trending_down</span>writing dropped to 45%</p>
+        </div>
+        <a href="18-teacher-assignments.html" class="flex items-center gap-1.5 bg-skill-writing text-on-primary text-label-caps font-label-caps px-4 py-2.5 rounded-xl shadow-[0_4px_0_0_#b5631a] active:translate-y-[4px] active:shadow-none transition-all shrink-0">
+          <span class="material-symbols-outlined text-[18px]">assignment_add</span> Assign practice
+        </a>
+      </div>
+
+      <!-- Marcus -->
+      <div class="flex items-center gap-3 flex-wrap sm:flex-nowrap p-3 rounded-xl bg-surface-container-lowest/60 border border-outline-variant/30">
+        <div class="w-10 h-10 rounded-full bg-skill-reading/20 flex items-center justify-center text-skill-reading font-bold shrink-0">MS</div>
+        <div class="flex-1 min-w-0">
+          <p class="text-body-md font-semibold text-on-surface">Marcus Smith</p>
+          <p class="text-body-sm font-body-sm text-error flex items-center gap-1"><span class="material-symbols-outlined text-[16px]">sentiment_dissatisfied</span>low engagement</p>
+        </div>
+        <a href="15-teacher-messages.html" class="flex items-center gap-1.5 bg-surface-container-lowest text-on-surface border border-outline-variant text-label-caps font-label-caps px-4 py-2.5 rounded-xl shadow-[0_4px_0_0_#e1bfb5] active:translate-y-[4px] active:shadow-none transition-all shrink-0">
+          <span class="material-symbols-outlined text-[18px]">chat</span> Message
+        </a>
+      </div>
+    </div>
+
+    <!-- Skill breakdown -->
+    <div class="glass-card rounded-xl p-5 flex flex-col gap-4">
+      <div>
+        <h2 class="text-title-sm font-title-sm text-on-surface">Skill breakdown</h2>
+        <p class="text-body-sm font-body-sm text-on-surface-variant">Class avg mastery</p>
+      </div>
+      <div class="flex flex-col gap-4">
+        <div>
+          <div class="flex justify-between text-body-sm font-body-sm mb-1"><span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-skill-reading"></span>Reading</span><span class="font-semibold">82%</span></div>
+          <div class="h-3 rounded-full bg-surface-container-high overflow-hidden"><div class="spark-bar h-full rounded-full bg-skill-reading" style="width:82%"></div></div>
+        </div>
+        <div>
+          <div class="flex justify-between text-body-sm font-body-sm mb-1"><span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-skill-listening"></span>Listening</span><span class="font-semibold">74%</span></div>
+          <div class="h-3 rounded-full bg-surface-container-high overflow-hidden"><div class="spark-bar h-full rounded-full bg-skill-listening" style="width:74%"></div></div>
+        </div>
+        <div>
+          <div class="flex justify-between text-body-sm font-body-sm mb-1"><span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-skill-writing"></span>Writing</span><span class="font-semibold">61%</span></div>
+          <div class="h-3 rounded-full bg-surface-container-high overflow-hidden"><div class="spark-bar h-full rounded-full bg-skill-writing" style="width:61%"></div></div>
+        </div>
+        <div>
+          <div class="flex justify-between text-body-sm font-body-sm mb-1"><span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-skill-speaking"></span>Speaking</span><span class="font-semibold">68%</span></div>
+          <div class="h-3 rounded-full bg-surface-container-high overflow-hidden"><div class="spark-bar h-full rounded-full bg-skill-speaking" style="width:68%"></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Share with school admin -->
+  <section class="relative z-10">
+    <div class="glass-card rounded-xl p-6 flex flex-col md:flex-row md:items-center justify-between gap-4 bg-gradient-to-r from-primary-container/10 to-skill-reading/10">
+      <div class="flex items-start gap-4">
+        <div class="w-12 h-12 rounded-xl bg-primary-container/20 flex items-center justify-center border border-primary-container/30 shrink-0">
+          <span class="material-symbols-outlined text-primary" data-weight="fill">corporate_fare</span>
+        </div>
+        <div>
+          <h2 class="text-title-sm font-title-sm text-on-surface">Share with school admin</h2>
+          <p class="text-body-sm font-body-sm text-on-surface-variant max-w-md">Send this outcomes &amp; retention report to your administrator. Evidence-based proof of learner progress for term reviews and renewals.</p>
+        </div>
+      </div>
+      <button class="flex items-center justify-center gap-2 bg-primary text-on-primary text-label-caps font-label-caps px-5 py-3 rounded-xl shadow-[0_4px_0_0_#832600] active:translate-y-[4px] active:shadow-none transition-all shrink-0">
+        <span class="material-symbols-outlined text-[18px]">mail</span> Email report
+      </button>
+    </div>
+  </section>
+</main>
+
+<script>
+// Date-range toggle styling (visual only)
+document.querySelectorAll('.range-btn').forEach(function(btn){
+  btn.addEventListener('click', function(){
+    document.querySelectorAll('.range-btn').forEach(function(b){ b.classList.remove('active'); });
+    btn.classList.add('active');
+  });
+});
+</script>
+<script src="lingualoop.js"></script>
+</body>
+</html>

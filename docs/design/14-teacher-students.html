@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>LinguaLoop — Students</title>
+<!-- Tailwind CDN -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Material Symbols Outlined -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<!-- Google Fonts: Lexend + Inter -->
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700&family=Inter:wght@400;500;700&display=swap" rel="stylesheet"/>
+<script>
+tailwind.config = {
+  darkMode: "class",
+  theme: { extend: {
+    colors: {
+      "on-tertiary-fixed-variant": "#004e60","error": "#ba1a1a","primary": "#ab3500",
+      "surface-tint": "#ab3500","tertiary-fixed": "#b5ebff","on-secondary": "#ffffff",
+      "skill-listening": "#4CC9F0","secondary": "#8429c8","surface-bright": "#fff8f6",
+      "skill-reading": "#4361EE","on-secondary-container": "#fffbff","on-tertiary-fixed": "#001f28",
+      "surface-container-low": "#fff1ed","surface-container-highest": "#f7ddd5",
+      "skill-writing": "#FB8B24","outline": "#8d7168","skill-speaking": "#B5179E",
+      "on-surface-variant": "#594139","tertiary": "#00677e","background-canvas": "#F8F9FA",
+      "on-tertiary-container": "#003744","on-error-container": "#93000a","on-error": "#ffffff",
+      "on-primary": "#ffffff","surface-container-lowest": "#ffffff","error-container": "#ffdad6",
+      "inverse-surface": "#3c2d28","background": "#fff8f6","secondary-container": "#9e49e3",
+      "tertiary-fixed-dim": "#59d5fb","primary-container": "#ff6b35","surface": "#fff8f6",
+      "primary-fixed-dim": "#ffb59d","on-surface": "#261814","glass-surface": "rgba(255,255,255,0.7)",
+      "on-secondary-fixed-variant": "#6b00af","secondary-fixed-dim": "#e0b6ff",
+      "on-primary-container": "#5f1900","surface-container": "#ffe9e3","tertiary-container": "#00a7cb",
+      "inverse-primary": "#ffb59d","surface-container-high": "#fde3db","inverse-on-surface": "#ffede8",
+      "surface-dim": "#eed5cd","on-secondary-fixed": "#2e004e","on-primary-fixed-variant": "#832600",
+      "surface-variant": "#f7ddd5","on-tertiary": "#ffffff","primary-fixed": "#ffdbd0",
+      "on-primary-fixed": "#390c00","secondary-fixed": "#f2daff","outline-variant": "#e1bfb5",
+      "on-background": "#261814"
+    },
+    borderRadius: { DEFAULT:"0.25rem", lg:"0.5rem", xl:"0.75rem", full:"9999px" },
+    spacing: { "section-padding":"32px","unit":"4px","container-margin":"24px","bento-gap":"12px","gutter":"16px" },
+    fontFamily: {
+      "headline-md":["Lexend","sans-serif"],"display-lg":["Lexend","sans-serif"],
+      "label-caps":["Inter","sans-serif"],"body-sm":["Inter","sans-serif"],
+      "title-sm":["Lexend","sans-serif"],"body-md":["Inter","sans-serif"]
+    },
+    fontSize: {
+      "headline-md":["24px",{lineHeight:"32px",fontWeight:"600"}],
+      "display-lg":["48px",{lineHeight:"56px",letterSpacing:"-0.02em",fontWeight:"700"}],
+      "label-caps":["12px",{lineHeight:"16px",letterSpacing:"0.05em",fontWeight:"700"}],
+      "body-sm":["14px",{lineHeight:"20px",fontWeight:"400"}],
+      "title-sm":["18px",{lineHeight:"24px",fontWeight:"600"}],
+      "body-md":["16px",{lineHeight:"24px",fontWeight:"400"}]
+    }
+  }}
+}
+</script>
+<style>
+.material-symbols-outlined{font-variation-settings:'FILL' 0,'wght' 400,'GRAD' 0,'opsz' 24}
+.material-symbols-outlined[data-weight="fill"]{font-variation-settings:'FILL' 1,'wght' 400,'GRAD' 0,'opsz' 24}
+body{background-color:#fff8f6;background-image:radial-gradient(circle at 15% 50%, rgba(255,107,53,0.08), transparent 25%),radial-gradient(circle at 85% 30%, rgba(67,97,238,0.08), transparent 25%);background-attachment:fixed}
+.glass-card{background-color:rgba(255,255,255,0.7);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,0.4);box-shadow:0 4px 6px -1px rgba(251,139,36,0.15),0 2px 4px -1px rgba(251,139,36,0.1)}
+.blur-blob{position:absolute;border-radius:9999px;filter:blur(80px);z-index:0;pointer-events:none}
+.bento-hover{transition:transform 0.2s cubic-bezier(0.4,0,0.2,1),box-shadow 0.2s cubic-bezier(0.4,0,0.2,1)}
+.bento-hover:hover{transform:translateY(-2px);box-shadow:0 8px 32px -12px rgba(171,53,0,0.1)}
+</style>
+</head>
+<body data-role="teacher" class="text-on-background font-body-md min-h-screen flex antialiased">
+<!-- ===========================================================
+  LinguaLoop — TEACHER APP sidebar fragment (teacher-only nav)
+  =========================================================== -->
+<!-- Mobile Top App Bar -->
+<header class="md:hidden glass-card fixed top-0 w-full z-50 flex justify-between items-center px-container-margin h-16 border-b border-outline-variant/30">
+  <div class="flex items-center gap-3">
+    <span class="material-symbols-outlined text-primary text-[28px]" data-weight="fill">school</span>
+    <span class="text-title-sm font-title-sm font-bold text-primary">LinguaLoop</span>
+    <span class="text-[10px] uppercase tracking-wider bg-primary-container/20 text-primary px-2 py-0.5 rounded-full font-bold">Teacher</span>
+  </div>
+  <span class="material-symbols-outlined text-on-surface-variant">menu</span>
+</header>
+<!-- SideNavBar (teacher-only) -->
+<nav class="hidden md:flex flex-col h-screen p-4 gap-1 bg-surface w-64 border-r border-outline-variant shadow-md shrink-0 sticky top-0 z-40 overflow-y-auto">
+  <div class="flex items-center gap-3 px-2 py-6 mb-2">
+    <div class="w-10 h-10 rounded-xl bg-primary-container/20 flex items-center justify-center border border-primary-container/30">
+      <span class="material-symbols-outlined text-primary text-2xl" data-weight="fill">school</span>
+    </div>
+    <div>
+      <h1 class="text-title-sm font-title-sm text-primary font-bold tracking-tight">LinguaLoop</h1>
+      <p class="text-label-caps font-label-caps text-on-surface-variant/80" data-ll-logosub>Teacher Portal</p>
+    </div>
+  </div>
+
+  <div class="flex flex-col gap-1 flex-grow">
+    <p class="text-label-caps font-label-caps text-on-surface-variant/60 px-4 pb-1">WORKSPACE</p>
+    <a class="text-on-surface-variant flex items-center gap-3 px-4 py-2.5 hover:bg-surface-container-high rounded-xl hover:text-primary transition-colors" href="01-teacher-dashboard.html"><span class="material-symbols-outlined">dashboard</span><span class="text-label-caps font-label-caps">Dashboard</span></a>
+    <a class="bg-primary-container text-on-primary-container rounded-xl flex items-center gap-3 px-4 py-2.5 shadow-sm border border-primary-container/50 scale-[0.98]" href="14-teacher-students.html"><span class="material-symbols-outlined" data-weight="fill">groups</span><span class="text-label-caps font-label-caps">Students</span></a>
+    <a class="text-on-surface-variant flex items-center gap-3 px-4 py-2.5 hover:bg-surface-container-high rounded-xl hover:text-primary transition-colors" href="18-teacher-assignments.html"><span class="material-symbols-outlined">assignment</span><span class="text-label-caps font-label-caps">Assignments</span></a>
+    <a class="text-on-surface-variant flex items-center gap-3 px-4 py-2.5 hover:bg-surface-container-high rounded-xl hover:text-primary transition-colors" href="19-teacher-reports.html"><span class="material-symbols-outlined">monitoring</span><span class="text-label-caps font-label-caps">Reports</span></a>
+
+    <p class="text-label-caps font-label-caps text-on-surface-variant/60 px-4 pb-1 pt-4">ENGAGE</p>
+    <a class="text-on-surface-variant flex items-center gap-3 px-4 py-2.5 hover:bg-surface-container-high rounded-xl hover:text-primary transition-colors" href="15-teacher-messages.html"><span class="material-symbols-outlined">forum</span><span class="text-label-caps font-label-caps">Messages</span><span class="ml-auto text-[10px] bg-error text-on-error px-1.5 py-0.5 rounded-full font-bold">3</span></a>
+    <a class="text-on-surface-variant flex items-center gap-3 px-4 py-2.5 hover:bg-surface-container-high rounded-xl hover:text-primary transition-colors" href="16-teacher-leaderboard.html"><span class="material-symbols-outlined">trophy</span><span class="text-label-caps font-label-caps">Leaderboard</span></a>
+    <a class="text-on-surface-variant flex items-center gap-3 px-4 py-2.5 hover:bg-surface-container-high rounded-xl hover:text-primary transition-colors" href="17-teacher-challenges.html"><span class="material-symbols-outlined">exercise</span><span class="text-label-caps font-label-caps">Challenges</span></a>
+
+    <p class="text-label-caps font-label-caps text-on-surface-variant/60 px-4 pb-1 pt-4">TOOLS</p>
+    <a class="text-on-surface-variant flex items-center gap-3 px-4 py-2.5 hover:bg-surface-container-high rounded-xl hover:text-primary transition-colors" href="02-teacher-add-notes.html"><span class="material-symbols-outlined">edit_note</span><span class="text-label-caps font-label-caps">Notes</span></a>
+    <a class="text-on-surface-variant flex items-center gap-3 px-4 py-2.5 hover:bg-surface-container-high rounded-xl hover:text-primary transition-colors" href="24-teacher-add-items.html"><span class="material-symbols-outlined">library_add</span><span class="text-label-caps font-label-caps">Add Items</span></a>
+  </div>
+
+  <!-- Switch to learner view -->
+  <a href="03-learner-dashboard.html" class="flex items-center gap-2 px-4 py-2 mb-2 text-label-caps font-label-caps text-on-surface-variant hover:text-primary transition-colors">
+    <span class="material-symbols-outlined text-[18px]">sync_alt</span> Switch to Learner view
+  </a>
+  <div class="flex items-center gap-3 px-4 py-3 bg-surface-container-lowest/50 rounded-xl border border-outline-variant/30" data-ll-profile>
+    <div class="w-8 h-8 rounded-full bg-tertiary-container flex items-center justify-center text-on-primary text-label-caps font-bold" data-ll-avatar>N</div>
+    <div class="flex flex-col">
+      <span class="text-body-sm font-body-sm font-semibold text-on-surface" data-ll-name>Nancy Okafor</span>
+      <span class="text-[10px] uppercase tracking-wider text-on-surface-variant font-medium" data-ll-sub>Teacher · English</span>
+    </div>
+  </div>
+</nav>
+
+<!-- ===================== MAIN ===================== -->
+<main class="flex-1 w-full max-w-7xl mx-auto p-container-margin pt-24 md:pt-container-margin pb-32 md:pb-container-margin flex flex-col gap-bento-gap relative">
+  <div class="blur-blob w-[400px] h-[400px] rounded-full bg-primary/20" style="top:-100px;right:-100px;"></div>
+  <div class="blur-blob w-[350px] h-[350px] rounded-full bg-skill-reading/15" style="bottom:-80px;left:-120px;"></div>
+
+  <!-- Page header -->
+  <header class="relative z-10 flex flex-col md:flex-row md:items-end md:justify-between gap-4">
+    <div>
+      <h1 class="text-headline-md md:text-display-lg font-display-lg text-on-surface tracking-tight">Students</h1>
+      <p class="text-body-md text-on-surface-variant flex items-center gap-2 mt-1">
+        <span class="material-symbols-outlined text-[18px] text-primary">groups</span>
+        Morning Cohort · 24 learners
+      </p>
+    </div>
+    <div class="flex items-center gap-3">
+      <button class="flex items-center gap-2 px-4 py-2.5 rounded-xl border border-outline-variant text-on-surface-variant bg-surface-container-lowest/60 hover:bg-surface-container-high font-label-caps font-label-caps transition-colors">
+        <span class="material-symbols-outlined text-[18px]">file_download</span> Export
+      </button>
+      <button class="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-primary text-on-primary font-label-caps font-label-caps shadow-[0_4px_0_0_#832600] active:translate-y-[4px] active:shadow-none transition-all">
+        <span class="material-symbols-outlined text-[18px]">person_add</span> Invite student
+      </button>
+    </div>
+  </header>
+
+  <!-- Toolbar -->
+  <section class="relative z-10 glass-card rounded-xl p-4 flex flex-col lg:flex-row lg:items-center gap-3">
+    <!-- Search -->
+    <div class="relative flex-1 min-w-[200px]">
+      <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-[20px]">search</span>
+      <input id="studentSearch" type="text" placeholder="Find student..." class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-outline-variant bg-surface-container-lowest/60 text-body-sm focus:ring-2 focus:ring-primary-container focus:border-primary outline-none transition" />
+    </div>
+    <!-- Filter chips -->
+    <div id="filterChips" class="flex items-center gap-2 flex-wrap">
+      <button data-filter="all" class="chip is-active px-4 py-2 rounded-full text-label-caps font-label-caps border transition-colors bg-primary-container text-on-primary-container border-primary-container">All</button>
+      <button data-filter="active" class="chip px-4 py-2 rounded-full text-label-caps font-label-caps border transition-colors bg-surface-container-lowest/60 text-on-surface-variant border-outline-variant hover:bg-surface-container-high">Active</button>
+      <button data-filter="at-risk" class="chip px-4 py-2 rounded-full text-label-caps font-label-caps border transition-colors bg-surface-container-lowest/60 text-on-surface-variant border-outline-variant hover:bg-surface-container-high">At-risk</button>
+      <button data-filter="unsubscribed" class="chip px-4 py-2 rounded-full text-label-caps font-label-caps border transition-colors bg-surface-container-lowest/60 text-on-surface-variant border-outline-variant hover:bg-surface-container-high">Unsubscribed</button>
+    </div>
+    <!-- Class selector -->
+    <div class="relative">
+      <select class="appearance-none pl-4 pr-10 py-2.5 rounded-xl border border-outline-variant bg-surface-container-lowest/60 text-body-sm font-medium text-on-surface focus:ring-2 focus:ring-primary-container outline-none cursor-pointer">
+        <option>Morning Cohort</option>
+        <option>Evening Cohort</option>
+        <option>Weekend Intensive</option>
+        <option>All classes</option>
+      </select>
+      <span class="material-symbols-outlined absolute right-2 top-1/2 -translate-y-1/2 text-on-surface-variant pointer-events-none text-[20px]">expand_more</span>
+    </div>
+  </section>
+
+  <!-- Bulk action bar -->
+  <section id="bulkBar" class="relative z-10 glass-card rounded-xl px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+    <p id="bulkLabel" class="text-body-sm text-on-surface-variant flex items-center gap-2">
+      <span class="material-symbols-outlined text-[18px] text-on-surface-variant">check_box_outline_blank</span>
+      Select students to message or assign
+    </p>
+    <div class="flex items-center gap-3">
+      <button id="bulkMessage" disabled class="flex items-center gap-2 px-4 py-2 rounded-xl text-label-caps font-label-caps border border-outline-variant/50 text-on-surface-variant/40 bg-surface-container-high/40 cursor-not-allowed transition-all">
+        <span class="material-symbols-outlined text-[18px]">forum</span> Message
+      </button>
+      <button id="bulkAssign" disabled class="flex items-center gap-2 px-4 py-2 rounded-xl text-label-caps font-label-caps border border-outline-variant/50 text-on-surface-variant/40 bg-surface-container-high/40 cursor-not-allowed transition-all">
+        <span class="material-symbols-outlined text-[18px]">assignment_add</span> Assign
+      </button>
+    </div>
+  </section>
+
+  <!-- Students table -->
+  <section class="relative z-10 glass-card rounded-xl overflow-hidden">
+    <div class="overflow-x-auto">
+      <table class="w-full text-left border-collapse min-w-[1100px]">
+        <thead>
+          <tr class="text-label-caps font-label-caps text-on-surface-variant/70 border-b border-outline-variant/40 bg-surface-container-low/40">
+            <th class="px-4 py-3 w-10"><input type="checkbox" id="selectAll" class="rounded border-outline-variant text-primary focus:ring-primary-container w-4 h-4 cursor-pointer" /></th>
+            <th class="px-4 py-3">Student</th>
+            <th class="px-4 py-3">Level</th>
+            <th class="px-4 py-3">Skills R / L / W / S</th>
+            <th class="px-4 py-3">Weekly activity</th>
+            <th class="px-4 py-3">Streak</th>
+            <th class="px-4 py-3">Subscription</th>
+            <th class="px-4 py-3">Last active</th>
+            <th class="px-4 py-3 text-right">Actions</th>
+          </tr>
+        </thead>
+        <tbody id="studentTable" class="divide-y divide-outline-variant/30">
+
+          <!-- Row 1 -->
+          <tr class="student-row hover:bg-surface-container-low/40 transition-colors" data-name="amara okeke amara.okeke@email.com" data-status="active">
+            <td class="px-4 py-3"><input type="checkbox" class="row-check rounded border-outline-variant text-primary focus:ring-primary-container w-4 h-4 cursor-pointer" /></td>
+            <td class="px-4 py-3"><div class="flex items-center gap-3"><div class="w-9 h-9 rounded-full bg-skill-reading/20 text-skill-reading flex items-center justify-center font-bold text-body-sm shrink-0">AO</div><div><p class="text-body-sm font-semibold text-on-surface">Amara Okeke</p><p class="text-[11px] text-on-surface-variant">amara.okeke@email.com</p></div></div></td>
+            <td class="px-4 py-3"><span class="px-2.5 py-1 rounded-full bg-primary-container/20 text-primary text-[11px] font-bold">B2</span></td>
+            <td class="px-4 py-3"><div class="flex items-end gap-1.5 h-8">
+              <div class="w-2 rounded-full bg-skill-reading" style="height:90%" title="Reading"></div>
+              <div class="w-2 rounded-full bg-skill-listening" style="height:75%" title="Listening"></div>
+              <div class="w-2 rounded-full bg-skill-writing" style="height:60%" title="Writing"></div>
+              <div class="w-2 rounded-full bg-skill-speaking" style="height:80%" title="Speaking"></div>
+            </div></td>
+            <td class="px-4 py-3"><div class="flex items-center gap-2"><div class="w-20 h-2 rounded-full bg-surface-container-high overflow-hidden"><div class="h-full bg-primary rounded-full" style="width:85%"></div></div><span class="text-[11px] text-on-surface-variant font-medium">5.2h</span></div></td>
+            <td class="px-4 py-3"><span class="inline-flex items-center gap-1 text-body-sm font-bold text-primary"><span class="material-symbols-outlined text-[18px] text-skill-writing" data-weight="fill">local_fire_department</span>21</span></td>
+            <td class="px-4 py-3"><span class="px-2.5 py-1 rounded-full bg-tertiary/10 text-tertiary text-[11px] font-bold">Subscribed</span></td>
+            <td class="px-4 py-3 text-body-sm text-on-surface-variant">2h ago</td>
+            <td class="px-4 py-3"><div class="flex items-center justify-end gap-1">
+              <a href="12-student-detail.html" class="p-1.5 rounded-lg hover:bg-surface-container-high text-on-surface-variant hover:text-primary transition-colors" title="View"><span class="material-symbols-outlined text-[20px]">visibility</span></a>
+              <a href="15-teacher-messages.html" class="p-1.5 rounded-lg hover:bg-surface-container-high text-on-surface-variant hover:text-primary transition-colors" title="Message"><span class="material-symbols-outlined text-[20px]">forum</span></a>
+              <a href="02-teacher-add-notes.html" class="p-1.5 rounded-lg hover:bg-surface-container-high text-on-surface-variant hover:text-primary transition-colors" title="Note"><span class="material-symbols-outlined text-[20px]">edit_note</span></a>
+            </div></td>
+          </tr>
+
+          <!-- Row 2 -->
+          <tr class="student-row hover:bg-surface-container-low/40 transition-colors" data-name="liam chen liam.chen@email.com" data-status="active">
+            <td class="px-4 py-3"><input type="checkbox" class="row-check rounded border-outline-variant text-primary focus:ring-primary-container w-4 h-4 cursor-pointer" /></td>
+            <td class="px-4 py-3"><div class="flex items-center gap-3"><div class="w-9 h-9 rounded-full bg-skill-listening/20 text-skill-listening flex items-center justify-center font-bold text-body-sm shrink-0">LC</div><div><p class="text-body-sm font-semibold text-on-surface">Liam Chen</p><p class="text-[11px] text-on-surface-variant">liam.chen@email.com</p></div></div></td>
+            <td class="px-4 py-3"><span class="px-2.5 py-1 rounded-full bg-primary-container/20 text-primary text-[11px] font-bold">C1</span></td>
+            <td class="px-4 py-3"><div class="flex items-end gap-1.5 h-8">
+              <div class="w-2 rounded-full bg-skill-reading" style="height:95%"></div>
+              <div class="w-2 rounded-full bg-skill-listening" style="height:90%"></div>
+              <div class="w-2 rounded-full bg-skill-writing" style="height:85%"></div>
+              <div class="w-2 rounded-full bg-skill-speaking" style="height:70%"></div>
+            </div></td>
+            <td class="px-4 py-3"><div class="flex items-center gap-2"><div class="w-20 h-2 rounded-full bg-surface-container-high overflow-hidden"><div class="h-full bg-primary rounded-full" style="width:92%"></div></div><span class="text-[11px] text-on-surface-variant font-medium">6.1h</span></div></td>
+            <td class="px-4 py-3"><span class="inline-flex items-center gap-1 text-body-sm font-bold text-primary"><span class="material-symbols-outlined text-[18px] text-skill-writing" data-weight="fill">local_fire_department</span>34</span></td>
+            <td class="px-4 py-3"><span class="px-2.5 py-1 rounded-full bg-tertiary/10 text-tertiary text-[11px] font-bold">Subscribed</span></td>
+            <td class="px-4 py-3 text-body-sm text-on-surface-variant">1h ago</td>
+            <td class="px-4 py-3"><div class="flex items-center justify-end gap-1">
+              <a href="12-student-detail.html" class="p-1.5 rounded-lg hover:bg-surface-container-high text-on-surface-variant hover:text-primary transition-colors" title="View"><span class="material-symbols-outlined text-[20px]">visibility</span></a>
+              <a href="15-teacher-messages.html" class="p-1.5 rounded-lg hover:bg-surface-container-high text-on-surface-variant hover:text-primary transition-colors" title="Message"><span class="material-symbols-outlined text-[20px]">forum</span></a>
+              <a href="02-teacher-add-notes.html" class="p-1.5 rounded-lg hover:bg-surface-container-high text-on-surface-variant hover:text-primary transition-colors" title="Note"><span class="material-symbols-outlined text-[20px]">edit_note</span></a>
+            </div></td>
+          </tr>
+
+          <!-- Row 3 — at risk -->
+          <tr class="student-row hover:bg-error-container/20 transition-colors bg-error-container/10" data-name="sofia rossi sofia.rossi@email.com" data-status="at-risk">
+            <td class="px-4 py-3"><input type="checkbox" class="row-check rounded border-outline-variant text-primary focus:ring-primary-container w-4 h-4 cursor-pointer" /></td>
+            <td class="px-4 py-3"><div class="flex items-center gap-3"><div class="w-9 h-9 rounded-full bg-error/15 text-error flex items-center justify-center font-bold text-body-sm shrink-0">SR</div><div><p class="text-body-sm font-semibold text-on-surface flex items-center gap-1">Sofia Rossi <span class="material-symbols-outlined text-[14px] text-error" data-weight="fill" title="At risk">warning</span></p><p class="text-[11px] text-on-surface-variant">sofia.rossi@email.com</p></div></div></td>
+            <td class="px-4 py-3"><span class="px-2.5 py-1 rounded-full bg-primary-container/20 text-primary text-[11px] font-bold">A2</span></td>
+            <td class="px-4 py-3"><div class="flex items-end gap-1.5 h-8">
+              <div class="w-2 rounded-full bg-skill-reading" style="height:35%"></div>
+              <div class="w-2 rounded-full bg-skill-listening" style="height:25%"></div>
+              <div class="w-2 rounded-full bg-skill-writing" style="height:30%"></div>
+              <div class="w-2 rounded-full bg-skill-speaking" style="height:20%"></div>
+            </div></td>
+            <td class="px-4 py-3"><div class="flex items-center gap-2"><div class="w-20 h-2 rounded-full bg-surface-container-high overflow-hidden"><div class="h-full bg-error rounded-full" style="width:15%"></div></div><span class="text-[11px] text-error font-bold">0.8h</span></div></td>
+            <td class="px-4 py-3"><span class="inline-flex items-center gap-1 text-body-sm font-bold text-on-surface-variant"><span class="material-symbols-outlined text-[18px] text-on-surface-variant/40">local_fire_department</span>0</span></td>
+            <td class="px-4 py-3"><span class="px-2.5 py-1 rounded-full bg-tertiary/10 text-tertiary text-[11px] font-bold">Subscribed</span></td>
+            <td class="px-4 py-3 text-body-sm text-error font-medium">9 days ago</td>
+            <td class="px-4 py-3"><div class="flex items-center justify-end gap-1">
+              <a href="12-student-detail.html" class="p-1.5 rounded-lg hover:bg-surface-container-high text-on-surface-variant hover:text-primary transition-colors" title="View"><span class="material-symbols-outlined text-[20px]">visibility</span></a>
+              <a href="15-teacher-messages.html" class="p-1.5 rounded-lg hover:bg-surface-container-high text-on-surface-variant hover:text-primary transition-colors" title="Message"><span class="material-symbols-outlined text-[20px]">forum</span></a>
+              <a href="02-teacher-add-notes.html" class="p-1.5 rounded-lg hover:bg-surface-container-high text-on-surface-variant hover:text-primary transition-colors" title="Note"><span class="material-symbols-outlined text-[20px]">edit_note</span></a>
+            </div></td>
+          </tr>
+
+          <!-- Row 4 — trial -->
+          <tr class="student-row hover:bg-surface-container-low/40 transition-colors" data-name="noah williams noah.williams@email.com" data-status="active">
+            <td class="px-4 py-3"><input type="checkbox" class="row-check rounded border-outline-variant text-primary focus:ring-primary-container w-4 h-4 cursor-pointer" /></td>
+            <td class="px-4 py-3"><div class="flex items-center gap-3"><div class="w-9 h-9 rounded-full bg-skill-writing/20 text-skill-writing flex items-center justify-center font-bold text-body-sm shrink-0">NW</div><div><p class="text-body-sm font-semibold text-on-surface">Noah Williams</p><p class="text-[11px] text-on-surface-variant">noah.williams@email.com</p></div></div></td>
+            <td class="px-4 py-3"><span class="px-2.5 py-1 rounded-full bg-primary-container/20 text-primary text-[11px] font-bold">B1</span></td>
+            <td class="px-4 py-3"><div class="flex items-end gap-1.5 h-8">
+              <div class="w-2 rounded-full bg-skill-reading" style="height:65%"></div>
+              <div class="w-2 rounded-full bg-skill-listening" style="height:70%"></div>
+              <div class="w-2 rounded-full bg-skill-writing" style="height:55%"></div>
+              <div class="w-2 rounded-full bg-skill-speaking" style="height:60%"></div>
+            </div></td>
+            <td class="px-4 py-3"><div class="flex items-center gap-2"><div class="w-20 h-2 rounded-full bg-surface-container-high overflow-hidden"><div class="h-full bg-primary rounded-full" style="width:70%"></div></div><span class="text-[11px] text-on-surface-variant font-medium">4.0h</span></div></td>
+            <td class="px-4 py-3"><span class="inline-flex items-center gap-1 text-body-sm font-bold text-primary"><span class="material-symbols-outlined text-[18px] text-skill-writing" data-weight="fill">local_fire_department</span>12</span></td>
+            <td class="px-4 py-3"><span class="px-2.5 py-1 rounded-full bg-skill-writing/15 text-skill-writing text-[11px] font-bold">Trial</span></td>
+            <td class="px-4 py-3 text-body-sm text-on-surface-variant">5h ago</td>
+            <td class="px-4 py-3"><div class="flex items-center justify-end gap-1">
+              <a href="12-student-detail.html" class="p-1.5 rounded-lg hover:bg-surface-container-high text-on-surface-variant hover:text-primary transition-colors" title="View"><span class="material-symbols-outlined text-[20px]">visibility</span></a>
+              <a href="15-teacher-messages.html" class="p-1.5 rounded-lg hover:bg-surface-container-high text-on-surface-variant hover:text-primary transition-colors" title="Message"><span class="material-symbols-outlined text-[20px]">forum</span></a>
+              <a href="02-teacher-add-notes.html" class="p-1.5 rounded-lg hover:bg-surface-container-high text-on-surface-variant hover:text-primary transition-colors" title="Note"><span class="material-symbols-outlined text-[20px]">edit_note</span></a>
+            </div></td>
+          </tr>
+
+          <!-- Row 5 -->
+          <tr class="student-row hover:bg-surface-container-low/40 transition-colors" data-name="mei tanaka mei.tanaka@email.com" data-status="active">
+            <td class="px-4 py-3"><input type="checkbox" class="row-check rounded border-outline-variant text-primary focus:ring-primary-container w-4 h-4 cursor-pointer" /></td>
+            <td class="px-4 py-3"><div class="flex items-center gap-3"><div class="w-9 h-9 rounded-full bg-skill-speaking/20 text-skill-speaking flex items-center justify-center font-bold text-body-sm shrink-0">MT</div><div><p class="text-body-sm font-semibold text-on-surface">Mei Tanaka</p><p class="text-[11px] text-on-surface-variant">mei.tanaka@email.com</p></div></div></td>
+            <td class="px-4 py-3"><span class="px-2.5 py-1 rounded-full bg-primary-container/20 text-primary text-[11px] font-bold">B2</span></td>
+            <td class="px-4 py-3"><div class="flex items-end gap-1.5 h-8">
+              <div class="w-2 rounded-full bg-skill-reading" style="height:80%"></div>
+              <div class="w-2 rounded-full bg-skill-listening" style="height:85%"></div>
+              <div class="w-2 rounded-full bg-skill-writing" style="height:75%"></div>
+              <div class="w-2 rounded-full bg-skill-speaking" style="height:90%"></div>
+            </div></td>
+            <td class="px-4 py-3"><div class="flex items-center gap-2"><div class="w-20 h-2 rounded-full bg-surface-container-high overflow-hidden"><div class="h-full bg-primary rounded-full" style="width:78%"></div></div><span class="text-[11px] text-on-surface-variant font-medium">4.7h</span></div></td>
+            <td class="px-4 py-3"><span class="inline-flex items-center gap-1 text-body-sm font-bold text-primary"><span class="material-symbols-outlined text-[18px] text-skill-writing" data-weight="fill">local_fire_department</span>18</span></td>
+            <td class="px-4 py-3"><span class="px-2.5 py-1 rounded-full bg-tertiary/10 text-tertiary text-[11px] font-bold">Subscribed</span></td>
+            <td class="px-4 py-3 text-body-sm text-on-surface-variant">3h ago</td>
+            <td class="px-4 py-3"><div class="flex items-center justify-end gap-1">
+              <a href="12-student-detail.html" class="p-1.5 rounded-lg hover:bg-surface-container-high text-on-surface-variant hover:text-primary transition-colors" title="View"><span class="material-symbols-outlined text-[20px]">visibility</span></a>
+              <a href="15-teacher-messages.html" class="p-1.5 rounded-lg hover:bg-surface-container-high text-on-surface-variant hover:text-primary transition-colors" title="Message"><span class="material-symbols-outlined text-[20px]">forum</span></a>
+              <a href="02-teacher-add-notes.html" class="p-1.5 rounded-lg hover:bg-surface-container-high text-on-surface-variant hover:text-primary transition-colors" title="Note"><span class="material-symbols-outlined text-[20px]">edit_note</span></a>
+            </div></td>
+          </tr>
+
+          <!-- Row 6 — unsubscribed -->
+          <tr class="student-row hover:bg-surface-container-low/40 transition-colors opacity-80" data-name="diego morales diego.morales@email.com" data-status="unsubscribed">
+            <td class="px-4 py-3"><input type="checkbox" class="row-check rounded border-outline-variant text-primary focus:ring-primary-container w-4 h-4 cursor-pointer" /></td>
+            <td class="px-4 py-3"><div class="flex items-center gap-3"><div class="w-9 h-9 rounded-full bg-on-surface-variant/15 text-on-surface-variant flex items-center justify-center font-bold text-body-sm shrink-0">DM</div><div><p class="text-body-sm font-semibold text-on-surface">Diego Morales</p><p class="text-[11px] text-on-surface-variant">diego.morales@email.com</p></div></div></td>
+            <td class="px-4 py-3"><span class="px-2.5 py-1 rounded-full bg-primary-container/20 text-primary text-[11px] font-bold">A1</span></td>
+            <td class="px-4 py-3"><div class="flex items-end gap-1.5 h-8">
+              <div class="w-2 rounded-full bg-skill-reading/50" style="height:20%"></div>
+              <div class="w-2 rounded-full bg-skill-listening/50" style="height:15%"></div>
+              <div class="w-2 rounded-full bg-skill-writing/50" style="height:25%"></div>
+              <div class="w-2 rounded-full bg-skill-speaking/50" style="height:10%"></div>
+            </div></td>
+            <td class="px-4 py-3"><div class="flex items-center gap-2"><div class="w-20 h-2 rounded-full bg-surface-container-high overflow-hidden"><div class="h-full bg-on-surface-variant/40 rounded-full" style="width:5%"></div></div><span class="text-[11px] text-on-surface-variant font-medium">0h</span></div></td>
+            <td class="px-4 py-3"><span class="inline-flex items-center gap-1 text-body-sm font-bold text-on-surface-variant"><span class="material-symbols-outlined text-[18px] text-on-surface-variant/40">local_fire_department</span>0</span></td>
+            <td class="px-4 py-3"><span class="px-2.5 py-1 rounded-full bg-error/10 text-error text-[11px] font-bold">Unsubscribed</span></td>
+            <td class="px-4 py-3 text-body-sm text-on-surface-variant">3 weeks ago</td>
+            <td class="px-4 py-3"><div class="flex items-center justify-end gap-1">
+              <a href="12-student-detail.html" class="p-1.5 rounded-lg hover:bg-surface-container-high text-on-surface-variant hover:text-primary transition-colors" title="View"><span class="material-symbols-outlined text-[20px]">visibility</span></a>
+              <a href="15-teacher-messages.html" class="p-1.5 rounded-lg hover:bg-surface-container-high text-on-surface-variant hover:text-primary transition-colors" title="Message"><span class="material-symbols-outlined text-[20px]">forum</span></a>
+              <a href="02-teacher-add-notes.html" class="p-1.5 rounded-lg hover:bg-surface-container-high text-on-surface-variant hover:text-primary transition-colors" title="Note"><span class="material-symbols-outlined text-[20px]">edit_note</span></a>
+            </div></td>
+          </tr>
+
+          <!-- Row 7 -->
+          <tr class="student-row hover:bg-surface-container-low/40 transition-colors" data-name="fatima al-sayed fatima.alsayed@email.com" data-status="active">
+            <td class="px-4 py-3"><input type="checkbox" class="row-check rounded border-outline-variant text-primary focus:ring-primary-container w-4 h-4 cursor-pointer" /></td>
+            <td class="px-4 py-3"><div class="flex items-center gap-3"><div class="w-9 h-9 rounded-full bg-secondary/15 text-secondary flex items-center justify-center font-bold text-body-sm shrink-0">FA</div><div><p class="text-body-sm font-semibold text-on-surface">Fatima Al-Sayed</p><p class="text-[11px] text-on-surface-variant">fatima.alsayed@email.com</p></div></div></td>
+            <td class="px-4 py-3"><span class="px-2.5 py-1 rounded-full bg-primary-container/20 text-primary text-[11px] font-bold">C1</span></td>
+            <td class="px-4 py-3"><div class="flex items-end gap-1.5 h-8">
+              <div class="w-2 rounded-full bg-skill-reading" style="height:88%"></div>
+              <div class="w-2 rounded-full bg-skill-listening" style="height:82%"></div>
+              <div class="w-2 rounded-full bg-skill-writing" style="height:92%"></div>
+              <div class="w-2 rounded-full bg-skill-speaking" style="height:78%"></div>
+            </div></td>
+            <td class="px-4 py-3"><div class="flex items-center gap-2"><div class="w-20 h-2 rounded-full bg-surface-container-high overflow-hidden"><div class="h-full bg-primary rounded-full" style="width:88%"></div></div><span class="text-[11px] text-on-surface-variant font-medium">5.5h</span></div></td>
+            <td class="px-4 py-3"><span class="inline-flex items-center gap-1 text-body-sm font-bold text-primary"><span class="material-symbols-outlined text-[18px] text-skill-writing" data-weight="fill">local_fire_department</span>27</span></td>
+            <td class="px-4 py-3"><span class="px-2.5 py-1 rounded-full bg-tertiary/10 text-tertiary text-[11px] font-bold">Subscribed</span></td>
+            <td class="px-4 py-3 text-body-sm text-on-surface-variant">30m ago</td>
+            <td class="px-4 py-3"><div class="flex items-center justify-end gap-1">
+              <a href="12-student-detail.html" class="p-1.5 rounded-lg hover:bg-surface-container-high text-on-surface-variant hover:text-primary transition-colors" title="View"><span class="material-symbols-outlined text-[20px]">visibility</span></a>
+              <a href="15-teacher-messages.html" class="p-1.5 rounded-lg hover:bg-surface-container-high text-on-surface-variant hover:text-primary transition-colors" title="Message"><span class="material-symbols-outlined text-[20px]">forum</span></a>
+              <a href="02-teacher-add-notes.html" class="p-1.5 rounded-lg hover:bg-surface-container-high text-on-surface-variant hover:text-primary transition-colors" title="Note"><span class="material-symbols-outlined text-[20px]">edit_note</span></a>
+            </div></td>
+          </tr>
+
+          <!-- Row 8 — at risk -->
+          <tr class="student-row hover:bg-error-container/20 transition-colors bg-error-container/10" data-name="lucas silva lucas.silva@email.com" data-status="at-risk">
+            <td class="px-4 py-3"><input type="checkbox" class="row-check rounded border-outline-variant text-primary focus:ring-primary-container w-4 h-4 cursor-pointer" /></td>
+            <td class="px-4 py-3"><div class="flex items-center gap-3"><div class="w-9 h-9 rounded-full bg-error/15 text-error flex items-center justify-center font-bold text-body-sm shrink-0">LS</div><div><p class="text-body-sm font-semibold text-on-surface flex items-center gap-1">Lucas Silva <span class="material-symbols-outlined text-[14px] text-error" data-weight="fill" title="At risk">warning</span></p><p class="text-[11px] text-on-surface-variant">lucas.silva@email.com</p></div></div></td>
+            <td class="px-4 py-3"><span class="px-2.5 py-1 rounded-full bg-primary-container/20 text-primary text-[11px] font-bold">B1</span></td>
+            <td class="px-4 py-3"><div class="flex items-end gap-1.5 h-8">
+              <div class="w-2 rounded-full bg-skill-reading" style="height:50%"></div>
+              <div class="w-2 rounded-full bg-skill-listening" style="height:40%"></div>
+              <div class="w-2 rounded-full bg-skill-writing" style="height:35%"></div>
+              <div class="w-2 rounded-full bg-skill-speaking" style="height:45%"></div>
+            </div></td>
+            <td class="px-4 py-3"><div class="flex items-center gap-2"><div class="w-20 h-2 rounded-full bg-surface-container-high overflow-hidden"><div class="h-full bg-error rounded-full" style="width:22%"></div></div><span class="text-[11px] text-error font-bold">1.2h</span></div></td>
+            <td class="px-4 py-3"><span class="inline-flex items-center gap-1 text-body-sm font-bold text-on-surface-variant"><span class="material-symbols-outlined text-[18px] text-on-surface-variant/40">local_fire_department</span>1</span></td>
+            <td class="px-4 py-3"><span class="px-2.5 py-1 rounded-full bg-skill-writing/15 text-skill-writing text-[11px] font-bold">Trial</span></td>
+            <td class="px-4 py-3 text-body-sm text-error font-medium">6 days ago</td>
+            <td class="px-4 py-3"><div class="flex items-center justify-end gap-1">
+              <a href="12-student-detail.html" class="p-1.5 rounded-lg hover:bg-surface-container-high text-on-surface-variant hover:text-primary transition-colors" title="View"><span class="material-symbols-outlined text-[20px]">visibility</span></a>
+              <a href="15-teacher-messages.html" class="p-1.5 rounded-lg hover:bg-surface-container-high text-on-surface-variant hover:text-primary transition-colors" title="Message"><span class="material-symbols-outlined text-[20px]">forum</span></a>
+              <a href="02-teacher-add-notes.html" class="p-1.5 rounded-lg hover:bg-surface-container-high text-on-surface-variant hover:text-primary transition-colors" title="Note"><span class="material-symbols-outlined text-[20px]">edit_note</span></a>
+            </div></td>
+          </tr>
+
+          <!-- Row 9 -->
+          <tr class="student-row hover:bg-surface-container-low/40 transition-colors" data-name="aisha bello aisha.bello@email.com" data-status="active">
+            <td class="px-4 py-3"><input type="checkbox" class="row-check rounded border-outline-variant text-primary focus:ring-primary-container w-4 h-4 cursor-pointer" /></td>
+            <td class="px-4 py-3"><div class="flex items-center gap-3"><div class="w-9 h-9 rounded-full bg-skill-reading/20 text-skill-reading flex items-center justify-center font-bold text-body-sm shrink-0">AB</div><div><p class="text-body-sm font-semibold text-on-surface">Aisha Bello</p><p class="text-[11px] text-on-surface-variant">aisha.bello@email.com</p></div></div></td>
+            <td class="px-4 py-3"><span class="px-2.5 py-1 rounded-full bg-primary-container/20 text-primary text-[11px] font-bold">A2</span></td>
+            <td class="px-4 py-3"><div class="flex items-end gap-1.5 h-8">
+              <div class="w-2 rounded-full bg-skill-reading" style="height:55%"></div>
+              <div class="w-2 rounded-full bg-skill-listening" style="height:60%"></div>
+              <div class="w-2 rounded-full bg-skill-writing" style="height:50%"></div>
+              <div class="w-2 rounded-full bg-skill-speaking" style="height:65%"></div>
+            </div></td>
+            <td class="px-4 py-3"><div class="flex items-center gap-2"><div class="w-20 h-2 rounded-full bg-surface-container-high overflow-hidden"><div class="h-full bg-primary rounded-full" style="width:62%"></div></div><span class="text-[11px] text-on-surface-variant font-medium">3.5h</span></div></td>
+            <td class="px-4 py-3"><span class="inline-flex items-center gap-1 text-body-sm font-bold text-primary"><span class="material-symbols-outlined text-[18px] text-skill-writing" data-weight="fill">local_fire_department</span>8</span></td>
+            <td class="px-4 py-3"><span class="px-2.5 py-1 rounded-full bg-tertiary/10 text-tertiary text-[11px] font-bold">Subscribed</span></td>
+            <td class="px-4 py-3 text-body-sm text-on-surface-variant">1 day ago</td>
+            <td class="px-4 py-3"><div class="flex items-center justify-end gap-1">
+              <a href="12-student-detail.html" class="p-1.5 rounded-lg hover:bg-surface-container-high text-on-surface-variant hover:text-primary transition-colors" title="View"><span class="material-symbols-outlined text-[20px]">visibility</span></a>
+              <a href="15-teacher-messages.html" class="p-1.5 rounded-lg hover:bg-surface-container-high text-on-surface-variant hover:text-primary transition-colors" title="Message"><span class="material-symbols-outlined text-[20px]">forum</span></a>
+              <a href="02-teacher-add-notes.html" class="p-1.5 rounded-lg hover:bg-surface-container-high text-on-surface-variant hover:text-primary transition-colors" title="Note"><span class="material-symbols-outlined text-[20px]">edit_note</span></a>
+            </div></td>
+          </tr>
+
+          <!-- Row 10 -->
+          <tr class="student-row hover:bg-surface-container-low/40 transition-colors" data-name="oliver brandt oliver.brandt@email.com" data-status="active">
+            <td class="px-4 py-3"><input type="checkbox" class="row-check rounded border-outline-variant text-primary focus:ring-primary-container w-4 h-4 cursor-pointer" /></td>
+            <td class="px-4 py-3"><div class="flex items-center gap-3"><div class="w-9 h-9 rounded-full bg-skill-listening/20 text-skill-listening flex items-center justify-center font-bold text-body-sm shrink-0">OB</div><div><p class="text-body-sm font-semibold text-on-surface">Oliver Brandt</p><p class="text-[11px] text-on-surface-variant">oliver.brandt@email.com</p></div></div></td>
+            <td class="px-4 py-3"><span class="px-2.5 py-1 rounded-full bg-primary-container/20 text-primary text-[11px] font-bold">B2</span></td>
+            <td class="px-4 py-3"><div class="flex items-end gap-1.5 h-8">
+              <div class="w-2 rounded-full bg-skill-reading" style="height:72%"></div>
+              <div class="w-2 rounded-full bg-skill-listening" style="height:78%"></div>
+              <div class="w-2 rounded-full bg-skill-writing" style="height:68%"></div>
+              <div class="w-2 rounded-full bg-skill-speaking" style="height:74%"></div>
+            </div></td>
+            <td class="px-4 py-3"><div class="flex items-center gap-2"><div class="w-20 h-2 rounded-full bg-surface-container-high overflow-hidden"><div class="h-full bg-primary rounded-full" style="width:74%"></div></div><span class="text-[11px] text-on-surface-variant font-medium">4.4h</span></div></td>
+            <td class="px-4 py-3"><span class="inline-flex items-center gap-1 text-body-sm font-bold text-primary"><span class="material-symbols-outlined text-[18px] text-skill-writing" data-weight="fill">local_fire_department</span>15</span></td>
+            <td class="px-4 py-3"><span class="px-2.5 py-1 rounded-full bg-tertiary/10 text-tertiary text-[11px] font-bold">Subscribed</span></td>
+            <td class="px-4 py-3 text-body-sm text-on-surface-variant">4h ago</td>
+            <td class="px-4 py-3"><div class="flex items-center justify-end gap-1">
+              <a href="12-student-detail.html" class="p-1.5 rounded-lg hover:bg-surface-container-high text-on-surface-variant hover:text-primary transition-colors" title="View"><span class="material-symbols-outlined text-[20px]">visibility</span></a>
+              <a href="15-teacher-messages.html" class="p-1.5 rounded-lg hover:bg-surface-container-high text-on-surface-variant hover:text-primary transition-colors" title="Message"><span class="material-symbols-outlined text-[20px]">forum</span></a>
+              <a href="02-teacher-add-notes.html" class="p-1.5 rounded-lg hover:bg-surface-container-high text-on-surface-variant hover:text-primary transition-colors" title="Note"><span class="material-symbols-outlined text-[20px]">edit_note</span></a>
+            </div></td>
+          </tr>
+
+          <!-- Row 11 — trial -->
+          <tr class="student-row hover:bg-surface-container-low/40 transition-colors" data-name="priya nair priya.nair@email.com" data-status="active">
+            <td class="px-4 py-3"><input type="checkbox" class="row-check rounded border-outline-variant text-primary focus:ring-primary-container w-4 h-4 cursor-pointer" /></td>
+            <td class="px-4 py-3"><div class="flex items-center gap-3"><div class="w-9 h-9 rounded-full bg-skill-speaking/20 text-skill-speaking flex items-center justify-center font-bold text-body-sm shrink-0">PN</div><div><p class="text-body-sm font-semibold text-on-surface">Priya Nair</p><p class="text-[11px] text-on-surface-variant">priya.nair@email.com</p></div></div></td>
+            <td class="px-4 py-3"><span class="px-2.5 py-1 rounded-full bg-primary-container/20 text-primary text-[11px] font-bold">B1</span></td>
+            <td class="px-4 py-3"><div class="flex items-end gap-1.5 h-8">
+              <div class="w-2 rounded-full bg-skill-reading" style="height:68%"></div>
+              <div class="w-2 rounded-full bg-skill-listening" style="height:62%"></div>
+              <div class="w-2 rounded-full bg-skill-writing" style="height:72%"></div>
+              <div class="w-2 rounded-full bg-skill-speaking" style="height:58%"></div>
+            </div></td>
+            <td class="px-4 py-3"><div class="flex items-center gap-2"><div class="w-20 h-2 rounded-full bg-surface-container-high overflow-hidden"><div class="h-full bg-primary rounded-full" style="width:66%"></div></div><span class="text-[11px] text-on-surface-variant font-medium">3.9h</span></div></td>
+            <td class="px-4 py-3"><span class="inline-flex items-center gap-1 text-body-sm font-bold text-primary"><span class="material-symbols-outlined text-[18px] text-skill-writing" data-weight="fill">local_fire_department</span>6</span></td>
+            <td class="px-4 py-3"><span class="px-2.5 py-1 rounded-full bg-skill-writing/15 text-skill-writing text-[11px] font-bold">Trial</span></td>
+            <td class="px-4 py-3 text-body-sm text-on-surface-variant">7h ago</td>
+            <td class="px-4 py-3"><div class="flex items-center justify-end gap-1">
+              <a href="12-student-detail.html" class="p-1.5 rounded-lg hover:bg-surface-container-high text-on-surface-variant hover:text-primary transition-colors" title="View"><span class="material-symbols-outlined text-[20px]">visibility</span></a>
+              <a href="15-teacher-messages.html" class="p-1.5 rounded-lg hover:bg-surface-container-high text-on-surface-variant hover:text-primary transition-colors" title="Message"><span class="material-symbols-outlined text-[20px]">forum</span></a>
+              <a href="02-teacher-add-notes.html" class="p-1.5 rounded-lg hover:bg-surface-container-high text-on-surface-variant hover:text-primary transition-colors" title="Note"><span class="material-symbols-outlined text-[20px]">edit_note</span></a>
+            </div></td>
+          </tr>
+
+          <!-- Row 12 — at risk + unsubscribed -->
+          <tr class="student-row hover:bg-error-container/20 transition-colors bg-error-container/10 opacity-90" data-name="emma johansson emma.johansson@email.com" data-status="at-risk unsubscribed">
+            <td class="px-4 py-3"><input type="checkbox" class="row-check rounded border-outline-variant text-primary focus:ring-primary-container w-4 h-4 cursor-pointer" /></td>
+            <td class="px-4 py-3"><div class="flex items-center gap-3"><div class="w-9 h-9 rounded-full bg-error/15 text-error flex items-center justify-center font-bold text-body-sm shrink-0">EJ</div><div><p class="text-body-sm font-semibold text-on-surface flex items-center gap-1">Emma Johansson <span class="material-symbols-outlined text-[14px] text-error" data-weight="fill" title="At risk">warning</span></p><p class="text-[11px] text-on-surface-variant">emma.johansson@email.com</p></div></div></td>
+            <td class="px-4 py-3"><span class="px-2.5 py-1 rounded-full bg-primary-container/20 text-primary text-[11px] font-bold">A1</span></td>
+            <td class="px-4 py-3"><div class="flex items-end gap-1.5 h-8">
+              <div class="w-2 rounded-full bg-skill-reading/60" style="height:18%"></div>
+              <div class="w-2 rounded-full bg-skill-listening/60" style="height:22%"></div>
+              <div class="w-2 rounded-full bg-skill-writing/60" style="height:15%"></div>
+              <div class="w-2 rounded-full bg-skill-speaking/60" style="height:12%"></div>
+            </div></td>
+            <td class="px-4 py-3"><div class="flex items-center gap-2"><div class="w-20 h-2 rounded-full bg-surface-container-high overflow-hidden"><div class="h-full bg-error rounded-full" style="width:8%"></div></div><span class="text-[11px] text-error font-bold">0.3h</span></div></td>
+            <td class="px-4 py-3"><span class="inline-flex items-center gap-1 text-body-sm font-bold text-on-surface-variant"><span class="material-symbols-outlined text-[18px] text-on-surface-variant/40">local_fire_department</span>0</span></td>
+            <td class="px-4 py-3"><span class="px-2.5 py-1 rounded-full bg-error/10 text-error text-[11px] font-bold">Unsubscribed</span></td>
+            <td class="px-4 py-3 text-body-sm text-error font-medium">12 days ago</td>
+            <td class="px-4 py-3"><div class="flex items-center justify-end gap-1">
+              <a href="12-student-detail.html" class="p-1.5 rounded-lg hover:bg-surface-container-high text-on-surface-variant hover:text-primary transition-colors" title="View"><span class="material-symbols-outlined text-[20px]">visibility</span></a>
+              <a href="15-teacher-messages.html" class="p-1.5 rounded-lg hover:bg-surface-container-high text-on-surface-variant hover:text-primary transition-colors" title="Message"><span class="material-symbols-outlined text-[20px]">forum</span></a>
+              <a href="02-teacher-add-notes.html" class="p-1.5 rounded-lg hover:bg-surface-container-high text-on-surface-variant hover:text-primary transition-colors" title="Note"><span class="material-symbols-outlined text-[20px]">edit_note</span></a>
+            </div></td>
+          </tr>
+
+        </tbody>
+      </table>
+    </div>
+    <div id="noResults" class="hidden text-center py-12 text-on-surface-variant">
+      <span class="material-symbols-outlined text-[40px] text-on-surface-variant/40">search_off</span>
+      <p class="text-body-sm mt-2">No students match your search.</p>
+    </div>
+  </section>
+
+  <!-- Stat cards -->
+  <section class="relative z-10 grid grid-cols-1 sm:grid-cols-3 gap-bento-gap">
+    <div class="glass-card bento-hover rounded-xl p-5 flex items-center gap-4">
+      <div class="w-12 h-12 rounded-xl bg-tertiary/15 text-tertiary flex items-center justify-center"><span class="material-symbols-outlined" data-weight="fill">bolt</span></div>
+      <div>
+        <p class="text-label-caps font-label-caps text-on-surface-variant/70">Active this week</p>
+        <p class="text-headline-md font-headline-md text-on-surface">19<span class="text-body-md text-on-surface-variant">/24</span></p>
+      </div>
+    </div>
+    <div class="glass-card bento-hover rounded-xl p-5 flex items-center gap-4">
+      <div class="w-12 h-12 rounded-xl bg-error/15 text-error flex items-center justify-center"><span class="material-symbols-outlined" data-weight="fill">warning</span></div>
+      <div>
+        <p class="text-label-caps font-label-caps text-on-surface-variant/70">At risk</p>
+        <p class="text-headline-md font-headline-md text-error">3</p>
+      </div>
+    </div>
+    <div class="glass-card bento-hover rounded-xl p-5 flex items-center gap-4">
+      <div class="w-12 h-12 rounded-xl bg-skill-writing/15 text-skill-writing flex items-center justify-center"><span class="material-symbols-outlined" data-weight="fill">local_fire_department</span></div>
+      <div>
+        <p class="text-label-caps font-label-caps text-on-surface-variant/70">Avg streak</p>
+        <p class="text-headline-md font-headline-md text-on-surface">9.3<span class="text-body-md text-on-surface-variant"> days</span></p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<script>
+(function () {
+  // ---- Search filter ----
+  var search = document.getElementById('studentSearch');
+  var rows = Array.prototype.slice.call(document.querySelectorAll('#studentTable .student-row'));
+  var noResults = document.getElementById('noResults');
+  var activeFilter = 'all';
+
+  function applyFilters() {
+    var q = (search.value || '').toLowerCase().trim();
+    var visible = 0;
+    rows.forEach(function (row) {
+      var name = (row.getAttribute('data-name') || '').toLowerCase();
+      var status = (row.getAttribute('data-status') || '');
+      var matchesSearch = !q || name.indexOf(q) !== -1;
+      var matchesFilter = activeFilter === 'all' || status.indexOf(activeFilter) !== -1;
+      var show = matchesSearch && matchesFilter;
+      row.style.display = show ? '' : 'none';
+      if (show) visible++;
+    });
+    noResults.classList.toggle('hidden', visible !== 0);
+  }
+  search.addEventListener('input', applyFilters);
+
+  // ---- Filter chips ----
+  var chips = Array.prototype.slice.call(document.querySelectorAll('#filterChips .chip'));
+  chips.forEach(function (chip) {
+    chip.addEventListener('click', function () {
+      chips.forEach(function (c) {
+        c.classList.remove('is-active', 'bg-primary-container', 'text-on-primary-container', 'border-primary-container');
+        c.classList.add('bg-surface-container-lowest/60', 'text-on-surface-variant', 'border-outline-variant');
+      });
+      chip.classList.add('is-active', 'bg-primary-container', 'text-on-primary-container', 'border-primary-container');
+      chip.classList.remove('bg-surface-container-lowest/60', 'text-on-surface-variant', 'border-outline-variant');
+      activeFilter = chip.getAttribute('data-filter');
+      applyFilters();
+    });
+  });
+
+  // ---- Bulk action bar / checkboxes ----
+  var checks = Array.prototype.slice.call(document.querySelectorAll('.row-check'));
+  var selectAll = document.getElementById('selectAll');
+  var bulkLabel = document.getElementById('bulkLabel');
+  var bulkMessage = document.getElementById('bulkMessage');
+  var bulkAssign = document.getElementById('bulkAssign');
+
+  function setBulkActive(active, count) {
+    [bulkMessage, bulkAssign].forEach(function (btn) {
+      if (active) {
+        btn.disabled = false;
+        btn.classList.remove('text-on-surface-variant/40', 'bg-surface-container-high/40', 'cursor-not-allowed', 'border-outline-variant/50');
+        btn.classList.add('bg-primary', 'text-on-primary', 'border-primary', 'shadow-[0_4px_0_0_#832600]', 'active:translate-y-[4px]', 'active:shadow-none', 'cursor-pointer');
+      } else {
+        btn.disabled = true;
+        btn.classList.add('text-on-surface-variant/40', 'bg-surface-container-high/40', 'cursor-not-allowed', 'border-outline-variant/50');
+        btn.classList.remove('bg-primary', 'text-on-primary', 'border-primary', 'shadow-[0_4px_0_0_#832600]', 'active:translate-y-[4px]', 'active:shadow-none', 'cursor-pointer');
+      }
+    });
+    bulkLabel.innerHTML = active
+      ? '<span class="material-symbols-outlined text-[18px] text-primary" data-weight="fill">check_box</span> ' + count + ' student' + (count === 1 ? '' : 's') + ' selected'
+      : '<span class="material-symbols-outlined text-[18px] text-on-surface-variant">check_box_outline_blank</span> Select students to message or assign';
+  }
+
+  function updateBulk() {
+    var count = checks.filter(function (c) { return c.checked; }).length;
+    setBulkActive(count > 0, count);
+  }
+  checks.forEach(function (c) { c.addEventListener('change', updateBulk); });
+  if (selectAll) {
+    selectAll.addEventListener('change', function () {
+      checks.forEach(function (c) {
+        if (c.closest('tr').style.display !== 'none') c.checked = selectAll.checked;
+      });
+      updateBulk();
+    });
+  }
+})();
+</script>
+<script src="lingualoop.js"></script>
+</body>
+</html>

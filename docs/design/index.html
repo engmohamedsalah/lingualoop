@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🎈 LinguaLoop — Mockup Gallery</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+<script>
+tailwind.config = {
+  darkMode: "class",
+  theme: { extend: {
+    colors: {
+      "primary": "#ab3500","primary-container": "#ff6b35","on-primary": "#ffffff","on-primary-container": "#5f1900",
+      "background": "#fff8f6","surface": "#fff8f6","surface-container-low": "#fff1ed","surface-container": "#ffe9e3",
+      "surface-container-high": "#fde3db","surface-container-highest": "#f7ddd5","surface-container-lowest": "#ffffff",
+      "on-surface": "#261814","on-surface-variant": "#594139","outline": "#8d7168","outline-variant": "#e1bfb5",
+      "skill-reading": "#4361EE","skill-listening": "#4CC9F0","skill-writing": "#FB8B24","skill-speaking": "#B5179E",
+      "secondary": "#8429c8","secondary-container": "#9e49e3","tertiary": "#00677e","tertiary-container": "#00a7cb",
+    },
+    fontFamily: {
+      "headline-md":["Lexend","sans-serif"],"display-lg":["Lexend","sans-serif"],
+      "body-md":["Inter","sans-serif"],"body-sm":["Inter","sans-serif"],
+      "label-caps":["Inter","sans-serif"],"title-sm":["Lexend","sans-serif"]
+    },
+    fontSize: {
+      "display-lg":["48px",{lineHeight:"56px",letterSpacing:"-0.02em",fontWeight:"700"}],
+      "headline-md":["24px",{lineHeight:"32px",fontWeight:"600"}],
+      "title-sm":["18px",{lineHeight:"24px",fontWeight:"600"}],
+      "body-md":["16px",{lineHeight:"24px",fontWeight:"400"}],
+      "body-sm":["14px",{lineHeight:"20px",fontWeight:"400"}],
+      "label-caps":["12px",{lineHeight:"16px",letterSpacing:"0.05em",fontWeight:"700"}],
+    }
+  }}
+}
+</script>
+<style>
+.glass-card{background-color:rgba(255,255,255,0.7);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,0.4);box-shadow:0 4px 6px -1px rgba(251,139,36,0.15)}
+.blur-blob{position:absolute;filter:blur(80px);z-index:-1;opacity:0.4}
+.material-symbols-outlined{font-variation-settings:'FILL' 0,'wght' 400,'GRAD' 0,'opsz' 24}
+</style>
+</head>
+<body class="bg-background text-on-surface font-body-md min-h-screen relative overflow-x-hidden">
+<div class="blur-blob bg-primary-container w-96 h-96 rounded-full top-[-10%] left-[20%]"></div>
+<div class="blur-blob bg-skill-listening w-80 h-80 rounded-full bottom-[10%] right-[-5%]"></div>
+
+<div class="relative z-10 max-w-6xl mx-auto px-8 py-16">
+  <div class="text-center mb-12">
+    <div class="w-20 h-20 rounded-full bg-primary-container flex items-center justify-center mx-auto mb-4">
+      <span class="text-4xl">🎈</span>
+    </div>
+    <h1 class="text-display-lg font-display-lg text-on-surface mb-2">LinguaLoop Mockups</h1>
+    <p class="text-body-md font-body-md text-on-surface-variant">Full design system inspired by Google Stitch · Vibrant Scholastic theme</p>
+    <div class="flex gap-2 justify-center mt-4 flex-wrap">
+      <span class="bg-surface-container-low text-on-surface-variant text-label-caps font-label-caps px-3 py-1 rounded-full">24 Screens · 2 apps</span>
+      <span class="bg-primary-container text-on-primary text-label-caps font-label-caps px-3 py-1 rounded-full">Lexend + Inter</span>
+      <span class="bg-skill-speaking text-white text-label-caps font-label-caps px-3 py-1 rounded-full">Stitch Design</span>
+    </div>
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+
+  <!-- Teacher App Section -->
+  <div class="md:col-span-2 lg:col-span-3">
+    <h2 class="text-headline-md font-headline-md text-primary mb-4 flex items-center gap-2">
+      <span class="material-symbols-outlined">school</span> Teacher App
+      <span class="text-label-caps font-label-caps bg-primary-container/20 text-primary px-2 py-0.5 rounded-full">separate workspace</span>
+    </h2>
+  </div>
+  <a href="01-teacher-dashboard.html" class="glass-card rounded-xl overflow-hidden hover:scale-[1.02] transition-all group block">
+    <div class="h-32 bg-gradient-to-br from-primary-container to-primary flex items-center justify-center"><span class="material-symbols-outlined text-white text-5xl">dashboard</span></div>
+    <div class="p-4"><div class="text-label-caps font-label-caps text-on-surface-variant">01</div><div class="text-title-sm font-headline-md mt-1">Teacher Dashboard</div><div class="text-body-sm font-body-sm text-on-surface-variant mt-1">KPIs · Quick actions · Proficiency · Roster</div></div>
+  </a>
+  <a href="14-teacher-students.html" class="glass-card rounded-xl overflow-hidden hover:scale-[1.02] transition-all group block">
+    <div class="h-32 bg-gradient-to-br from-tertiary to-tertiary-container flex items-center justify-center"><span class="material-symbols-outlined text-white text-5xl">groups</span></div>
+    <div class="p-4"><div class="text-label-caps font-label-caps text-on-surface-variant">14</div><div class="text-title-sm font-headline-md mt-1">Students</div><div class="text-body-sm font-body-sm text-on-surface-variant mt-1">Roster · Filters · Bulk message/assign · Status</div></div>
+  </a>
+  <a href="15-teacher-messages.html" class="glass-card rounded-xl overflow-hidden hover:scale-[1.02] transition-all group block">
+    <div class="h-32 bg-gradient-to-br from-primary to-skill-writing flex items-center justify-center"><span class="material-symbols-outlined text-white text-5xl">forum</span></div>
+    <div class="p-4"><div class="text-label-caps font-label-caps text-on-surface-variant">15</div><div class="text-title-sm font-headline-md mt-1">Messages</div><div class="text-body-sm font-body-sm text-on-surface-variant mt-1">DMs · Broadcast · Quick replies · AI nudge</div></div>
+  </a>
+  <a href="16-teacher-leaderboard.html" class="glass-card rounded-xl overflow-hidden hover:scale-[1.02] transition-all group block">
+    <div class="h-32 bg-gradient-to-br from-skill-writing to-primary-container flex items-center justify-center"><span class="material-symbols-outlined text-white text-5xl">trophy</span></div>
+    <div class="p-4"><div class="text-label-caps font-label-caps text-on-surface-variant">16</div><div class="text-title-sm font-headline-md mt-1">Leaderboard</div><div class="text-body-sm font-body-sm text-on-surface-variant mt-1">Podium · Ranks · Anonymous mode · Awards</div></div>
+  </a>
+  <a href="17-teacher-challenges.html" class="glass-card rounded-xl overflow-hidden hover:scale-[1.02] transition-all group block">
+    <div class="h-32 bg-gradient-to-br from-skill-speaking to-secondary flex items-center justify-center"><span class="material-symbols-outlined text-white text-5xl">exercise</span></div>
+    <div class="p-4"><div class="text-label-caps font-label-caps text-on-surface-variant">17</div><div class="text-title-sm font-headline-md mt-1">Challenges</div><div class="text-body-sm font-body-sm text-on-surface-variant mt-1">Competitions · Templates · Re-engagement</div></div>
+  </a>
+  <a href="18-teacher-assignments.html" class="glass-card rounded-xl overflow-hidden hover:scale-[1.02] transition-all group block">
+    <div class="h-32 bg-gradient-to-br from-skill-reading to-tertiary flex items-center justify-center"><span class="material-symbols-outlined text-white text-5xl">assignment</span></div>
+    <div class="p-4"><div class="text-label-caps font-label-caps text-on-surface-variant">18</div><div class="text-title-sm font-headline-md mt-1">Assignments</div><div class="text-body-sm font-body-sm text-on-surface-variant mt-1">Assign items · Track completion · Remind</div></div>
+  </a>
+  <a href="19-teacher-reports.html" class="glass-card rounded-xl overflow-hidden hover:scale-[1.02] transition-all group block">
+    <div class="h-32 bg-gradient-to-br from-secondary to-skill-listening flex items-center justify-center"><span class="material-symbols-outlined text-white text-5xl">monitoring</span></div>
+    <div class="p-4"><div class="text-label-caps font-label-caps text-on-surface-variant">19</div><div class="text-title-sm font-headline-md mt-1">Reports</div><div class="text-body-sm font-body-sm text-on-surface-variant mt-1">KPIs · Charts · At-risk · Export · B2B share</div></div>
+  </a>
+  <a href="02-teacher-add-notes.html" class="glass-card rounded-xl overflow-hidden hover:scale-[1.02] transition-all group block">
+    <div class="h-32 bg-gradient-to-br from-secondary-container to-secondary flex items-center justify-center"><span class="material-symbols-outlined text-white text-5xl">edit_note</span></div>
+    <div class="p-4"><div class="text-label-caps font-label-caps text-on-surface-variant">02</div><div class="text-title-sm font-headline-md mt-1">Add Notes</div><div class="text-body-sm font-body-sm text-on-surface-variant mt-1">For any student · Note or language items</div></div>
+  </a>
+  <a href="24-teacher-add-items.html" class="glass-card rounded-xl overflow-hidden hover:scale-[1.02] transition-all group block">
+    <div class="h-32 bg-gradient-to-br from-skill-writing to-skill-speaking flex items-center justify-center"><span class="material-symbols-outlined text-white text-5xl">library_add</span></div>
+    <div class="p-4"><div class="text-label-caps font-label-caps text-on-surface-variant">24</div><div class="text-title-sm font-headline-md mt-1">Add Language Items</div><div class="text-body-sm font-body-sm text-on-surface-variant mt-1">Push vocab/grammar to 1 · many · whole class</div></div>
+  </a>
+  <a href="12-student-detail.html" class="glass-card rounded-xl overflow-hidden hover:scale-[1.02] transition-all group block">
+    <div class="h-32 bg-gradient-to-br from-skill-reading to-secondary flex items-center justify-center"><span class="material-symbols-outlined text-white text-5xl">person_search</span></div>
+    <div class="p-4"><div class="text-label-caps font-label-caps text-on-surface-variant">12</div><div class="text-title-sm font-headline-md mt-1">Student Detail</div><div class="text-body-sm font-body-sm text-on-surface-variant mt-1">Per-skill CEFR · Activity · Notes timeline</div></div>
+  </a>
+
+  <!-- Student Portal Section -->
+  <div class="md:col-span-2 lg:col-span-3 mt-4">
+    <h2 class="text-headline-md font-headline-md text-primary mb-4 flex items-center gap-2">
+      <span class="material-symbols-outlined">school</span> Student Portal
+    </h2>
+  </div>
+  <a href="03-learner-dashboard.html" class="glass-card rounded-xl overflow-hidden hover:scale-[1.02] transition-all group block">
+    <div class="h-32 bg-gradient-to-br from-skill-reading to-skill-listening flex items-center justify-center"><span class="material-symbols-outlined text-white text-5xl">home</span></div>
+    <div class="p-4"><div class="text-label-caps font-label-caps text-on-surface-variant">03</div><div class="text-title-sm font-headline-md mt-1">Learner Home</div><div class="text-body-sm font-body-sm text-on-surface-variant mt-1">Hero card · Level strip · Bento grid · XP</div></div>
+  </a>
+  <a href="04-session-capture.html" class="glass-card rounded-xl overflow-hidden hover:scale-[1.02] transition-all group block">
+    <div class="h-32 bg-gradient-to-br from-skill-listening to-tertiary-container flex items-center justify-center"><span class="material-symbols-outlined text-white text-5xl">add_circle</span></div>
+    <div class="p-4"><div class="text-label-caps font-label-caps text-on-surface-variant">04</div><div class="text-title-sm font-headline-md mt-1">Session Capture</div><div class="text-body-sm font-body-sm text-on-surface-variant mt-1">Two-column · Notes + Resources · Build plan</div></div>
+  </a>
+  <a href="05-study-plan.html" class="glass-card rounded-xl overflow-hidden hover:scale-[1.02] transition-all group block">
+    <div class="h-32 bg-gradient-to-br from-skill-writing to-primary-container flex items-center justify-center"><span class="material-symbols-outlined text-white text-5xl">menu_book</span></div>
+    <div class="p-4"><div class="text-label-caps font-label-caps text-on-surface-variant">05</div><div class="text-title-sm font-headline-md mt-1">Study Plan</div><div class="text-body-sm font-body-sm text-on-surface-variant mt-1">AI-generated items · Skill badges · Source tags</div></div>
+  </a>
+  <a href="06-practice-modes.html" class="glass-card rounded-xl overflow-hidden hover:scale-[1.02] transition-all group block">
+    <div class="h-32 bg-gradient-to-br from-secondary to-secondary-container flex items-center justify-center"><span class="material-symbols-outlined text-white text-5xl">school</span></div>
+    <div class="p-4"><div class="text-label-caps font-label-caps text-on-surface-variant">06</div><div class="text-title-sm font-headline-md mt-1">Practice Modes</div><div class="text-body-sm font-body-sm text-on-surface-variant mt-1">See it your way · Visual · Reading · Audio · Doing</div></div>
+  </a>
+  <a href="07-writing-feedback.html" class="glass-card rounded-xl overflow-hidden hover:scale-[1.02] transition-all group block">
+    <div class="h-32 bg-gradient-to-br from-skill-writing to-primary flex items-center justify-center"><span class="material-symbols-outlined text-white text-5xl">edit_note</span></div>
+    <div class="p-4"><div class="text-label-caps font-label-caps text-on-surface-variant">07</div><div class="text-title-sm font-headline-md mt-1">Writing + Feedback</div><div class="text-body-sm font-body-sm text-on-surface-variant mt-1">AI graded · IELTS criteria · Inline corrections</div></div>
+  </a>
+  <a href="08-speaking.html" class="glass-card rounded-xl overflow-hidden hover:scale-[1.02] transition-all group block">
+    <div class="h-32 bg-gradient-to-br from-skill-speaking to-secondary-container flex items-center justify-center"><span class="material-symbols-outlined text-white text-5xl">mic</span></div>
+    <div class="p-4"><div class="text-label-caps font-label-caps text-on-surface-variant">08</div><div class="text-title-sm font-headline-md mt-1">Speaking Practice</div><div class="text-body-sm font-body-sm text-on-surface-variant mt-1">Record · Transcribe · AI feedback</div></div>
+  </a>
+  <a href="09-progress.html" class="glass-card rounded-xl overflow-hidden hover:scale-[1.02] transition-all group block">
+    <div class="h-32 bg-gradient-to-br from-tertiary-container to-skill-reading flex items-center justify-center"><span class="material-symbols-outlined text-white text-5xl">leaderboard</span></div>
+    <div class="p-4"><div class="text-label-caps font-label-caps text-on-surface-variant">09</div><div class="text-title-sm font-headline-md mt-1">Progress</div><div class="text-body-sm font-body-sm text-on-surface-variant mt-1">CEFR sliders · Bar chart · Mock test CTA</div></div>
+  </a>
+  <!-- My Lessons sub-section (living lessons) -->
+  <div class="md:col-span-2 lg:col-span-3 mt-2">
+    <h3 class="text-title-sm font-title-sm text-on-surface-variant mb-3 flex items-center gap-2">
+      <span class="material-symbols-outlined text-[20px]">auto_stories</span> My Lessons — train on YOUR lessons
+    </h3>
+  </div>
+  <a href="20-my-lessons.html" class="glass-card rounded-xl overflow-hidden hover:scale-[1.02] transition-all group block">
+    <div class="h-32 bg-gradient-to-br from-skill-reading to-primary-container flex items-center justify-center"><span class="material-symbols-outlined text-white text-5xl">auto_stories</span></div>
+    <div class="p-4"><div class="text-label-caps font-label-caps text-on-surface-variant">20</div><div class="text-title-sm font-headline-md mt-1">My Lessons</div><div class="text-body-sm font-body-sm text-on-surface-variant mt-1">Your corpus · Per-aspect counts · Needs review</div></div>
+  </a>
+  <a href="21-lesson-detail.html" class="glass-card rounded-xl overflow-hidden hover:scale-[1.02] transition-all group block">
+    <div class="h-32 bg-gradient-to-br from-primary-container to-skill-writing flex items-center justify-center"><span class="material-symbols-outlined text-white text-5xl">menu_book</span></div>
+    <div class="p-4"><div class="text-label-caps font-label-caps text-on-surface-variant">21</div><div class="text-title-sm font-headline-md mt-1">Lesson Detail</div><div class="text-body-sm font-body-sm text-on-surface-variant mt-1">Living doc · Notes+files · Extracted · AI suggests</div></div>
+  </a>
+  <a href="22-language-review.html" class="glass-card rounded-xl overflow-hidden hover:scale-[1.02] transition-all group block">
+    <div class="h-32 bg-gradient-to-br from-skill-listening to-secondary flex items-center justify-center"><span class="material-symbols-outlined text-white text-5xl">style</span></div>
+    <div class="p-4"><div class="text-label-caps font-label-caps text-on-surface-variant">22</div><div class="text-title-sm font-headline-md mt-1">Language Review</div><div class="text-body-sm font-body-sm text-on-surface-variant mt-1">All aspects · Flashcard/gap-fill/build/listen</div></div>
+  </a>
+  <a href="23-notifications.html" class="glass-card rounded-xl overflow-hidden hover:scale-[1.02] transition-all group block">
+    <div class="h-32 bg-gradient-to-br from-skill-speaking to-tertiary flex items-center justify-center"><span class="material-symbols-outlined text-white text-5xl">notifications</span></div>
+    <div class="p-4"><div class="text-label-caps font-label-caps text-on-surface-variant">23</div><div class="text-title-sm font-headline-md mt-1">Notifications</div><div class="text-body-sm font-body-sm text-on-surface-variant mt-1">Reminders · Teacher updates · AI suggestions</div></div>
+  </a>
+  <a href="11-levelup.html" class="glass-card rounded-xl overflow-hidden hover:scale-[1.02] transition-all group block">
+    <div class="h-32 bg-gradient-to-br from-primary to-skill-writing flex items-center justify-center"><span class="material-symbols-outlined text-white text-5xl">celebration</span></div>
+    <div class="p-4"><div class="text-label-caps font-label-caps text-on-surface-variant">11</div><div class="text-title-sm font-headline-md mt-1">Level Up!</div><div class="text-body-sm font-body-sm text-on-surface-variant mt-1">Celebration · XP · Badge · Vibe-aware</div></div>
+  </a>
+
+  <!-- Setup Section -->
+  <div class="md:col-span-2 lg:col-span-3 mt-4">
+    <h2 class="text-headline-md font-headline-md text-primary mb-4 flex items-center gap-2">
+      <span class="material-symbols-outlined">flight_takeoff</span> Setup
+    </h2>
+  </div>
+  <a href="10-onboarding.html" class="glass-card rounded-xl overflow-hidden hover:scale-[1.02] transition-all group block">
+    <div class="h-32 bg-gradient-to-br from-primary-fixed-dim to-primary-container flex items-center justify-center"><span class="material-symbols-outlined text-white text-5xl">flight_takeoff</span></div>
+    <div class="p-4"><div class="text-label-caps font-label-caps text-on-surface-variant">10</div><div class="text-title-sm font-headline-md mt-1">Onboarding</div><div class="text-body-sm font-body-sm text-on-surface-variant mt-1">Learning style · Vibe · Mascot Loopie</div></div>
+  </a>
+  <a href="13-placement.html" class="glass-card rounded-xl overflow-hidden hover:scale-[1.02] transition-all group block">
+    <div class="h-32 bg-gradient-to-br from-skill-listening to-tertiary flex items-center justify-center"><span class="material-symbols-outlined text-white text-5xl">quiz</span></div>
+    <div class="p-4"><div class="text-label-caps font-label-caps text-on-surface-variant">13</div><div class="text-title-sm font-headline-md mt-1">Placement Test</div><div class="text-body-sm font-body-sm text-on-surface-variant mt-1">Adaptive quiz · Starting level · Never blank</div></div>
+  </a>
+
+  </div>
+
+  <div class="text-center mt-12 text-body-sm font-body-sm text-on-surface-variant">
+    <p>Design System: <strong class="text-primary">Vibrant Scholastic</strong> from Google Stitch</p>
+    <p class="mt-1">Lexend · Inter · #ff6b35 · Glass cards · Bento grid</p>
+  </div>
+</div>
+</body>
+</html>

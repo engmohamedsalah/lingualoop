@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>LinguaLoop — Home</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700&family=Inter:wght@400;500;700&display=swap" rel="stylesheet"/>
+<script>
+tailwind.config = {
+  darkMode: "class",
+  theme: { extend: {
+    colors: {
+      "on-tertiary-fixed-variant": "#004e60","error": "#ba1a1a","primary": "#ab3500",
+      "surface-tint": "#ab3500","tertiary-fixed": "#b5ebff","on-secondary": "#ffffff",
+      "skill-listening": "#4CC9F0","secondary": "#8429c8","surface-bright": "#fff8f6",
+      "skill-reading": "#4361EE","on-secondary-container": "#fffbff","on-tertiary-fixed": "#001f28",
+      "surface-container-low": "#fff1ed","surface-container-highest": "#f7ddd5",
+      "skill-writing": "#FB8B24","outline": "#8d7168","skill-speaking": "#B5179E",
+      "on-surface-variant": "#594139","tertiary": "#00677e","background-canvas": "#F8F9FA",
+      "on-tertiary-container": "#003744","on-error-container": "#93000a","on-error": "#ffffff",
+      "on-primary": "#ffffff","surface-container-lowest": "#ffffff","error-container": "#ffdad6",
+      "inverse-surface": "#3c2d28","background": "#fff8f6","secondary-container": "#9e49e3",
+      "tertiary-fixed-dim": "#59d5fb","primary-container": "#ff6b35","surface": "#fff8f6",
+      "primary-fixed-dim": "#ffb59d","on-surface": "#261814","glass-surface": "rgba(255,255,255,0.7)",
+      "on-secondary-fixed-variant": "#6b00af","secondary-fixed-dim": "#e0b6ff",
+      "on-primary-container": "#5f1900","surface-container": "#ffe9e3","tertiary-container": "#00a7cb",
+      "inverse-primary": "#ffb59d","surface-container-high": "#fde3db","inverse-on-surface": "#ffede8",
+      "surface-dim": "#eed5cd","on-secondary-fixed": "#2e004e","on-primary-fixed-variant": "#832600",
+      "surface-variant": "#f7ddd5","on-tertiary": "#ffffff","primary-fixed": "#ffdbd0",
+      "on-primary-fixed": "#390c00","secondary-fixed": "#f2daff","outline-variant": "#e1bfb5",
+      "on-background": "#261814"
+    },
+    borderRadius: { DEFAULT:"0.25rem", lg:"0.5rem", xl:"0.75rem", full:"9999px" },
+    spacing: { "section-padding":"32px","unit":"4px","container-margin":"24px","bento-gap":"12px","gutter":"16px" },
+    fontFamily: {
+      "headline-md":["Lexend","sans-serif"],"display-lg":["Lexend","sans-serif"],
+      "label-caps":["Inter","sans-serif"],"body-sm":["Inter","sans-serif"],
+      "title-sm":["Lexend","sans-serif"],"body-md":["Inter","sans-serif"]
+    },
+    fontSize: {
+      "headline-md":["24px",{lineHeight:"32px",fontWeight:"600"}],
+      "display-lg":["48px",{lineHeight:"56px",letterSpacing:"-0.02em",fontWeight:"700"}],
+      "label-caps":["12px",{lineHeight:"16px",letterSpacing:"0.05em",fontWeight:"700"}],
+      "body-sm":["14px",{lineHeight:"20px",fontWeight:"400"}],
+      "title-sm":["18px",{lineHeight:"24px",fontWeight:"600"}],
+      "body-md":["16px",{lineHeight:"24px",fontWeight:"400"}]
+    }
+  }}
+}
+</script>
+<style>
+.material-symbols-outlined{font-variation-settings:'FILL' 0,'wght' 400,'GRAD' 0,'opsz' 24}
+.material-symbols-outlined[data-weight="fill"]{font-variation-settings:'FILL' 1,'wght' 400,'GRAD' 0,'opsz' 24}
+body{background-color:#fff8f6;background-image:radial-gradient(circle at 15% 50%, rgba(255,107,53,0.08), transparent 25%),radial-gradient(circle at 85% 30%, rgba(67,97,238,0.08), transparent 25%);background-attachment:fixed}
+.glass-card{background-color:rgba(255,255,255,0.7);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,0.4);box-shadow:0 4px 6px -1px rgba(251,139,36,0.15),0 2px 4px -1px rgba(251,139,36,0.1)}
+.blur-blob{position:absolute;border-radius:9999px;filter:blur(80px);z-index:0;pointer-events:none}
+.bento-hover{transition:transform 0.2s cubic-bezier(0.4,0,0.2,1),box-shadow 0.2s cubic-bezier(0.4,0,0.2,1)}
+.bento-hover:hover{transform:translateY(-2px);box-shadow:0 8px 32px -12px rgba(171,53,0,0.1)}
+</style>
+</head>
+<body class="text-on-background font-body-md min-h-screen flex antialiased">
+<!-- Mobile Top App Bar -->
+<header class="md:hidden glass-card fixed top-0 w-full z-50 flex justify-between items-center px-container-margin h-16 border-b border-outline-variant/30">
+  <div class="flex items-center gap-3">
+    <span class="material-symbols-outlined text-primary text-[28px]" data-weight="fill">school</span>
+    <span class="text-title-sm font-title-sm font-bold text-primary">LinguaLoop</span>
+  </div>
+  <div class="flex gap-3 items-center text-primary">
+    <span class="material-symbols-outlined">local_fire_department</span>
+    <span class="material-symbols-outlined">notifications</span>
+  </div>
+</header>
+<!-- SideNavBar -->
+<nav class="hidden md:flex flex-col h-screen p-4 gap-1 bg-surface w-64 border-r border-outline-variant shadow-md shrink-0 sticky top-0 z-40 overflow-y-auto">
+  <div class="flex items-center justify-between px-2 py-6 mb-2">
+    <div class="flex items-center gap-3">
+      <div class="w-10 h-10 rounded-xl bg-primary-container/20 flex items-center justify-center border border-primary-container/30">
+        <span class="material-symbols-outlined text-primary text-2xl" data-weight="fill">school</span>
+      </div>
+      <div>
+        <h1 class="text-title-sm font-title-sm text-primary font-bold tracking-tight">LinguaLoop</h1>
+        <p class="text-label-caps font-label-caps text-on-surface-variant/80" data-ll-logosub>Your English Journey</p>
+      </div>
+    </div>
+    <a href="23-notifications.html" class="relative text-on-surface-variant hover:text-primary transition-colors" title="Notifications">
+      <span class="material-symbols-outlined">notifications</span>
+      <span class="absolute -top-1 -right-1 w-4 h-4 bg-error text-on-error text-[9px] font-bold rounded-full flex items-center justify-center">3</span>
+    </a>
+  </div>
+  <div class="flex flex-col gap-1 flex-grow">
+    <p class="text-label-caps font-label-caps text-on-surface-variant/60 px-4 pb-1">LEARN</p>
+    <a class="bg-primary-container text-on-primary-container rounded-xl flex items-center gap-3 px-4 py-2.5 shadow-sm border border-primary-container/50 scale-[0.98]" href="03-learner-dashboard.html"><span class="material-symbols-outlined" data-weight="fill">home</span><span class="text-label-caps font-label-caps">Home</span></a>
+    <a class="text-on-surface-variant flex items-center gap-3 px-4 py-2.5 hover:bg-surface-container-high rounded-xl hover:text-primary transition-colors" href="05-study-plan.html"><span class="material-symbols-outlined">menu_book</span><span class="text-label-caps font-label-caps">Study Plan</span></a>
+    <a class="text-on-surface-variant flex items-center gap-3 px-4 py-2.5 hover:bg-surface-container-high rounded-xl hover:text-primary transition-colors" href="06-practice-modes.html"><span class="material-symbols-outlined">school</span><span class="text-label-caps font-label-caps">Practice</span></a>
+    <a class="text-on-surface-variant flex items-center gap-3 px-4 py-2.5 hover:bg-surface-container-high rounded-xl hover:text-primary transition-colors" href="07-writing-feedback.html"><span class="material-symbols-outlined">edit_note</span><span class="text-label-caps font-label-caps">Writing</span></a>
+    <a class="text-on-surface-variant flex items-center gap-3 px-4 py-2.5 hover:bg-surface-container-high rounded-xl hover:text-primary transition-colors" href="08-speaking.html"><span class="material-symbols-outlined">mic</span><span class="text-label-caps font-label-caps">Speaking</span></a>
+    <a class="text-on-surface-variant flex items-center gap-3 px-4 py-2.5 hover:bg-surface-container-high rounded-xl hover:text-primary transition-colors" href="09-progress.html"><span class="material-symbols-outlined">leaderboard</span><span class="text-label-caps font-label-caps">Progress</span></a>
+
+    <p class="text-label-caps font-label-caps text-on-surface-variant/60 px-4 pb-1 pt-4">MY LESSONS</p>
+    <a class="text-on-surface-variant flex items-center gap-3 px-4 py-2.5 hover:bg-surface-container-high rounded-xl hover:text-primary transition-colors" href="20-my-lessons.html"><span class="material-symbols-outlined">auto_stories</span><span class="text-label-caps font-label-caps">My Lessons</span></a>
+    <a class="text-on-surface-variant flex items-center gap-3 px-4 py-2.5 hover:bg-surface-container-high rounded-xl hover:text-primary transition-colors" href="04-session-capture.html"><span class="material-symbols-outlined">add_circle</span><span class="text-label-caps font-label-caps">Add Lesson</span></a>
+    <a class="text-on-surface-variant flex items-center gap-3 px-4 py-2.5 hover:bg-surface-container-high rounded-xl hover:text-primary transition-colors" href="22-language-review.html"><span class="material-symbols-outlined">style</span><span class="text-label-caps font-label-caps">Review</span></a>
+  </div>
+  <a href="01-teacher-dashboard.html" class="flex items-center gap-2 px-4 py-2 mb-2 text-label-caps font-label-caps text-on-surface-variant hover:text-primary transition-colors">
+    <span class="material-symbols-outlined text-[18px]">sync_alt</span> Switch to Teacher view
+  </a>
+  <div class="flex items-center gap-3 px-4 py-3 bg-surface-container-lowest/50 rounded-xl border border-outline-variant/30" data-ll-profile>
+    <div class="w-8 h-8 rounded-full bg-tertiary-container flex items-center justify-center text-on-primary text-label-caps font-bold" data-ll-avatar>A</div>
+    <div>
+      <div class="text-body-sm font-bold text-on-surface" data-ll-name>Ahmed K.</div>
+      <div class="text-label-caps text-on-surface-variant" data-ll-sub>Learner · IELTS 6.5</div>
+    </div>
+  </div>
+</nav>
+
+<!-- Main Canvas -->
+<main class="flex-1 w-full max-w-[1280px] mx-auto p-container-margin pt-24 md:pt-container-margin pb-32 md:pb-container-margin flex flex-col gap-bento-gap relative">
+  <!-- Decorative blur blobs -->
+  <div class="blur-blob" style="top:-120px;left:-80px;width:420px;height:420px;background:#ff6b35;opacity:0.35;"></div>
+  <div class="blur-blob" style="bottom:-80px;right:-80px;width:460px;height:460px;background:#4CC9F0;opacity:0.3;"></div>
+
+  <!-- Greeting + stats strip -->
+  <header class="flex flex-col md:flex-row justify-between items-start md:items-end gap-4 relative z-10">
+    <div>
+      <h1 class="text-headline-md font-headline-md font-bold text-primary mb-1">Hi, Ahmed!</h1>
+      <p class="text-body-sm font-body-sm text-on-surface-variant">Ready to level up?</p>
+    </div>
+    <div class="flex gap-3">
+      <div class="bg-surface-container-high rounded-full px-3 py-1 shadow-sm flex items-center border border-outline-variant/30">
+        <span class="material-symbols-outlined text-primary text-[18px] mr-1" data-weight="fill">local_fire_department</span>
+        <span class="text-label-caps font-label-caps font-bold text-primary mr-2">12</span>
+        <span class="text-label-caps font-label-caps text-on-surface-variant">day streak</span>
+      </div>
+      <div class="bg-surface-container-high rounded-full px-3 py-1 shadow-sm flex items-center border border-outline-variant/30">
+        <span class="material-symbols-outlined text-tertiary text-[18px] mr-1">military_tech</span>
+        <span class="text-label-caps font-label-caps font-bold text-tertiary mr-1">2,840</span>
+        <span class="text-label-caps font-label-caps text-on-surface-variant">XP</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero + Pro Tip -->
+  <section class="grid grid-cols-1 md:grid-cols-12 gap-bento-gap relative z-10">
+    <!-- Hero CTA -->
+    <div class="glass-card rounded-2xl p-6 md:col-span-8 flex flex-col justify-between relative overflow-hidden group bento-hover">
+      <div class="absolute -right-10 -top-10 w-48 h-48 bg-primary/10 rounded-full blur-2xl group-hover:bg-primary/20 transition-colors"></div>
+      <div>
+        <div class="inline-flex items-center gap-2 bg-surface-container-high rounded-full px-3 py-1 mb-4 border border-outline-variant/20">
+          <span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+          <span class="text-label-caps font-label-caps text-on-surface-variant uppercase">Up Next</span>
+        </div>
+        <h2 class="text-[32px] md:text-[48px] font-bold text-on-surface mb-2 leading-tight tracking-tight" style="font-family:'Lexend',sans-serif">Conquering Clauses</h2>
+        <p class="text-body-md font-body-md text-on-surface-variant mb-8 max-w-md">Master complex sentence structures to boost your Writing and Speaking scores.</p>
+      </div>
+      <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <div class="flex items-center gap-4 text-body-sm font-body-sm text-on-surface-variant">
+          <span class="flex items-center gap-1"><span class="material-symbols-outlined text-[18px]">format_list_bulleted</span> 8 items</span>
+          <span class="flex items-center gap-1"><span class="material-symbols-outlined text-[18px]">schedule</span> ~12 min</span>
+        </div>
+        <a href="06-practice-modes.html" class="w-full sm:w-auto bg-primary text-on-primary rounded-xl px-8 py-4 text-title-sm font-title-sm font-bold shadow-[0_4px_0_0_#832600] active:translate-y-[4px] active:shadow-none transition-all flex items-center justify-center gap-2">
+          <span class="material-symbols-outlined" data-weight="fill">play_arrow</span>START TODAY
+        </a>
+      </div>
+    </div>
+    <!-- Pro Tip -->
+    <div class="glass-card rounded-2xl p-6 md:col-span-4 flex flex-col items-center justify-center text-center relative overflow-hidden bg-gradient-to-b from-surface-container-low to-surface-container">
+      <div class="w-20 h-20 mb-4 rounded-full bg-primary-container/20 flex items-center justify-center border border-primary-container/30">
+        <span class="material-symbols-outlined text-primary text-[40px]" data-weight="fill">psychology</span>
+      </div>
+      <h3 class="text-title-sm font-title-sm text-primary mb-2">Pro Tip!</h3>
+      <p class="text-body-sm font-body-sm text-on-surface-variant">Using transitional phrases like "furthermore" can bump your writing score by a full band.</p>
+    </div>
+  </section>
+
+  <!-- Your Level -->
+  <section class="glass-card rounded-2xl p-6 relative z-10">
+    <div class="flex justify-between items-end mb-6 border-b border-outline-variant/30 pb-4">
+      <div>
+        <h2 class="text-headline-md font-headline-md text-on-surface mb-1">Your Level</h2>
+        <p class="text-body-sm font-body-sm text-on-surface-variant">Current estimated CEFR levels</p>
+      </div>
+      <div class="text-right">
+        <span class="text-label-caps font-label-caps text-on-surface-variant uppercase block mb-1">Target Score</span>
+        <span class="inline-block bg-tertiary-container text-on-tertiary-container px-3 py-1 rounded-md text-title-sm font-title-sm font-bold border border-tertiary/20 shadow-sm">IELTS 6.5</span>
+      </div>
+    </div>
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+      <div class="flex flex-col">
+        <div class="flex justify-between items-center mb-2">
+          <span class="text-label-caps font-label-caps text-on-surface-variant flex items-center gap-1"><span class="material-symbols-outlined text-[16px] text-skill-reading">menu_book</span> Reading</span>
+          <span class="text-body-sm font-body-sm font-bold text-on-surface">B1</span>
+        </div>
+        <div class="h-3 w-full bg-skill-reading/10 rounded-full overflow-hidden border border-skill-reading/20"><div class="h-full bg-skill-reading rounded-full w-[60%]"></div></div>
+      </div>
+      <div class="flex flex-col">
+        <div class="flex justify-between items-center mb-2">
+          <span class="text-label-caps font-label-caps text-on-surface-variant flex items-center gap-1"><span class="material-symbols-outlined text-[16px] text-skill-listening">headphones</span> Listening</span>
+          <span class="text-body-sm font-body-sm font-bold text-on-surface">B1</span>
+        </div>
+        <div class="h-3 w-full bg-skill-listening/10 rounded-full overflow-hidden border border-skill-listening/20"><div class="h-full bg-skill-listening rounded-full w-[55%]"></div></div>
+      </div>
+      <div class="flex flex-col">
+        <div class="flex justify-between items-center mb-2">
+          <span class="text-label-caps font-label-caps text-on-surface-variant flex items-center gap-1"><span class="material-symbols-outlined text-[16px] text-skill-writing">edit</span> Writing</span>
+          <span class="text-body-sm font-body-sm font-bold text-on-surface">A2</span>
+        </div>
+        <div class="h-3 w-full bg-skill-writing/10 rounded-full overflow-hidden border border-skill-writing/20"><div class="h-full bg-skill-writing rounded-full w-[40%]"></div></div>
+      </div>
+      <div class="flex flex-col">
+        <div class="flex justify-between items-center mb-2">
+          <span class="text-label-caps font-label-caps text-on-surface-variant flex items-center gap-1"><span class="material-symbols-outlined text-[16px] text-skill-speaking">record_voice_over</span> Speaking</span>
+          <span class="text-body-sm font-body-sm font-bold text-on-surface">A2</span>
+        </div>
+        <div class="h-3 w-full bg-skill-speaking/10 rounded-full overflow-hidden border border-skill-speaking/20"><div class="h-full bg-skill-speaking rounded-full w-[35%]"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Teacher note banner -->
+  <section class="glass-card rounded-2xl p-5 border-l-4 border-l-primary relative z-10 flex items-start gap-4">
+    <div class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center text-on-primary-container text-label-caps font-bold shrink-0">N</div>
+    <div class="flex-1">
+      <div class="flex items-center gap-2 mb-1">
+        <span class="text-label-caps font-label-caps text-primary uppercase">Note from Nancy</span>
+        <span class="text-label-caps font-label-caps text-on-surface-variant">· 2 days ago</span>
+      </div>
+      <p class="text-body-md font-body-md text-on-surface">Great work on the last mock test, Ahmed! Your reading is nearing B2 — keep pushing with academic texts. For this week, let's focus on essay structure. You've got this! 💪</p>
+    </div>
+    <span class="material-symbols-outlined text-primary">format_quote</span>
+  </section>
+
+  <!-- Quick actions + recent -->
+  <section class="grid grid-cols-1 md:grid-cols-12 gap-bento-gap relative z-10">
+    <div class="md:col-span-4 flex flex-col gap-bento-gap">
+      <a href="04-session-capture.html" class="glass-card rounded-xl p-4 flex items-center gap-4 hover:bg-surface-container-highest transition-colors text-left group bento-hover">
+        <div class="w-12 h-12 rounded-lg bg-primary-container text-on-primary-container flex items-center justify-center group-hover:scale-105 transition-transform">
+          <span class="material-symbols-outlined">add</span>
+        </div>
+        <div>
+          <span class="block text-title-sm font-title-sm text-on-surface">Add Session</span>
+          <span class="block text-body-sm font-body-sm text-on-surface-variant">Log external study time</span>
+        </div>
+      </a>
+      <a href="06-practice-modes.html" class="glass-card rounded-xl p-4 flex items-center gap-4 hover:bg-surface-container-highest transition-colors text-left group bento-hover">
+        <div class="w-12 h-12 rounded-lg bg-secondary-container text-on-secondary-fixed-variant flex items-center justify-center group-hover:scale-105 transition-transform">
+          <span class="material-symbols-outlined">quiz</span>
+        </div>
+        <div>
+          <span class="block text-title-sm font-title-sm text-on-surface">Take Mock Test</span>
+          <span class="block text-body-sm font-body-sm text-on-surface-variant">Evaluate your progress</span>
+        </div>
+      </a>
+    </div>
+    <div class="md:col-span-8 glass-card rounded-2xl p-6">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="text-title-sm font-title-sm text-on-surface flex items-center gap-2"><span class="material-symbols-outlined text-primary">history</span>Recent items</h3>
+        <a href="05-study-plan.html" class="text-label-caps font-label-caps text-primary hover:underline flex items-center gap-1">View all<span class="material-symbols-outlined text-[16px]">arrow_forward</span></a>
+      </div>
+      <div class="flex flex-col divide-y divide-outline-variant/20">
+        <a href="07-writing-feedback.html" class="flex items-center gap-3 py-3 group hover:bg-surface-container-low/60 -mx-2 px-2 rounded-lg transition-colors">
+          <div class="w-10 h-10 rounded-xl bg-skill-reading/10 flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-[20px] text-skill-reading">menu_book</span></div>
+          <div class="min-w-0 flex-1">
+            <h4 class="text-body-md font-body-md font-semibold text-on-surface truncate">Academic Reading P1</h4>
+            <p class="text-label-caps font-label-caps text-on-surface-variant">Reading · 2 days ago</p>
+          </div>
+          <span class="shrink-0 inline-flex items-center gap-1 bg-skill-reading/10 text-skill-reading text-label-caps font-label-caps px-2.5 py-1 rounded-full"><span class="material-symbols-outlined text-[14px]" data-weight="fill">check_circle</span>8/10</span>
+          <span class="material-symbols-outlined text-on-surface-variant/40 text-[20px] group-hover:text-primary transition-colors">chevron_right</span>
+        </a>
+        <a href="07-writing-feedback.html" class="flex items-center gap-3 py-3 group hover:bg-surface-container-low/60 -mx-2 px-2 rounded-lg transition-colors">
+          <div class="w-10 h-10 rounded-xl bg-skill-writing/10 flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-[20px] text-skill-writing">edit</span></div>
+          <div class="min-w-0 flex-1">
+            <h4 class="text-body-md font-body-md font-semibold text-on-surface truncate">Task 1: Line Graph</h4>
+            <p class="text-label-caps font-label-caps text-on-surface-variant">Writing · 3 days ago</p>
+          </div>
+          <span class="shrink-0 inline-flex items-center gap-1 bg-skill-writing/15 text-skill-writing text-label-caps font-label-caps px-2.5 py-1 rounded-full"><span class="material-symbols-outlined text-[14px]">error</span>Needs review</span>
+          <span class="material-symbols-outlined text-on-surface-variant/40 text-[20px] group-hover:text-primary transition-colors">chevron_right</span>
+        </a>
+        <a href="06-practice-modes.html" class="flex items-center gap-3 py-3 group hover:bg-surface-container-low/60 -mx-2 px-2 rounded-lg transition-colors">
+          <div class="w-10 h-10 rounded-xl bg-skill-listening/10 flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-[20px] text-skill-listening">headphones</span></div>
+          <div class="min-w-0 flex-1">
+            <h4 class="text-body-md font-body-md font-semibold text-on-surface truncate">Lecture: Biology</h4>
+            <p class="text-label-caps font-label-caps text-on-surface-variant">Listening · 4 days ago</p>
+          </div>
+          <span class="shrink-0 inline-flex items-center gap-1 bg-tertiary-container/30 text-tertiary text-label-caps font-label-caps px-2.5 py-1 rounded-full"><span class="material-symbols-outlined text-[14px]" data-weight="fill">task_alt</span>Completed</span>
+          <span class="material-symbols-outlined text-on-surface-variant/40 text-[20px] group-hover:text-primary transition-colors">chevron_right</span>
+        </a>
+        <a href="08-speaking.html" class="flex items-center gap-3 py-3 group hover:bg-surface-container-low/60 -mx-2 px-2 rounded-lg transition-colors">
+          <div class="w-10 h-10 rounded-xl bg-skill-speaking/10 flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-[20px] text-skill-speaking">record_voice_over</span></div>
+          <div class="min-w-0 flex-1">
+            <h4 class="text-body-md font-body-md font-semibold text-on-surface truncate">Part 2: Cue Card</h4>
+            <p class="text-label-caps font-label-caps text-on-surface-variant">Speaking · 5 days ago</p>
+          </div>
+          <span class="shrink-0 inline-flex items-center gap-1 bg-skill-speaking/10 text-skill-speaking text-label-caps font-label-caps px-2.5 py-1 rounded-full"><span class="material-symbols-outlined text-[14px]">pending</span>In progress</span>
+          <span class="material-symbols-outlined text-on-surface-variant/40 text-[20px] group-hover:text-primary transition-colors">chevron_right</span>
+        </a>
+        <a href="21-lesson-detail.html" class="flex items-center gap-3 py-3 group hover:bg-surface-container-low/60 -mx-2 px-2 rounded-lg transition-colors">
+          <div class="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-[20px] text-primary">spellcheck</span></div>
+          <div class="min-w-0 flex-1">
+            <h4 class="text-body-md font-body-md font-semibold text-on-surface truncate">Vocab: Climate</h4>
+            <p class="text-label-caps font-label-caps text-on-surface-variant">Vocabulary · 6 days ago</p>
+          </div>
+          <span class="shrink-0 inline-flex items-center gap-1 bg-surface-container-high text-on-surface-variant text-label-caps font-label-caps px-2.5 py-1 rounded-full"><span class="material-symbols-outlined text-[14px]">fiber_new</span>New</span>
+          <span class="material-symbols-outlined text-on-surface-variant/40 text-[20px] group-hover:text-primary transition-colors">chevron_right</span>
+        </a>
+      </div>
+    </div>
+  </section>
+</main>
+<script src="lingualoop.js"></script>
+</body>
+</html>

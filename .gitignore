@@ -1,0 +1,21 @@
+# Secrets — never commit
+.stitch-key
+*.key
+.env
+.env.*
+
+# Build artifacts / packages
+*.zip
+
+# Internal working fragments (not part of the published site)
+_*.html
+
+# Raw Stitch exports (large, not needed for the site)
+stitch-screens/
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+node_modules/

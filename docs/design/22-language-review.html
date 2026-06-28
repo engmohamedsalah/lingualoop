@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>LinguaLoop — Language Review</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700&family=Inter:wght@400;500;700&display=swap" rel="stylesheet"/>
+<script>
+tailwind.config = {
+  darkMode: "class",
+  theme: { extend: {
+    colors: {
+      "on-tertiary-fixed-variant": "#004e60","error": "#ba1a1a","primary": "#ab3500",
+      "surface-tint": "#ab3500","tertiary-fixed": "#b5ebff","on-secondary": "#ffffff",
+      "skill-listening": "#4CC9F0","secondary": "#8429c8","surface-bright": "#fff8f6",
+      "skill-reading": "#4361EE","on-secondary-container": "#fffbff","on-tertiary-fixed": "#001f28",
+      "surface-container-low": "#fff1ed","surface-container-highest": "#f7ddd5",
+      "skill-writing": "#FB8B24","outline": "#8d7168","skill-speaking": "#B5179E",
+      "on-surface-variant": "#594139","tertiary": "#00677e","background-canvas": "#F8F9FA",
+      "on-tertiary-container": "#003744","on-error-container": "#93000a","on-error": "#ffffff",
+      "on-primary": "#ffffff","surface-container-lowest": "#ffffff","error-container": "#ffdad6",
+      "inverse-surface": "#3c2d28","background": "#fff8f6","secondary-container": "#9e49e3",
+      "tertiary-fixed-dim": "#59d5fb","primary-container": "#ff6b35","surface": "#fff8f6",
+      "primary-fixed-dim": "#ffb59d","on-surface": "#261814","glass-surface": "rgba(255,255,255,0.7)",
+      "on-secondary-fixed-variant": "#6b00af","secondary-fixed-dim": "#e0b6ff",
+      "on-primary-container": "#5f1900","surface-container": "#ffe9e3","tertiary-container": "#00a7cb",
+      "inverse-primary": "#ffb59d","surface-container-high": "#fde3db","inverse-on-surface": "#ffede8",
+      "surface-dim": "#eed5cd","on-secondary-fixed": "#2e004e","on-primary-fixed-variant": "#832600",
+      "surface-variant": "#f7ddd5","on-tertiary": "#ffffff","primary-fixed": "#ffdbd0",
+      "on-primary-fixed": "#390c00","secondary-fixed": "#f2daff","outline-variant": "#e1bfb5",
+      "on-background": "#261814"
+    },
+    borderRadius: { DEFAULT:"0.25rem", lg:"0.5rem", xl:"0.75rem", full:"9999px" },
+    spacing: { "section-padding":"32px","unit":"4px","container-margin":"24px","bento-gap":"12px","gutter":"16px" },
+    fontFamily: {
+      "headline-md":["Lexend","sans-serif"],"display-lg":["Lexend","sans-serif"],
+      "label-caps":["Inter","sans-serif"],"body-sm":["Inter","sans-serif"],
+      "title-sm":["Lexend","sans-serif"],"body-md":["Inter","sans-serif"]
+    },
+    fontSize: {
+      "headline-md":["24px",{lineHeight:"32px",fontWeight:"600"}],
+      "display-lg":["48px",{lineHeight:"56px",letterSpacing:"-0.02em",fontWeight:"700"}],
+      "label-caps":["12px",{lineHeight:"16px",letterSpacing:"0.05em",fontWeight:"700"}],
+      "body-sm":["14px",{lineHeight:"20px",fontWeight:"400"}],
+      "title-sm":["18px",{lineHeight:"24px",fontWeight:"600"}],
+      "body-md":["16px",{lineHeight:"24px",fontWeight:"400"}]
+    }
+  }}
+}
+</script>
+<style>
+.material-symbols-outlined{font-variation-settings:'FILL' 0,'wght' 400,'GRAD' 0,'opsz' 24}
+.material-symbols-outlined[data-weight="fill"]{font-variation-settings:'FILL' 1,'wght' 400,'GRAD' 0,'opsz' 24}
+body{background-color:#fff8f6;background-image:radial-gradient(circle at 15% 50%, rgba(255,107,53,0.08), transparent 25%),radial-gradient(circle at 85% 30%, rgba(67,97,238,0.08), transparent 25%);background-attachment:fixed}
+.glass-card{background-color:rgba(255,255,255,0.7);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,0.4);box-shadow:0 4px 6px -1px rgba(251,139,36,0.15),0 2px 4px -1px rgba(251,139,36,0.1)}
+.blur-blob{position:absolute;border-radius:9999px;filter:blur(80px);z-index:0;pointer-events:none}
+.bento-hover{transition:transform 0.2s cubic-bezier(0.4,0,0.2,1),box-shadow 0.2s cubic-bezier(0.4,0,0.2,1)}
+.bento-hover:hover{transform:translateY(-2px);box-shadow:0 8px 32px -12px rgba(171,53,0,0.1)}
+.no-scrollbar::-webkit-scrollbar{display:none}
+.no-scrollbar{-ms-overflow-style:none;scrollbar-width:none}
+/* flashcard flip */
+.flip-card{perspective:1200px}
+.flip-inner{position:relative;width:100%;transition:transform 0.6s cubic-bezier(0.4,0,0.2,1);transform-style:preserve-3d}
+.flip-card.flipped .flip-inner{transform:rotateY(180deg)}
+.flip-face{backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.flip-back{position:absolute;inset:0;transform:rotateY(180deg)}
+@media (prefers-reduced-motion: reduce){
+  .flip-inner{transition:none}
+  .bento-hover{transition:none}
+  *{scroll-behavior:auto!important}
+}
+</style>
+</head>
+<body class="text-on-background font-body-md min-h-screen flex antialiased">
+<!-- ===========================================================
+  LinguaLoop — STUDENT sidebar fragment (with My Lessons group + bell)
+  =========================================================== -->
+<!-- Mobile Top App Bar -->
+<header class="md:hidden glass-card fixed top-0 w-full z-50 flex justify-between items-center px-container-margin h-16 border-b border-outline-variant/30">
+  <div class="flex items-center gap-3">
+    <span class="material-symbols-outlined text-primary text-[28px]" data-weight="fill">school</span>
+    <span class="text-title-sm font-title-sm font-bold text-primary">LinguaLoop</span>
+  </div>
+  <div class="flex gap-3 items-center text-primary">
+    <span class="material-symbols-outlined">local_fire_department</span>
+    <a href="23-notifications.html" class="relative"><span class="material-symbols-outlined">notifications</span><span class="absolute -top-1 -right-1 w-4 h-4 bg-error text-on-error text-[9px] font-bold rounded-full flex items-center justify-center">3</span></a>
+  </div>
+</header>
+<!-- SideNavBar (student) -->
+<nav class="hidden md:flex flex-col h-screen p-4 gap-1 bg-surface w-64 border-r border-outline-variant shadow-md shrink-0 sticky top-0 z-40 overflow-y-auto">
+  <div class="flex items-center justify-between px-2 py-6 mb-2">
+    <div class="flex items-center gap-3">
+      <div class="w-10 h-10 rounded-xl bg-primary-container/20 flex items-center justify-center border border-primary-container/30">
+        <span class="material-symbols-outlined text-primary text-2xl" data-weight="fill">school</span>
+      </div>
+      <div>
+        <h1 class="text-title-sm font-title-sm text-primary font-bold tracking-tight">LinguaLoop</h1>
+        <p class="text-label-caps font-label-caps text-on-surface-variant/80" data-ll-logosub>Your English Journey</p>
+      </div>
+    </div>
+    <a href="23-notifications.html" class="relative text-on-surface-variant hover:text-primary transition-colors" title="Notifications">
+      <span class="material-symbols-outlined">notifications</span>
+      <span class="absolute -top-1 -right-1 w-4 h-4 bg-error text-on-error text-[9px] font-bold rounded-full flex items-center justify-center">3</span>
+    </a>
+  </div>
+  <div class="flex flex-col gap-1 flex-grow">
+    <p class="text-label-caps font-label-caps text-on-surface-variant/60 px-4 pb-1">LEARN</p>
+    <a class="text-on-surface-variant flex items-center gap-3 px-4 py-2.5 hover:bg-surface-container-high rounded-xl hover:text-primary transition-colors" href="03-learner-dashboard.html"><span class="material-symbols-outlined">home</span><span class="text-label-caps font-label-caps">Home</span></a>
+    <a class="text-on-surface-variant flex items-center gap-3 px-4 py-2.5 hover:bg-surface-container-high rounded-xl hover:text-primary transition-colors" href="05-study-plan.html"><span class="material-symbols-outlined">menu_book</span><span class="text-label-caps font-label-caps">Study Plan</span></a>
+    <a class="text-on-surface-variant flex items-center gap-3 px-4 py-2.5 hover:bg-surface-container-high rounded-xl hover:text-primary transition-colors" href="06-practice-modes.html"><span class="material-symbols-outlined">school</span><span class="text-label-caps font-label-caps">Practice</span></a>
+    <a class="text-on-surface-variant flex items-center gap-3 px-4 py-2.5 hover:bg-surface-container-high rounded-xl hover:text-primary transition-colors" href="07-writing-feedback.html"><span class="material-symbols-outlined">edit_note</span><span class="text-label-caps font-label-caps">Writing</span></a>
+    <a class="text-on-surface-variant flex items-center gap-3 px-4 py-2.5 hover:bg-surface-container-high rounded-xl hover:text-primary transition-colors" href="08-speaking.html"><span class="material-symbols-outlined">mic</span><span class="text-label-caps font-label-caps">Speaking</span></a>
+    <a class="text-on-surface-variant flex items-center gap-3 px-4 py-2.5 hover:bg-surface-container-high rounded-xl hover:text-primary transition-colors" href="09-progress.html"><span class="material-symbols-outlined">leaderboard</span><span class="text-label-caps font-label-caps">Progress</span></a>
+
+    <p class="text-label-caps font-label-caps text-on-surface-variant/60 px-4 pb-1 pt-4">MY LESSONS</p>
+    <a class="text-on-surface-variant flex items-center gap-3 px-4 py-2.5 hover:bg-surface-container-high rounded-xl hover:text-primary transition-colors" href="20-my-lessons.html"><span class="material-symbols-outlined">auto_stories</span><span class="text-label-caps font-label-caps">My Lessons</span></a>
+    <a class="text-on-surface-variant flex items-center gap-3 px-4 py-2.5 hover:bg-surface-container-high rounded-xl hover:text-primary transition-colors" href="04-session-capture.html"><span class="material-symbols-outlined">add_circle</span><span class="text-label-caps font-label-caps">Add Lesson</span></a>
+    <a class="bg-primary-container text-on-primary-container rounded-xl flex items-center gap-3 px-4 py-2.5 shadow-sm border border-primary-container/50 scale-[0.98]" href="22-language-review.html"><span class="material-symbols-outlined" data-weight="fill">style</span><span class="text-label-caps font-label-caps">Review</span></a>
+  </div>
+  <a href="01-teacher-dashboard.html" class="flex items-center gap-2 px-4 py-2 mb-2 text-label-caps font-label-caps text-on-surface-variant hover:text-primary transition-colors">
+    <span class="material-symbols-outlined text-[18px]">sync_alt</span> Switch to Teacher view
+  </a>
+  <div class="flex items-center gap-3 px-4 py-3 bg-surface-container-lowest/50 rounded-xl border border-outline-variant/30" data-ll-profile>
+    <div class="w-8 h-8 rounded-full bg-tertiary-container flex items-center justify-center text-on-primary text-label-caps font-bold" data-ll-avatar>A</div>
+    <div>
+      <div class="text-body-sm font-bold text-on-surface" data-ll-name>Ahmed K.</div>
+      <div class="text-label-caps text-on-surface-variant" data-ll-sub>Learner · IELTS 6.5</div>
+    </div>
+  </div>
+</nav>
+
+<!-- ===================== MAIN ===================== -->
+<main class="flex-1 w-full max-w-5xl mx-auto p-container-margin pt-24 md:pt-container-margin pb-32 md:pb-container-margin flex flex-col gap-bento-gap relative">
+  <div class="blur-blob w-72 h-72 bg-primary-container/20 -top-10 -right-10"></div>
+  <div class="blur-blob w-72 h-72 bg-skill-reading/10 bottom-20 -left-10"></div>
+
+  <!-- ===== HEADER ===== -->
+  <header class="relative z-10 flex flex-col gap-4">
+    <div class="flex flex-wrap items-start justify-between gap-4">
+      <div>
+        <div class="flex items-center gap-3">
+          <h1 class="text-headline-md font-headline-md text-on-surface">Language Review</h1>
+          <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-primary-container/15 text-primary text-label-caps font-label-caps border border-primary-container/30">
+            <span class="material-symbols-outlined text-[16px]" data-weight="fill">local_fire_department</span> 12-day streak · +120 XP
+          </span>
+        </div>
+        <p class="text-body-sm text-on-surface-variant mt-1">From: <span class="font-bold text-on-surface">The Cashless Future</span> · 28 items due</p>
+      </div>
+      <!-- Lesson selector dropdown -->
+      <div class="relative">
+        <button id="lessonSelector" class="glass-card bento-hover inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-body-sm font-bold text-on-surface">
+          <span class="material-symbols-outlined text-[18px] text-primary">auto_stories</span>
+          The Cashless Future
+          <span class="material-symbols-outlined text-[18px] text-on-surface-variant">expand_more</span>
+        </button>
+        <div id="lessonMenu" class="hidden absolute right-0 mt-2 w-64 glass-card rounded-xl p-1 z-30 shadow-lg">
+          <a href="21-lesson-detail.html" class="block px-3 py-2 rounded-lg text-body-sm font-bold text-on-primary-container bg-primary-container/15">The Cashless Future <span class="text-on-surface-variant font-normal">· 28 due</span></a>
+          <a href="21-lesson-detail.html" class="block px-3 py-2 rounded-lg text-body-sm hover:bg-surface-container-high text-on-surface">Climate &amp; Energy <span class="text-on-surface-variant">· 14 due</span></a>
+          <a href="21-lesson-detail.html" class="block px-3 py-2 rounded-lg text-body-sm hover:bg-surface-container-high text-on-surface">Job Interviews <span class="text-on-surface-variant">· 9 due</span></a>
+          <a href="20-my-lessons.html" class="block px-3 py-2 rounded-lg text-body-sm hover:bg-surface-container-high text-on-surface">All Lessons <span class="text-on-surface-variant">· 64 due</span></a>
+        </div>
+      </div>
+    </div>
+    <!-- Progress bar -->
+    <div class="glass-card rounded-xl p-3 flex items-center gap-4">
+      <span class="text-label-caps font-label-caps text-on-surface-variant whitespace-nowrap" id="progressLabel">7 / 28</span>
+      <div class="flex-1 h-2.5 rounded-full bg-surface-container-high overflow-hidden">
+        <div id="progressFill" class="h-full rounded-full bg-primary-container transition-all duration-500" style="width:25%"></div>
+      </div>
+      <span class="text-label-caps font-label-caps text-primary whitespace-nowrap">25%</span>
+    </div>
+  </header>
+
+  <!-- ===== ASPECT FILTER TABS ===== -->
+  <div class="relative z-10 -mx-1 px-1">
+    <div id="aspectTabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+      <button data-aspect="all" class="aspect-tab is-active shrink-0 inline-flex items-center gap-2 px-4 py-2 rounded-full text-label-caps font-label-caps border transition-colors" style="--c:#ab3500">All
+        <span class="badge px-1.5 py-0.5 rounded-full text-[10px] leading-none">28</span></button>
+      <button data-aspect="vocab" class="aspect-tab shrink-0 inline-flex items-center gap-2 px-4 py-2 rounded-full text-label-caps font-label-caps border transition-colors" style="--c:#4361EE">Vocabulary
+        <span class="badge px-1.5 py-0.5 rounded-full text-[10px] leading-none">9</span></button>
+      <button data-aspect="grammar" class="aspect-tab shrink-0 inline-flex items-center gap-2 px-4 py-2 rounded-full text-label-caps font-label-caps border transition-colors" style="--c:#ab3500">Grammar
+        <span class="badge px-1.5 py-0.5 rounded-full text-[10px] leading-none">5</span></button>
+      <button data-aspect="prepositions" class="aspect-tab shrink-0 inline-flex items-center gap-2 px-4 py-2 rounded-full text-label-caps font-label-caps border transition-colors" style="--c:#00677e">Prepositions
+        <span class="badge px-1.5 py-0.5 rounded-full text-[10px] leading-none">4</span></button>
+      <button data-aspect="collocations" class="aspect-tab shrink-0 inline-flex items-center gap-2 px-4 py-2 rounded-full text-label-caps font-label-caps border transition-colors" style="--c:#8429c8">Collocations
+        <span class="badge px-1.5 py-0.5 rounded-full text-[10px] leading-none">3</span></button>
+      <button data-aspect="phrasal" class="aspect-tab shrink-0 inline-flex items-center gap-2 px-4 py-2 rounded-full text-label-caps font-label-caps border transition-colors" style="--c:#FB8B24">Phrasal verbs
+        <span class="badge px-1.5 py-0.5 rounded-full text-[10px] leading-none">3</span></button>
+      <button data-aspect="pronunciation" class="aspect-tab shrink-0 inline-flex items-center gap-2 px-4 py-2 rounded-full text-label-caps font-label-caps border transition-colors" style="--c:#4CC9F0">Pronunciation
+        <span class="badge px-1.5 py-0.5 rounded-full text-[10px] leading-none">2</span></button>
+      <button data-aspect="idioms" class="aspect-tab shrink-0 inline-flex items-center gap-2 px-4 py-2 rounded-full text-label-caps font-label-caps border transition-colors" style="--c:#B5179E">Idioms
+        <span class="badge px-1.5 py-0.5 rounded-full text-[10px] leading-none">2</span></button>
+    </div>
+  </div>
+
+  <!-- ===== CENTER REVIEW CARD AREA ===== -->
+  <div class="relative z-10 flex-1 flex items-stretch justify-center" id="cardArea">
+
+    <!-- CARD 1: VOCABULARY flashcard (blue) -->
+    <section class="review-card w-full max-w-2xl mx-auto" data-card="0" data-aspect="vocab">
+      <div class="flex items-center justify-between mb-3">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-label-caps font-label-caps text-white" style="background:#4361EE">
+          <span class="material-symbols-outlined text-[16px]">translate</span> Vocabulary</span>
+        <span class="text-label-caps font-label-caps text-on-surface-variant">Flashcard · 1 of 4</span>
+      </div>
+      <div id="flashcard" class="flip-card cursor-pointer select-none" role="button" tabindex="0" aria-label="Tap to reveal answer">
+        <div class="flip-inner min-h-[20rem]">
+          <!-- FRONT -->
+          <div class="flip-face glass-card rounded-2xl p-8 min-h-[20rem] flex flex-col items-center justify-center text-center border-t-4" style="border-top-color:#4361EE">
+            <p class="text-display-lg font-display-lg text-on-surface" style="color:#1d2f8f">contactless</p>
+            <p class="text-body-sm text-on-surface-variant mt-2">/ˈkɒn.tækt.ləs/ · adjective</p>
+            <span class="mt-8 inline-flex items-center gap-2 px-4 py-2 rounded-full bg-skill-reading/10 text-skill-reading text-label-caps font-label-caps">
+              <span class="material-symbols-outlined text-[18px]">touch_app</span> Tap to reveal</span>
+          </div>
+          <!-- BACK -->
+          <div class="flip-face flip-back glass-card rounded-2xl p-8 min-h-[20rem] flex flex-col justify-center border-t-4" style="border-top-color:#4361EE">
+            <p class="text-title-sm font-title-sm text-on-surface mb-2">contactless</p>
+            <p class="text-body-md text-on-surface">Allowing a payment or action to be made without physical contact, e.g. by tapping a card or phone.</p>
+            <div class="mt-4 p-4 rounded-xl bg-skill-reading/5 border border-skill-reading/20">
+              <p class="text-body-sm italic text-on-surface-variant">"Most shops now accept <span class="font-bold text-skill-reading not-italic">contactless</span> payments under £100."</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Spaced-repetition grading -->
+      <div class="grade-row mt-4 grid grid-cols-4 gap-2">
+        <button data-grade="again" class="grade-btn rounded-xl py-3 text-label-caps font-label-caps text-on-error bg-error shadow-[0_4px_0_0_#93000a] active:translate-y-[4px] active:shadow-none transition-all">Again<span class="block text-[10px] opacity-80 font-normal">&lt;1m</span></button>
+        <button data-grade="hard" class="grade-btn rounded-xl py-3 text-label-caps font-label-caps text-on-primary-fixed bg-skill-writing shadow-[0_4px_0_0_#c46a00] active:translate-y-[4px] active:shadow-none transition-all">Hard<span class="block text-[10px] opacity-80 font-normal">6m</span></button>
+        <button data-grade="good" class="grade-btn rounded-xl py-3 text-label-caps font-label-caps text-white bg-tertiary shadow-[0_4px_0_0_#004e60] active:translate-y-[4px] active:shadow-none transition-all">Good<span class="block text-[10px] opacity-80 font-normal">1d</span></button>
+        <button data-grade="easy" class="grade-btn rounded-xl py-3 text-label-caps font-label-caps text-on-primary bg-primary shadow-[0_4px_0_0_#832600] active:translate-y-[4px] active:shadow-none transition-all">Easy<span class="block text-[10px] opacity-80 font-normal">4d</span></button>
+      </div>
+    </section>
+
+    <!-- CARD 2: PREPOSITION gap-fill (green/tertiary) -->
+    <section class="review-card hidden w-full max-w-2xl mx-auto" data-card="1" data-aspect="prepositions">
+      <div class="flex items-center justify-between mb-3">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-label-caps font-label-caps text-white" style="background:#00677e">
+          <span class="material-symbols-outlined text-[16px]">join_inner</span> Prepositions</span>
+        <span class="text-label-caps font-label-caps text-on-surface-variant">Gap-fill · 2 of 4</span>
+      </div>
+      <div class="glass-card rounded-2xl p-8 min-h-[20rem] flex flex-col justify-center border-t-4" style="border-top-color:#00677e">
+        <p class="text-label-caps font-label-caps text-tertiary mb-4">Fill the gap with the correct preposition</p>
+        <p class="text-headline-md font-headline-md text-on-surface leading-relaxed">You can rely <span id="prepGap" class="inline-block min-w-[4rem] text-center border-b-2 border-dashed border-tertiary text-tertiary">____</span> digital payments.</p>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <button data-opt="on" data-correct="true" class="prep-chip px-6 py-3 rounded-xl bg-surface-container-high text-on-surface text-body-md font-bold border border-outline-variant/40 hover:border-tertiary transition-colors">on</button>
+          <button data-opt="in" class="prep-chip px-6 py-3 rounded-xl bg-surface-container-high text-on-surface text-body-md font-bold border border-outline-variant/40 hover:border-tertiary transition-colors">in</button>
+          <button data-opt="at" class="prep-chip px-6 py-3 rounded-xl bg-surface-container-high text-on-surface text-body-md font-bold border border-outline-variant/40 hover:border-tertiary transition-colors">at</button>
+          <button data-opt="for" class="prep-chip px-6 py-3 rounded-xl bg-surface-container-high text-on-surface text-body-md font-bold border border-outline-variant/40 hover:border-tertiary transition-colors">for</button>
+        </div>
+        <p class="prep-feedback hidden mt-6 text-body-sm font-bold"></p>
+      </div>
+    </section>
+
+    <!-- CARD 3: GRAMMAR build-a-sentence (amber/primary) -->
+    <section class="review-card hidden w-full max-w-2xl mx-auto" data-card="2" data-aspect="grammar">
+      <div class="flex items-center justify-between mb-3">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-label-caps font-label-caps text-on-primary" style="background:#ab3500">
+          <span class="material-symbols-outlined text-[16px]">rule</span> Grammar</span>
+        <span class="text-label-caps font-label-caps text-on-surface-variant">Build a sentence · 3 of 4</span>
+      </div>
+      <div class="glass-card rounded-2xl p-8 min-h-[20rem] flex flex-col justify-center border-t-4" style="border-top-color:#ab3500">
+        <p class="text-label-caps font-label-caps text-primary mb-2">Build a sentence</p>
+        <p class="text-title-sm font-title-sm text-on-surface mb-4">Make a present-perfect sentence about change</p>
+        <!-- Build line -->
+        <div id="buildLine" class="min-h-[3.5rem] rounded-xl border-2 border-dashed border-primary-container/50 bg-primary-container/5 p-3 flex flex-wrap gap-2 items-center">
+          <span class="text-body-sm text-on-surface-variant/60 build-placeholder">Tap the tiles in order…</span>
+        </div>
+        <!-- Word tiles -->
+        <div id="tileBank" class="mt-5 flex flex-wrap gap-2">
+          <button class="word-tile px-4 py-2.5 rounded-xl bg-primary-container/15 text-on-primary-container font-bold text-body-md border border-primary-container/30 hover:bg-primary-container/25 transition-colors">payments</button>
+          <button class="word-tile px-4 py-2.5 rounded-xl bg-primary-container/15 text-on-primary-container font-bold text-body-md border border-primary-container/30 hover:bg-primary-container/25 transition-colors">have</button>
+          <button class="word-tile px-4 py-2.5 rounded-xl bg-primary-container/15 text-on-primary-container font-bold text-body-md border border-primary-container/30 hover:bg-primary-container/25 transition-colors">become</button>
+          <button class="word-tile px-4 py-2.5 rounded-xl bg-primary-container/15 text-on-primary-container font-bold text-body-md border border-primary-container/30 hover:bg-primary-container/25 transition-colors">cashless</button>
+        </div>
+        <div class="mt-6 flex items-center gap-3">
+          <button id="grammarCheck" class="rounded-xl px-6 py-3 text-label-caps font-label-caps text-on-primary bg-primary shadow-[0_4px_0_0_#832600] active:translate-y-[4px] active:shadow-none transition-all">Check</button>
+          <button id="grammarReset" class="text-label-caps font-label-caps text-on-surface-variant hover:text-primary transition-colors">Reset</button>
+          <p id="grammarFeedback" class="hidden text-body-sm font-bold"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CARD 4: PRONUNCIATION listen-and-repeat (cyan) -->
+    <section class="review-card hidden w-full max-w-2xl mx-auto" data-card="3" data-aspect="pronunciation">
+      <div class="flex items-center justify-between mb-3">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-label-caps font-label-caps text-on-surface" style="background:#4CC9F0">
+          <span class="material-symbols-outlined text-[16px]">graphic_eq</span> Pronunciation</span>
+        <span class="text-label-caps font-label-caps text-on-surface-variant">Listen &amp; repeat · 4 of 4</span>
+      </div>
+      <div class="glass-card rounded-2xl p-8 min-h-[20rem] flex flex-col items-center justify-center text-center border-t-4" style="border-top-color:#4CC9F0">
+        <p class="text-display-lg font-display-lg text-on-surface" style="color:#1f97bb">transaction</p>
+        <p class="text-title-sm font-title-sm text-on-surface-variant mt-1">/trænˈzækʃən/</p>
+        <p class="text-body-sm text-on-surface-variant mt-4">Tap to hear, then repeat</p>
+        <div class="mt-6 flex items-center gap-5">
+          <button id="playBtn" class="w-20 h-20 rounded-full flex items-center justify-center text-white shadow-[0_4px_0_0_#2c8aa8] active:translate-y-[4px] active:shadow-none transition-all" style="background:#4CC9F0" aria-label="Play audio">
+            <span class="material-symbols-outlined text-[40px]" data-weight="fill">volume_up</span>
+          </button>
+          <button id="micBtn" class="w-16 h-16 rounded-full bg-surface-container-high text-skill-speaking flex items-center justify-center border-2 border-skill-speaking/30 shadow-[0_4px_0_0_#8d1278] active:translate-y-[4px] active:shadow-none transition-all" aria-label="Record yourself">
+            <span class="material-symbols-outlined text-[30px]">mic</span>
+          </button>
+        </div>
+        <p id="micStatus" class="mt-4 text-label-caps font-label-caps text-on-surface-variant/70 h-4"></p>
+      </div>
+    </section>
+
+    <!-- SESSION SUMMARY (hidden until loop completes once) -->
+    <section id="sessionSummary" class="review-card hidden w-full max-w-2xl mx-auto">
+      <div class="glass-card rounded-2xl p-8 min-h-[20rem] flex flex-col items-center justify-center text-center border-t-4 border-primary-container">
+        <span class="material-symbols-outlined text-primary text-[64px]" data-weight="fill">military_tech</span>
+        <h2 class="text-headline-md font-headline-md text-on-surface mt-3">Nice work!</h2>
+        <p class="text-body-md text-on-surface-variant mt-2">You reviewed 4 demo items across 4 aspects.</p>
+        <div class="flex gap-3 mt-5">
+          <span class="px-3 py-1.5 rounded-full bg-primary-container/15 text-primary text-label-caps font-label-caps">+120 XP</span>
+          <span class="px-3 py-1.5 rounded-full bg-tertiary/10 text-tertiary text-label-caps font-label-caps">12-day streak</span>
+        </div>
+        <button id="restartBtn" class="mt-6 rounded-xl px-6 py-3 text-label-caps font-label-caps text-on-primary bg-primary shadow-[0_4px_0_0_#832600] active:translate-y-[4px] active:shadow-none transition-all">Review again</button>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- ===== FOOTER CONTROL ROW ===== -->
+  <div class="relative z-10 glass-card rounded-2xl p-3 flex items-center justify-between gap-4">
+    <button id="skipBtn" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-label-caps font-label-caps text-on-surface-variant hover:text-primary hover:bg-surface-container-high transition-colors">
+      <span class="material-symbols-outlined text-[18px]">skip_next</span> Skip
+    </button>
+    <!-- progress dots -->
+    <div id="dots" class="flex items-center gap-2">
+      <span class="dot w-2.5 h-2.5 rounded-full bg-primary-container transition-all"></span>
+      <span class="dot w-2.5 h-2.5 rounded-full bg-surface-container-high transition-all"></span>
+      <span class="dot w-2.5 h-2.5 rounded-full bg-surface-container-high transition-all"></span>
+      <span class="dot w-2.5 h-2.5 rounded-full bg-surface-container-high transition-all"></span>
+    </div>
+    <button id="nextBtn" class="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl text-label-caps font-label-caps text-on-primary bg-primary shadow-[0_4px_0_0_#832600] active:translate-y-[4px] active:shadow-none transition-all">
+      Next <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+    </button>
+  </div>
+</main>
+
+<script>
+(function(){
+  "use strict";
+  /* ---------- Lesson selector ---------- */
+  var lessonBtn = document.getElementById('lessonSelector');
+  var lessonMenu = document.getElementById('lessonMenu');
+  lessonBtn.addEventListener('click', function(e){ e.stopPropagation(); lessonMenu.classList.toggle('hidden'); });
+  document.addEventListener('click', function(){ lessonMenu.classList.add('hidden'); });
+
+  /* ---------- Aspect filter tabs ---------- */
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.aspect-tab'));
+  function paintTab(tab){
+    var c = tab.style.getPropertyValue('--c') || '#ab3500';
+    var badge = tab.querySelector('.badge');
+    if(tab.classList.contains('is-active')){
+      tab.style.background = c; tab.style.borderColor = c; tab.style.color = '#fff';
+      if(badge){ badge.style.background = 'rgba(255,255,255,0.25)'; badge.style.color = '#fff'; }
+    } else {
+      tab.style.background = 'rgba(255,255,255,0.6)'; tab.style.borderColor = 'rgba(225,191,181,0.5)'; tab.style.color = c;
+      if(badge){ badge.style.background = c + '22'; badge.style.color = c; }
+    }
+  }
+  tabs.forEach(function(tab){
+    paintTab(tab);
+    tab.addEventListener('click', function(){
+      tabs.forEach(function(t){ t.classList.remove('is-active'); paintTab(t); });
+      tab.classList.add('is-active'); paintTab(tab);
+    });
+  });
+
+  /* ---------- Flashcard flip ---------- */
+  var flash = document.getElementById('flashcard');
+  function flip(){ flash.classList.toggle('flipped'); }
+  flash.addEventListener('click', flip);
+  flash.addEventListener('keydown', function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); flip(); } });
+
+  /* ---------- Card cycling ---------- */
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.review-card'));
+  var demoCount = 4; // cards 0..3 are review formats; index 4 is summary
+  var current = 0;
+  var dots = Array.prototype.slice.call(document.querySelectorAll('.dot'));
+  var progressLabel = document.getElementById('progressLabel');
+  var progressFill = document.getElementById('progressFill');
+  var doneCount = 7;
+
+  function show(idx){
+    cards.forEach(function(c,i){ c.classList.toggle('hidden', i !== idx); });
+    dots.forEach(function(d,i){
+      d.classList.toggle('bg-primary-container', i === idx);
+      d.classList.toggle('bg-surface-container-high', i !== idx);
+      d.classList.toggle('w-5', i === idx);
+    });
+    current = idx;
+    if(idx === 0){ flash.classList.remove('flipped'); }
+  }
+
+  function updateProgress(){
+    if(doneCount > 28) doneCount = 28;
+    var pct = Math.round(doneCount/28*100);
+    progressLabel.textContent = doneCount + ' / 28';
+    progressFill.style.width = pct + '%';
+    progressFill.nextElementSibling; // noop
+    var pctEl = progressFill.parentElement.nextElementSibling;
+    if(pctEl){ pctEl.textContent = pct + '%'; }
+  }
+
+  function advance(countit){
+    if(countit){ doneCount++; updateProgress(); }
+    var next = current + 1;
+    if(next >= demoCount){
+      show(cards.length - 1); // session summary
+    } else {
+      show(next);
+    }
+  }
+
+  document.getElementById('nextBtn').addEventListener('click', function(){ advance(true); });
+  document.getElementById('skipBtn').addEventListener('click', function(){ advance(false); });
+
+  /* grading buttons advance */
+  document.querySelectorAll('.grade-btn').forEach(function(b){
+    b.addEventListener('click', function(){ advance(true); });
+  });
+
+  /* restart */
+  document.getElementById('restartBtn').addEventListener('click', function(){ doneCount = 7; updateProgress(); show(0); });
+
+  /* ---------- Preposition gap-fill ---------- */
+  var prepGap = document.getElementById('prepGap');
+  document.querySelectorAll('.prep-chip').forEach(function(chip){
+    chip.addEventListener('click', function(){
+      var fb = chip.closest('.glass-card').querySelector('.prep-feedback');
+      var correct = chip.getAttribute('data-correct') === 'true';
+      prepGap.textContent = chip.getAttribute('data-opt');
+      document.querySelectorAll('.prep-chip').forEach(function(c){ c.disabled = true; c.classList.add('opacity-60'); });
+      if(correct){
+        chip.classList.remove('opacity-60');
+        chip.style.background = '#00677e'; chip.style.color = '#fff';
+        prepGap.classList.remove('text-tertiary'); prepGap.style.color = '#00677e';
+        fb.textContent = '✓ Correct — "rely on" is the right collocation.'; fb.style.color = '#00677e';
+      } else {
+        chip.style.background = '#ffdad6'; chip.style.color = '#93000a';
+        fb.textContent = '✗ Not quite — the answer is "on" (rely on).'; fb.style.color = '#ba1a1a';
+      }
+      fb.classList.remove('hidden');
+    });
+  });
+
+  /* ---------- Grammar build-a-sentence ---------- */
+  var buildLine = document.getElementById('buildLine');
+  var tileBank = document.getElementById('tileBank');
+  var placeholder = buildLine.querySelector('.build-placeholder');
+  var correctOrder = 'payments have become cashless'; // order target
+  function refreshPlaceholder(){
+    var hasTiles = buildLine.querySelector('.word-tile');
+    placeholder.style.display = hasTiles ? 'none' : '';
+  }
+  tileBank.addEventListener('click', function(e){
+    var t = e.target.closest('.word-tile'); if(!t) return;
+    buildLine.appendChild(t); refreshPlaceholder();
+  });
+  buildLine.addEventListener('click', function(e){
+    var t = e.target.closest('.word-tile'); if(!t) return;
+    tileBank.appendChild(t); refreshPlaceholder();
+  });
+  document.getElementById('grammarReset').addEventListener('click', function(){
+    buildLine.querySelectorAll('.word-tile').forEach(function(t){ tileBank.appendChild(t); });
+    document.getElementById('grammarFeedback').classList.add('hidden');
+    refreshPlaceholder();
+  });
+  document.getElementById('grammarCheck').addEventListener('click', function(){
+    var fb = document.getElementById('grammarFeedback');
+    var built = Array.prototype.slice.call(buildLine.querySelectorAll('.word-tile')).map(function(t){ return t.textContent.trim(); }).join(' ');
+    fb.classList.remove('hidden');
+    if(built === correctOrder){
+      fb.textContent = '✓ "Payments have become cashless." Perfect present-perfect!'; fb.style.color = '#00677e';
+    } else if(built === ''){
+      fb.textContent = 'Add some tiles first!'; fb.style.color = '#594139';
+    } else {
+      fb.textContent = 'Try: payments → have → become → cashless'; fb.style.color = '#ab3500';
+    }
+  });
+
+  /* ---------- Pronunciation ---------- */
+  var playBtn = document.getElementById('playBtn');
+  var micBtn = document.getElementById('micBtn');
+  var micStatus = document.getElementById('micStatus');
+  playBtn.addEventListener('click', function(){
+    micStatus.textContent = '🔊 Playing…';
+    if('speechSynthesis' in window){
+      try { var u = new SpeechSynthesisUtterance('transaction'); u.rate = 0.9; window.speechSynthesis.speak(u); } catch(err){}
+    }
+    setTimeout(function(){ micStatus.textContent = ''; }, 1200);
+  });
+  var recording = false;
+  micBtn.addEventListener('click', function(){
+    recording = !recording;
+    if(recording){
+      micStatus.textContent = '● Recording… tap to stop';
+      micBtn.style.background = '#B5179E'; micBtn.style.color = '#fff';
+    } else {
+      micStatus.textContent = '✓ Got it — sounds good!';
+      micBtn.style.background = ''; micBtn.style.color = '';
+      setTimeout(function(){ micStatus.textContent = ''; }, 1500);
+    }
+  });
+
+  /* init */
+  updateProgress();
+  show(0);
+})();
+</script>
+<script src="lingualoop.js"></script>
+</body>
+</html>

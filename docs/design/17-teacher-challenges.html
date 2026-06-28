@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>LinguaLoop — Challenges</title>
+<!-- Tailwind CDN -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Material Symbols Outlined -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<!-- Google Fonts: Lexend + Inter -->
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700&family=Inter:wght@400;500;700&display=swap" rel="stylesheet"/>
+<script>
+tailwind.config = {
+  darkMode: "class",
+  theme: { extend: {
+    colors: {
+      "on-tertiary-fixed-variant": "#004e60","error": "#ba1a1a","primary": "#ab3500",
+      "surface-tint": "#ab3500","tertiary-fixed": "#b5ebff","on-secondary": "#ffffff",
+      "skill-listening": "#4CC9F0","secondary": "#8429c8","surface-bright": "#fff8f6",
+      "skill-reading": "#4361EE","on-secondary-container": "#fffbff","on-tertiary-fixed": "#001f28",
+      "surface-container-low": "#fff1ed","surface-container-highest": "#f7ddd5",
+      "skill-writing": "#FB8B24","outline": "#8d7168","skill-speaking": "#B5179E",
+      "on-surface-variant": "#594139","tertiary": "#00677e","background-canvas": "#F8F9FA",
+      "on-tertiary-container": "#003744","on-error-container": "#93000a","on-error": "#ffffff",
+      "on-primary": "#ffffff","surface-container-lowest": "#ffffff","error-container": "#ffdad6",
+      "inverse-surface": "#3c2d28","background": "#fff8f6","secondary-container": "#9e49e3",
+      "tertiary-fixed-dim": "#59d5fb","primary-container": "#ff6b35","surface": "#fff8f6",
+      "primary-fixed-dim": "#ffb59d","on-surface": "#261814","glass-surface": "rgba(255,255,255,0.7)",
+      "on-secondary-fixed-variant": "#6b00af","secondary-fixed-dim": "#e0b6ff",
+      "on-primary-container": "#5f1900","surface-container": "#ffe9e3","tertiary-container": "#00a7cb",
+      "inverse-primary": "#ffb59d","surface-container-high": "#fde3db","inverse-on-surface": "#ffede8",
+      "surface-dim": "#eed5cd","on-secondary-fixed": "#2e004e","on-primary-fixed-variant": "#832600",
+      "surface-variant": "#f7ddd5","on-tertiary": "#ffffff","primary-fixed": "#ffdbd0",
+      "on-primary-fixed": "#390c00","secondary-fixed": "#f2daff","outline-variant": "#e1bfb5",
+      "on-background": "#261814"
+    },
+    borderRadius: { DEFAULT:"0.25rem", lg:"0.5rem", xl:"0.75rem", full:"9999px" },
+    spacing: { "section-padding":"32px","unit":"4px","container-margin":"24px","bento-gap":"12px","gutter":"16px" },
+    fontFamily: {
+      "headline-md":["Lexend","sans-serif"],"display-lg":["Lexend","sans-serif"],
+      "label-caps":["Inter","sans-serif"],"body-sm":["Inter","sans-serif"],
+      "title-sm":["Lexend","sans-serif"],"body-md":["Inter","sans-serif"]
+    },
+    fontSize: {
+      "headline-md":["24px",{lineHeight:"32px",fontWeight:"600"}],
+      "display-lg":["48px",{lineHeight:"56px",letterSpacing:"-0.02em",fontWeight:"700"}],
+      "label-caps":["12px",{lineHeight:"16px",letterSpacing:"0.05em",fontWeight:"700"}],
+      "body-sm":["14px",{lineHeight:"20px",fontWeight:"400"}],
+      "title-sm":["18px",{lineHeight:"24px",fontWeight:"600"}],
+      "body-md":["16px",{lineHeight:"24px",fontWeight:"400"}]
+    }
+  }}
+}
+</script>
+<style>
+.material-symbols-outlined{font-variation-settings:'FILL' 0,'wght' 400,'GRAD' 0,'opsz' 24}
+.material-symbols-outlined[data-weight="fill"]{font-variation-settings:'FILL' 1,'wght' 400,'GRAD' 0,'opsz' 24}
+body{background-color:#fff8f6;background-image:radial-gradient(circle at 15% 50%, rgba(255,107,53,0.08), transparent 25%),radial-gradient(circle at 85% 30%, rgba(67,97,238,0.08), transparent 25%);background-attachment:fixed}
+.glass-card{background-color:rgba(255,255,255,0.7);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,0.4);box-shadow:0 4px 6px -1px rgba(251,139,36,0.15),0 2px 4px -1px rgba(251,139,36,0.1)}
+.blur-blob{position:absolute;border-radius:9999px;filter:blur(80px);z-index:0;pointer-events:none}
+.bento-hover{transition:transform 0.2s cubic-bezier(0.4,0,0.2,1),box-shadow 0.2s cubic-bezier(0.4,0,0.2,1)}
+.bento-hover:hover{transform:translateY(-2px);box-shadow:0 8px 32px -12px rgba(171,53,0,0.1)}
+</style>
+</head>
+<body data-role="teacher" class="text-on-background font-body-md min-h-screen flex antialiased">
+<!-- ===========================================================
+  LinguaLoop — TEACHER APP sidebar fragment (teacher-only nav)
+  =========================================================== -->
+<!-- Mobile Top App Bar -->
+<header class="md:hidden glass-card fixed top-0 w-full z-50 flex justify-between items-center px-container-margin h-16 border-b border-outline-variant/30">
+  <div class="flex items-center gap-3">
+    <span class="material-symbols-outlined text-primary text-[28px]" data-weight="fill">school</span>
+    <span class="text-title-sm font-title-sm font-bold text-primary">LinguaLoop</span>
+    <span class="text-[10px] uppercase tracking-wider bg-primary-container/20 text-primary px-2 py-0.5 rounded-full font-bold">Teacher</span>
+  </div>
+  <span class="material-symbols-outlined text-on-surface-variant">menu</span>
+</header>
+<!-- SideNavBar (teacher-only) -->
+<nav class="hidden md:flex flex-col h-screen p-4 gap-1 bg-surface w-64 border-r border-outline-variant shadow-md shrink-0 sticky top-0 z-40 overflow-y-auto">
+  <div class="flex items-center gap-3 px-2 py-6 mb-2">
+    <div class="w-10 h-10 rounded-xl bg-primary-container/20 flex items-center justify-center border border-primary-container/30">
+      <span class="material-symbols-outlined text-primary text-2xl" data-weight="fill">school</span>
+    </div>
+    <div>
+      <h1 class="text-title-sm font-title-sm text-primary font-bold tracking-tight">LinguaLoop</h1>
+      <p class="text-label-caps font-label-caps text-on-surface-variant/80" data-ll-logosub>Teacher Portal</p>
+    </div>
+  </div>
+
+  <div class="flex flex-col gap-1 flex-grow">
+    <p class="text-label-caps font-label-caps text-on-surface-variant/60 px-4 pb-1">WORKSPACE</p>
+    <a class="text-on-surface-variant flex items-center gap-3 px-4 py-2.5 hover:bg-surface-container-high rounded-xl hover:text-primary transition-colors" href="01-teacher-dashboard.html"><span class="material-symbols-outlined">dashboard</span><span class="text-label-caps font-label-caps">Dashboard</span></a>
+    <a class="text-on-surface-variant flex items-center gap-3 px-4 py-2.5 hover:bg-surface-container-high rounded-xl hover:text-primary transition-colors" href="14-teacher-students.html"><span class="material-symbols-outlined">groups</span><span class="text-label-caps font-label-caps">Students</span></a>
+    <a class="text-on-surface-variant flex items-center gap-3 px-4 py-2.5 hover:bg-surface-container-high rounded-xl hover:text-primary transition-colors" href="18-teacher-assignments.html"><span class="material-symbols-outlined">assignment</span><span class="text-label-caps font-label-caps">Assignments</span></a>
+    <a class="text-on-surface-variant flex items-center gap-3 px-4 py-2.5 hover:bg-surface-container-high rounded-xl hover:text-primary transition-colors" href="19-teacher-reports.html"><span class="material-symbols-outlined">monitoring</span><span class="text-label-caps font-label-caps">Reports</span></a>
+
+    <p class="text-label-caps font-label-caps text-on-surface-variant/60 px-4 pb-1 pt-4">ENGAGE</p>
+    <a class="text-on-surface-variant flex items-center gap-3 px-4 py-2.5 hover:bg-surface-container-high rounded-xl hover:text-primary transition-colors" href="15-teacher-messages.html"><span class="material-symbols-outlined">forum</span><span class="text-label-caps font-label-caps">Messages</span><span class="ml-auto text-[10px] bg-error text-on-error px-1.5 py-0.5 rounded-full font-bold">3</span></a>
+    <a class="text-on-surface-variant flex items-center gap-3 px-4 py-2.5 hover:bg-surface-container-high rounded-xl hover:text-primary transition-colors" href="16-teacher-leaderboard.html"><span class="material-symbols-outlined">trophy</span><span class="text-label-caps font-label-caps">Leaderboard</span></a>
+    <a class="bg-primary-container text-on-primary-container rounded-xl flex items-center gap-3 px-4 py-2.5 shadow-sm border border-primary-container/50 scale-[0.98]" href="17-teacher-challenges.html"><span class="material-symbols-outlined" data-weight="fill">exercise</span><span class="text-label-caps font-label-caps">Challenges</span></a>
+
+    <p class="text-label-caps font-label-caps text-on-surface-variant/60 px-4 pb-1 pt-4">TOOLS</p>
+    <a class="text-on-surface-variant flex items-center gap-3 px-4 py-2.5 hover:bg-surface-container-high rounded-xl hover:text-primary transition-colors" href="02-teacher-add-notes.html"><span class="material-symbols-outlined">edit_note</span><span class="text-label-caps font-label-caps">Notes</span></a>
+    <a class="text-on-surface-variant flex items-center gap-3 px-4 py-2.5 hover:bg-surface-container-high rounded-xl hover:text-primary transition-colors" href="24-teacher-add-items.html"><span class="material-symbols-outlined">library_add</span><span class="text-label-caps font-label-caps">Add Items</span></a>
+  </div>
+
+  <!-- Switch to learner view -->
+  <a href="03-learner-dashboard.html" class="flex items-center gap-2 px-4 py-2 mb-2 text-label-caps font-label-caps text-on-surface-variant hover:text-primary transition-colors">
+    <span class="material-symbols-outlined text-[18px]">sync_alt</span> Switch to Learner view
+  </a>
+  <div class="flex items-center gap-3 px-4 py-3 bg-surface-container-lowest/50 rounded-xl border border-outline-variant/30" data-ll-profile>
+    <div class="w-8 h-8 rounded-full bg-tertiary-container flex items-center justify-center text-on-primary text-label-caps font-bold" data-ll-avatar>N</div>
+    <div class="flex flex-col">
+      <span class="text-body-sm font-body-sm font-semibold text-on-surface" data-ll-name>Nancy Okafor</span>
+      <span class="text-[10px] uppercase tracking-wider text-on-surface-variant font-medium" data-ll-sub>Teacher · English</span>
+    </div>
+  </div>
+</nav>
+
+<!-- MAIN -->
+<main class="flex-1 w-full max-w-7xl mx-auto p-container-margin pt-24 md:pt-container-margin pb-32 md:pb-container-margin flex flex-col gap-bento-gap relative">
+  <div class="blur-blob w-96 h-96 bg-primary-container/20 -top-20 -right-20"></div>
+  <div class="blur-blob w-72 h-72 bg-skill-reading/10 top-1/2 -left-20"></div>
+
+  <!-- Header -->
+  <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 relative z-10">
+    <div>
+      <h1 class="text-headline-md font-headline-md text-on-surface flex items-center gap-2">
+        <span class="material-symbols-outlined text-primary text-[32px]" data-weight="fill">exercise</span>
+        Challenges
+      </h1>
+      <p class="text-body-sm font-body-sm text-on-surface-variant mt-1">Run competitions to keep your class motivated</p>
+    </div>
+    <button id="createToggle" class="inline-flex items-center justify-center gap-2 bg-primary text-on-primary px-5 py-3 rounded-xl font-label-caps text-label-caps shadow-[0_4px_0_0_#832600] active:translate-y-[4px] active:shadow-none transition-all">
+      <span class="material-symbols-outlined text-[20px]">add</span> Create challenge
+    </button>
+  </div>
+
+  <!-- Templates row -->
+  <div class="relative z-10 flex flex-wrap items-center gap-2 mt-2">
+    <span class="text-label-caps font-label-caps text-on-surface-variant/70 mr-1">QUICK START:</span>
+    <button class="template-chip inline-flex items-center gap-1.5 px-3 py-2 rounded-full bg-surface-container-low border border-outline-variant/40 text-body-sm hover:border-primary hover:text-primary transition-colors">
+      <span class="material-symbols-outlined text-[18px] text-skill-writing">weekend</span> Weekend Warrior
+    </button>
+    <button class="template-chip inline-flex items-center gap-1.5 px-3 py-2 rounded-full bg-surface-container-low border border-outline-variant/40 text-body-sm hover:border-primary hover:text-primary transition-colors">
+      <span class="material-symbols-outlined text-[18px] text-skill-reading">event</span> Exam Countdown
+    </button>
+    <button class="template-chip inline-flex items-center gap-1.5 px-3 py-2 rounded-full bg-secondary-container/15 border border-secondary/30 text-body-sm hover:border-secondary hover:text-secondary transition-colors">
+      <span class="material-symbols-outlined text-[18px] text-secondary">restart_alt</span> Comeback Challenge
+      <span class="text-[10px] uppercase tracking-wider bg-secondary/15 text-secondary px-1.5 py-0.5 rounded-full font-bold">re-engage</span>
+    </button>
+  </div>
+
+  <!-- CREATE PANEL (hidden by default) -->
+  <section id="createPanel" class="hidden glass-card rounded-xl p-6 relative z-10 mt-2">
+    <div class="flex items-center justify-between mb-5">
+      <h2 class="text-title-sm font-title-sm text-on-surface flex items-center gap-2">
+        <span class="material-symbols-outlined text-primary">add_circle</span> Create a new challenge
+      </h2>
+      <button id="createClose" class="text-on-surface-variant hover:text-primary transition-colors">
+        <span class="material-symbols-outlined">close</span>
+      </button>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+      <!-- Challenge name -->
+      <div class="md:col-span-2">
+        <label class="text-label-caps font-label-caps text-on-surface-variant block mb-2">CHALLENGE NAME</label>
+        <input type="text" placeholder="e.g. Reading Sprint" class="w-full px-4 py-3 rounded-xl bg-surface-container-lowest border border-outline-variant/50 text-body-md focus:border-primary focus:ring-primary"/>
+      </div>
+
+      <!-- Type segmented -->
+      <div class="md:col-span-2">
+        <label class="text-label-caps font-label-caps text-on-surface-variant block mb-2">TYPE</label>
+        <div class="flex flex-wrap gap-2" data-group="type">
+          <button class="type-chip is-active inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl border border-primary bg-primary-container/15 text-on-surface text-body-sm font-medium transition-colors">
+            <span class="material-symbols-outlined text-[18px] text-primary">bolt</span> Most XP
+          </button>
+          <button class="type-chip inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl border border-outline-variant/50 bg-surface-container-lowest text-on-surface text-body-sm font-medium transition-colors">
+            <span class="material-symbols-outlined text-[18px] text-skill-writing">local_fire_department</span> Longest streak
+          </button>
+          <button class="type-chip inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl border border-outline-variant/50 bg-surface-container-lowest text-on-surface text-body-sm font-medium transition-colors">
+            <span class="material-symbols-outlined text-[18px] text-skill-speaking">directions_run</span> Skill sprint
+          </button>
+          <button class="type-chip inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl border border-outline-variant/50 bg-surface-container-lowest text-on-surface text-body-sm font-medium transition-colors">
+            <span class="material-symbols-outlined text-[18px] text-skill-reading">menu_book</span> Most lessons
+          </button>
+        </div>
+      </div>
+
+      <!-- Target skill -->
+      <div>
+        <label class="text-label-caps font-label-caps text-on-surface-variant block mb-2">TARGET SKILL</label>
+        <select class="w-full px-4 py-3 rounded-xl bg-surface-container-lowest border border-outline-variant/50 text-body-md focus:border-primary focus:ring-primary">
+          <option value="all">All skills</option>
+          <option value="reading">📘 Reading</option>
+          <option value="listening">🎧 Listening</option>
+          <option value="writing">✍️ Writing</option>
+          <option value="speaking">🗣️ Speaking</option>
+        </select>
+        <div class="flex items-center gap-2 mt-2">
+          <span class="w-3 h-3 rounded-full" style="background:#4361EE"></span>
+          <span class="w-3 h-3 rounded-full" style="background:#4CC9F0"></span>
+          <span class="w-3 h-3 rounded-full" style="background:#FB8B24"></span>
+          <span class="w-3 h-3 rounded-full" style="background:#B5179E"></span>
+          <span class="text-[11px] text-on-surface-variant/70">skill color key</span>
+        </div>
+      </div>
+
+      <!-- Duration -->
+      <div>
+        <label class="text-label-caps font-label-caps text-on-surface-variant block mb-2">DURATION</label>
+        <div class="flex gap-2" data-group="duration">
+          <button class="dur-chip inline-flex items-center justify-center px-4 py-3 rounded-xl border border-outline-variant/50 bg-surface-container-lowest text-body-sm font-medium transition-colors flex-1">3 days</button>
+          <button class="dur-chip is-active inline-flex items-center justify-center px-4 py-3 rounded-xl border border-primary bg-primary-container/15 text-body-sm font-medium transition-colors flex-1">7 days</button>
+          <button class="dur-chip inline-flex items-center justify-center px-4 py-3 rounded-xl border border-outline-variant/50 bg-surface-container-lowest text-body-sm font-medium transition-colors flex-1">14 days</button>
+        </div>
+      </div>
+
+      <!-- Reward -->
+      <div>
+        <label class="text-label-caps font-label-caps text-on-surface-variant block mb-2">REWARD</label>
+        <div class="flex gap-2">
+          <div class="flex items-center gap-2 px-4 py-3 rounded-xl bg-surface-container-lowest border border-outline-variant/50 flex-1">
+            <span class="material-symbols-outlined text-skill-writing">workspace_premium</span>
+            <select class="w-full bg-transparent border-0 p-0 text-body-md focus:ring-0">
+              <option>Gold badge</option>
+              <option>Silver badge</option>
+              <option>Sprint badge</option>
+            </select>
+          </div>
+          <div class="flex items-center gap-2 px-4 py-3 rounded-xl bg-surface-container-lowest border border-outline-variant/50 w-36">
+            <span class="material-symbols-outlined text-primary text-[20px]">bolt</span>
+            <input type="number" value="200" class="w-full bg-transparent border-0 p-0 text-body-md focus:ring-0"/>
+            <span class="text-body-sm text-on-surface-variant">XP</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Who -->
+      <div>
+        <label class="text-label-caps font-label-caps text-on-surface-variant block mb-2">WHO</label>
+        <div class="flex gap-2" data-group="who">
+          <button class="who-chip is-active inline-flex items-center gap-1.5 px-4 py-3 rounded-xl border border-primary bg-primary-container/15 text-body-sm font-medium transition-colors flex-1">
+            <span class="material-symbols-outlined text-[18px]">groups</span> Whole class
+          </button>
+          <button class="who-chip inline-flex items-center gap-1.5 px-4 py-3 rounded-xl border border-outline-variant/50 bg-surface-container-lowest text-body-sm font-medium transition-colors flex-1">
+            <span class="material-symbols-outlined text-[18px]">person_add</span> Select students
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="flex justify-end mt-6">
+      <button class="inline-flex items-center justify-center gap-2 bg-primary text-on-primary px-6 py-3 rounded-xl font-label-caps text-label-caps shadow-[0_4px_0_0_#832600] active:translate-y-[4px] active:shadow-none transition-all">
+        <span class="material-symbols-outlined text-[20px]">rocket_launch</span> Launch challenge
+      </button>
+    </div>
+  </section>
+
+  <!-- ACTIVE CHALLENGES -->
+  <section class="relative z-10 mt-4">
+    <h2 class="text-title-sm font-title-sm text-on-surface mb-3 flex items-center gap-2">
+      <span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span> Active challenges
+    </h2>
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-bento-gap">
+
+      <!-- Card 1: Reading Sprint -->
+      <div class="glass-card bento-hover rounded-xl p-5 border-l-4" style="border-left-color:#4361EE">
+        <div class="flex items-start justify-between">
+          <div>
+            <h3 class="text-title-sm font-title-sm text-on-surface flex items-center gap-2">Reading Sprint 📘</h3>
+            <span class="inline-block mt-1 text-[10px] uppercase tracking-wider px-2 py-0.5 rounded-full font-bold text-white" style="background:#4361EE">Reading</span>
+          </div>
+          <span class="inline-flex items-center gap-1 text-body-sm text-primary font-semibold bg-primary-container/15 px-2.5 py-1 rounded-full">
+            <span class="material-symbols-outlined text-[16px]">schedule</span> 5 days left
+          </span>
+        </div>
+
+        <div class="mt-4">
+          <div class="flex items-center justify-between text-body-sm text-on-surface-variant mb-1">
+            <span>18 / 24 joined</span>
+            <span class="font-semibold text-on-surface">75% participation</span>
+          </div>
+          <div class="w-full h-2.5 rounded-full bg-surface-container-high overflow-hidden">
+            <div class="h-full rounded-full" style="width:75%;background:#4361EE"></div>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between mt-4">
+          <div class="flex items-center gap-3">
+            <div class="flex -space-x-2">
+              <div class="w-8 h-8 rounded-full bg-tertiary-container border-2 border-surface flex items-center justify-center text-[11px] font-bold text-on-primary">K</div>
+              <div class="w-8 h-8 rounded-full bg-secondary border-2 border-surface flex items-center justify-center text-[11px] font-bold text-on-primary">M</div>
+              <div class="w-8 h-8 rounded-full bg-skill-writing border-2 border-surface flex items-center justify-center text-[11px] font-bold text-white">A</div>
+            </div>
+            <div class="text-body-sm">
+              <span class="text-on-surface-variant">Leader</span>
+              <span class="font-semibold text-on-surface ml-1">Kenji · 1,240 pts</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex gap-2 mt-5">
+          <button class="flex-1 inline-flex items-center justify-center gap-1.5 bg-primary text-on-primary px-4 py-2.5 rounded-xl font-label-caps text-label-caps shadow-[0_4px_0_0_#832600] active:translate-y-[4px] active:shadow-none transition-all">
+            <span class="material-symbols-outlined text-[18px]">visibility</span> View
+          </button>
+          <button class="inline-flex items-center justify-center gap-1.5 bg-surface-container-low text-error border border-error/30 px-4 py-2.5 rounded-xl font-label-caps text-label-caps hover:bg-error-container transition-colors">
+            <span class="material-symbols-outlined text-[18px]">stop_circle</span> End early
+          </button>
+        </div>
+      </div>
+
+      <!-- Card 2: Streak Masters -->
+      <div class="glass-card bento-hover rounded-xl p-5 border-l-4" style="border-left-color:#FB8B24">
+        <div class="flex items-start justify-between">
+          <div>
+            <h3 class="text-title-sm font-title-sm text-on-surface flex items-center gap-2">Streak Masters 🔥</h3>
+            <span class="inline-block mt-1 text-[10px] uppercase tracking-wider px-2 py-0.5 rounded-full font-bold text-white" style="background:#FB8B24">Longest streak</span>
+          </div>
+          <span class="inline-flex items-center gap-1 text-body-sm text-primary font-semibold bg-primary-container/15 px-2.5 py-1 rounded-full">
+            <span class="material-symbols-outlined text-[16px]">schedule</span> 3 days left
+          </span>
+        </div>
+
+        <div class="mt-4">
+          <div class="flex items-center justify-between text-body-sm text-on-surface-variant mb-1">
+            <span>21 / 24 joined</span>
+            <span class="font-semibold text-on-surface">88% participation</span>
+          </div>
+          <div class="w-full h-2.5 rounded-full bg-surface-container-high overflow-hidden">
+            <div class="h-full rounded-full" style="width:88%;background:#FB8B24"></div>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between mt-4">
+          <div class="flex items-center gap-3">
+            <div class="flex -space-x-2">
+              <div class="w-8 h-8 rounded-full bg-skill-speaking border-2 border-surface flex items-center justify-center text-[11px] font-bold text-white">E</div>
+              <div class="w-8 h-8 rounded-full bg-skill-reading border-2 border-surface flex items-center justify-center text-[11px] font-bold text-white">L</div>
+              <div class="w-8 h-8 rounded-full bg-tertiary-container border-2 border-surface flex items-center justify-center text-[11px] font-bold text-on-primary">S</div>
+            </div>
+            <div class="text-body-sm">
+              <span class="text-on-surface-variant">Leader</span>
+              <span class="font-semibold text-on-surface ml-1">Elena · 14-day streak</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex gap-2 mt-5">
+          <button class="flex-1 inline-flex items-center justify-center gap-1.5 bg-primary text-on-primary px-4 py-2.5 rounded-xl font-label-caps text-label-caps shadow-[0_4px_0_0_#832600] active:translate-y-[4px] active:shadow-none transition-all">
+            <span class="material-symbols-outlined text-[18px]">visibility</span> View
+          </button>
+          <button class="inline-flex items-center justify-center gap-1.5 bg-surface-container-low text-error border border-error/30 px-4 py-2.5 rounded-xl font-label-caps text-label-caps hover:bg-error-container transition-colors">
+            <span class="material-symbols-outlined text-[18px]">stop_circle</span> End early
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- COMPLETED CHALLENGES -->
+  <section class="relative z-10 mt-4">
+    <h2 class="text-title-sm font-title-sm text-on-surface mb-3 flex items-center gap-2">
+      <span class="material-symbols-outlined text-on-surface-variant text-[20px]">history</span> Past challenges
+    </h2>
+    <div class="glass-card rounded-xl divide-y divide-outline-variant/30">
+      <div class="flex items-center justify-between px-5 py-4">
+        <div class="flex items-center gap-3">
+          <span class="material-symbols-outlined text-skill-writing">emoji_events</span>
+          <div>
+            <p class="text-body-md font-semibold text-on-surface">Vocabulary Blitz</p>
+            <p class="text-body-sm text-on-surface-variant">won by <span class="font-semibold text-on-surface">Elena</span> · last week</p>
+          </div>
+        </div>
+        <button class="text-body-sm text-primary hover:underline font-medium">Results</button>
+      </div>
+      <div class="flex items-center justify-between px-5 py-4">
+        <div class="flex items-center gap-3">
+          <span class="material-symbols-outlined text-skill-writing">emoji_events</span>
+          <div>
+            <p class="text-body-md font-semibold text-on-surface">Listening Marathon 🎧</p>
+            <p class="text-body-sm text-on-surface-variant">won by <span class="font-semibold text-on-surface">Kenji</span> · 2 weeks ago</p>
+          </div>
+        </div>
+        <button class="text-body-sm text-primary hover:underline font-medium">Results</button>
+      </div>
+      <div class="flex items-center justify-between px-5 py-4">
+        <div class="flex items-center gap-3">
+          <span class="material-symbols-outlined text-skill-writing">emoji_events</span>
+          <div>
+            <p class="text-body-md font-semibold text-on-surface">Speaking Showdown 🗣️</p>
+            <p class="text-body-sm text-on-surface-variant">won by <span class="font-semibold text-on-surface">Mateo</span> · last month</p>
+          </div>
+        </div>
+        <button class="text-body-sm text-primary hover:underline font-medium">Results</button>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<script>
+// Toggle create panel
+const createToggle = document.getElementById('createToggle');
+const createPanel = document.getElementById('createPanel');
+const createClose = document.getElementById('createClose');
+createToggle.addEventListener('click', () => {
+  createPanel.classList.toggle('hidden');
+  if (!createPanel.classList.contains('hidden')) {
+    createPanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+});
+createClose.addEventListener('click', () => createPanel.classList.add('hidden'));
+
+// Templates open the panel too
+document.querySelectorAll('.template-chip').forEach(chip => {
+  chip.addEventListener('click', () => {
+    createPanel.classList.remove('hidden');
+    createPanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  });
+});
+
+// Generic segmented-group toggler
+function wireGroup(selector, activeClasses, idleClasses) {
+  document.querySelectorAll(selector).forEach(group => {
+    const chips = group.querySelectorAll('button');
+    chips.forEach(chip => {
+      chip.addEventListener('click', () => {
+        chips.forEach(c => {
+          c.classList.remove('is-active', ...activeClasses);
+          c.classList.add(...idleClasses);
+        });
+        chip.classList.add('is-active', ...activeClasses);
+        chip.classList.remove(...idleClasses);
+      });
+    });
+  });
+}
+const ACTIVE = ['border-primary', 'bg-primary-container/15'];
+const IDLE = ['border-outline-variant/50', 'bg-surface-container-lowest'];
+wireGroup('[data-group="type"]', ACTIVE, IDLE);
+wireGroup('[data-group="duration"]', ACTIVE, IDLE);
+wireGroup('[data-group="who"]', ACTIVE, IDLE);
+</script>
+<script src="lingualoop.js"></script>
+</body>
+</html>

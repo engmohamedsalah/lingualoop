@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>LinguaLoop — Add Notes</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700&family=Inter:wght@400;500;700&display=swap" rel="stylesheet"/>
+<script>
+tailwind.config = {
+  darkMode: "class",
+  theme: { extend: {
+    colors: {
+      "on-tertiary-fixed-variant": "#004e60","error": "#ba1a1a","primary": "#ab3500",
+      "surface-tint": "#ab3500","tertiary-fixed": "#b5ebff","on-secondary": "#ffffff",
+      "skill-listening": "#4CC9F0","secondary": "#8429c8","surface-bright": "#fff8f6",
+      "skill-reading": "#4361EE","on-secondary-container": "#fffbff","on-tertiary-fixed": "#001f28",
+      "surface-container-low": "#fff1ed","surface-container-highest": "#f7ddd5",
+      "skill-writing": "#FB8B24","outline": "#8d7168","skill-speaking": "#B5179E",
+      "on-surface-variant": "#594139","tertiary": "#00677e","background-canvas": "#F8F9FA",
+      "on-tertiary-container": "#003744","on-error-container": "#93000a","on-error": "#ffffff",
+      "on-primary": "#ffffff","surface-container-lowest": "#ffffff","error-container": "#ffdad6",
+      "inverse-surface": "#3c2d28","background": "#fff8f6","secondary-container": "#9e49e3",
+      "tertiary-fixed-dim": "#59d5fb","primary-container": "#ff6b35","surface": "#fff8f6",
+      "primary-fixed-dim": "#ffb59d","on-surface": "#261814","glass-surface": "rgba(255,255,255,0.7)",
+      "on-secondary-fixed-variant": "#6b00af","secondary-fixed-dim": "#e0b6ff",
+      "on-primary-container": "#5f1900","surface-container": "#ffe9e3","tertiary-container": "#00a7cb",
+      "inverse-primary": "#ffb59d","surface-container-high": "#fde3db","inverse-on-surface": "#ffede8",
+      "surface-dim": "#eed5cd","on-secondary-fixed": "#2e004e","on-primary-fixed-variant": "#832600",
+      "surface-variant": "#f7ddd5","on-tertiary": "#ffffff","primary-fixed": "#ffdbd0",
+      "on-primary-fixed": "#390c00","secondary-fixed": "#f2daff","outline-variant": "#e1bfb5",
+      "on-background": "#261814"
+    },
+    borderRadius: { DEFAULT:"0.25rem", lg:"0.5rem", xl:"0.75rem", full:"9999px" },
+    spacing: { "section-padding":"32px","unit":"4px","container-margin":"24px","bento-gap":"12px","gutter":"16px" },
+    fontFamily: {
+      "headline-md":["Lexend","sans-serif"],"display-lg":["Lexend","sans-serif"],
+      "label-caps":["Inter","sans-serif"],"body-sm":["Inter","sans-serif"],
+      "title-sm":["Lexend","sans-serif"],"body-md":["Inter","sans-serif"]
+    },
+    fontSize: {
+      "headline-md":["24px",{lineHeight:"32px",fontWeight:"600"}],
+      "display-lg":["48px",{lineHeight:"56px",letterSpacing:"-0.02em",fontWeight:"700"}],
+      "label-caps":["12px",{lineHeight:"16px",letterSpacing:"0.05em",fontWeight:"700"}],
+      "body-sm":["14px",{lineHeight:"20px",fontWeight:"400"}],
+      "title-sm":["18px",{lineHeight:"24px",fontWeight:"600"}],
+      "body-md":["16px",{lineHeight:"24px",fontWeight:"400"}]
+    }
+  }}
+}
+</script>
+<style>
+.material-symbols-outlined{font-variation-settings:'FILL' 0,'wght' 400,'GRAD' 0,'opsz' 24}
+.material-symbols-outlined[data-weight="fill"]{font-variation-settings:'FILL' 1,'wght' 400,'GRAD' 0,'opsz' 24}
+body{background-color:#fff8f6;background-image:radial-gradient(circle at 15% 50%, rgba(255,107,53,0.08), transparent 25%),radial-gradient(circle at 85% 30%, rgba(67,97,238,0.08), transparent 25%);background-attachment:fixed}
+.glass-card{background-color:rgba(255,255,255,0.7);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,0.4);box-shadow:0 4px 6px -1px rgba(251,139,36,0.15),0 2px 4px -1px rgba(251,139,36,0.1)}
+.blur-blob{position:absolute;border-radius:9999px;filter:blur(80px);z-index:0;pointer-events:none}
+.bento-hover{transition:transform 0.2s cubic-bezier(0.4,0,0.2,1),box-shadow 0.2s cubic-bezier(0.4,0,0.2,1)}
+.bento-hover:hover{transform:translateY(-2px);box-shadow:0 8px 32px -12px rgba(171,53,0,0.1)}
+</style>
+</head>
+<body data-role="teacher" class="text-on-background font-body-md min-h-screen flex antialiased">
+<!-- Mobile Top App Bar -->
+<!-- Mobile Top App Bar -->
+<header class="md:hidden glass-card fixed top-0 w-full z-50 flex justify-between items-center px-container-margin h-16 border-b border-outline-variant/30">
+  <div class="flex items-center gap-3">
+    <span class="material-symbols-outlined text-primary text-[28px]" data-weight="fill">school</span>
+    <span class="text-title-sm font-title-sm font-bold text-primary">LinguaLoop</span>
+    <span class="text-[10px] uppercase tracking-wider bg-primary-container/20 text-primary px-2 py-0.5 rounded-full font-bold">Teacher</span>
+  </div>
+  <span class="material-symbols-outlined text-on-surface-variant">menu</span>
+</header>
+<!-- SideNavBar (teacher-only) -->
+<nav class="hidden md:flex flex-col h-screen p-4 gap-1 bg-surface w-64 border-r border-outline-variant shadow-md shrink-0 sticky top-0 z-40 overflow-y-auto">
+  <div class="flex items-center gap-3 px-2 py-6 mb-2">
+    <div class="w-10 h-10 rounded-xl bg-primary-container/20 flex items-center justify-center border border-primary-container/30">
+      <span class="material-symbols-outlined text-primary text-2xl" data-weight="fill">school</span>
+    </div>
+    <div>
+      <h1 class="text-title-sm font-title-sm text-primary font-bold tracking-tight">LinguaLoop</h1>
+      <p class="text-label-caps font-label-caps text-on-surface-variant/80" data-ll-logosub>Teacher Portal</p>
+    </div>
+  </div>
+
+  <div class="flex flex-col gap-1 flex-grow">
+    <p class="text-label-caps font-label-caps text-on-surface-variant/60 px-4 pb-1">WORKSPACE</p>
+    <a class="text-on-surface-variant flex items-center gap-3 px-4 py-2.5 hover:bg-surface-container-high rounded-xl hover:text-primary transition-colors" href="01-teacher-dashboard.html"><span class="material-symbols-outlined">dashboard</span><span class="text-label-caps font-label-caps">Dashboard</span></a>
+    <a class="text-on-surface-variant flex items-center gap-3 px-4 py-2.5 hover:bg-surface-container-high rounded-xl hover:text-primary transition-colors" href="14-teacher-students.html"><span class="material-symbols-outlined">groups</span><span class="text-label-caps font-label-caps">Students</span></a>
+    <a class="text-on-surface-variant flex items-center gap-3 px-4 py-2.5 hover:bg-surface-container-high rounded-xl hover:text-primary transition-colors" href="18-teacher-assignments.html"><span class="material-symbols-outlined">assignment</span><span class="text-label-caps font-label-caps">Assignments</span></a>
+    <a class="text-on-surface-variant flex items-center gap-3 px-4 py-2.5 hover:bg-surface-container-high rounded-xl hover:text-primary transition-colors" href="19-teacher-reports.html"><span class="material-symbols-outlined">monitoring</span><span class="text-label-caps font-label-caps">Reports</span></a>
+
+    <p class="text-label-caps font-label-caps text-on-surface-variant/60 px-4 pb-1 pt-4">ENGAGE</p>
+    <a class="text-on-surface-variant flex items-center gap-3 px-4 py-2.5 hover:bg-surface-container-high rounded-xl hover:text-primary transition-colors" href="15-teacher-messages.html"><span class="material-symbols-outlined">forum</span><span class="text-label-caps font-label-caps">Messages</span><span class="ml-auto text-[10px] bg-error text-on-error px-1.5 py-0.5 rounded-full font-bold">3</span></a>
+    <a class="text-on-surface-variant flex items-center gap-3 px-4 py-2.5 hover:bg-surface-container-high rounded-xl hover:text-primary transition-colors" href="16-teacher-leaderboard.html"><span class="material-symbols-outlined">trophy</span><span class="text-label-caps font-label-caps">Leaderboard</span></a>
+    <a class="text-on-surface-variant flex items-center gap-3 px-4 py-2.5 hover:bg-surface-container-high rounded-xl hover:text-primary transition-colors" href="17-teacher-challenges.html"><span class="material-symbols-outlined">exercise</span><span class="text-label-caps font-label-caps">Challenges</span></a>
+
+    <p class="text-label-caps font-label-caps text-on-surface-variant/60 px-4 pb-1 pt-4">TOOLS</p>
+    <a class="bg-primary-container text-on-primary-container rounded-xl flex items-center gap-3 px-4 py-2.5 shadow-sm border border-primary-container/50 scale-[0.98]" href="02-teacher-add-notes.html"><span class="material-symbols-outlined" data-weight="fill">edit_note</span><span class="text-label-caps font-label-caps">Notes</span></a>
+  </div>
+
+  <!-- Switch to learner view -->
+  <a href="03-learner-dashboard.html" class="flex items-center gap-2 px-4 py-2 mb-2 text-label-caps font-label-caps text-on-surface-variant hover:text-primary transition-colors">
+    <span class="material-symbols-outlined text-[18px]">sync_alt</span> Switch to Learner view
+  </a>
+  <div class="flex items-center gap-3 px-4 py-3 bg-surface-container-lowest/50 rounded-xl border border-outline-variant/30" data-ll-profile>
+    <div class="w-8 h-8 rounded-full bg-tertiary-container flex items-center justify-center text-on-primary text-label-caps font-bold" data-ll-avatar>N</div>
+    <div class="flex flex-col">
+      <span class="text-body-sm font-body-sm font-semibold text-on-surface" data-ll-name>Nancy Okafor</span>
+      <span class="text-[10px] uppercase tracking-wider text-on-surface-variant font-medium" data-ll-sub>Teacher · English</span>
+    </div>
+  </div>
+</nav>
+
+<!-- Main Canvas -->
+<main class="flex-1 w-full max-w-6xl mx-auto p-container-margin pt-24 md:pt-container-margin pb-32 md:pb-container-margin flex flex-col gap-bento-gap relative">
+  <div class="blur-blob" style="top:-80px;left:200px;width:380px;height:380px;background:#4CC9F0;opacity:0.25;"></div>
+  <div class="blur-blob" style="bottom:-100px;right:-50px;width:420px;height:420px;background:#ff6b35;opacity:0.3;"></div>
+
+  <!-- Header -->
+  <header class="relative z-10 mb-2">
+    <span class="inline-flex items-center gap-2 bg-surface-container-high rounded-full px-3 py-1 mb-3 border border-outline-variant/20">
+      <span class="material-symbols-outlined text-primary text-[16px]" data-weight="fill">edit_note</span>
+      <span class="text-label-caps font-label-caps text-on-surface-variant uppercase">Teacher Portal</span>
+    </span>
+    <h2 class="text-headline-md font-headline-md text-on-surface mb-1">Add Note for Student</h2>
+    <p class="text-body-sm font-body-sm text-on-surface-variant">Track progress, share resources, and set goals — for any student.</p>
+  </header>
+
+  <!-- Unscoped banner -->
+  <div class="glass-card rounded-2xl p-4 border-l-4 border-l-tertiary relative z-10 flex items-start gap-3">
+    <span class="material-symbols-outlined text-tertiary" data-weight="fill">verified_user</span>
+    <div>
+      <h3 class="text-title-sm font-title-sm text-on-surface">Works for all students</h3>
+      <p class="text-body-sm font-body-sm text-on-surface-variant">Notes can be added for any student in your roster — subscribed or not. Unsubscribed students won't receive notifications but the note will be visible when they rejoin.</p>
+    </div>
+  </div>
+
+  <!-- Mode toggle: Note & resource  vs  Language items -->
+  <div class="glass-card rounded-2xl p-2 relative z-10 flex flex-col sm:flex-row gap-2" id="add-mode">
+    <button class="flex-1 flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-primary-container text-on-primary-container font-semibold border border-primary-container/50 scale-[0.98] transition-transform">
+      <span class="material-symbols-outlined" data-weight="fill">edit_note</span>
+      <span class="text-label-caps font-label-caps">Note &amp; resource</span>
+    </button>
+    <a href="24-teacher-add-items.html" class="flex-1 flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-surface-container-lowest text-on-surface-variant border border-outline-variant hover:border-primary hover:text-primary transition-colors">
+      <span class="material-symbols-outlined">library_add</span>
+      <span class="text-label-caps font-label-caps">Language items</span>
+      <span class="text-[10px] bg-primary/10 text-primary px-1.5 py-0.5 rounded-full font-bold">vocab · grammar · …</span>
+    </a>
+  </div>
+
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-bento-gap relative z-10">
+    <div class="lg:col-span-8 flex flex-col gap-bento-gap">
+      <!-- Student Selector -->
+      <div class="glass-card rounded-2xl p-6 bento-hover">
+        <label class="text-title-sm font-title-sm text-on-surface mb-3 flex items-center gap-2" for="student-select">
+          <span class="material-symbols-outlined text-primary">group</span>Select student(s)
+        </label>
+        <!-- Recipient mode -->
+        <div class="flex flex-wrap gap-2 mb-3" id="recipient-mode">
+          <button class="px-3 py-1.5 rounded-full bg-primary-container text-on-primary-container text-label-caps font-label-caps font-bold border border-primary-container/50">One student</button>
+          <button class="px-3 py-1.5 rounded-full bg-surface-container-lowest text-on-surface-variant text-label-caps font-label-caps border border-outline-variant hover:border-primary hover:text-primary transition-colors">Several</button>
+          <button class="px-3 py-1.5 rounded-full bg-surface-container-lowest text-on-surface-variant text-label-caps font-label-caps border border-outline-variant hover:border-primary hover:text-primary transition-colors">Whole class · 24</button>
+        </div>
+        <!-- Quick multi-select chips -->
+        <div class="flex flex-wrap gap-2 mb-3" id="recipient-chips">
+          <button class="recipient-chip px-3 py-1.5 rounded-full bg-primary-container text-on-primary-container text-label-caps font-label-caps border border-primary-container/50 flex items-center gap-1" data-on="1"><span class="material-symbols-outlined text-[14px]">check</span>Elena Rodriguez</button>
+          <button class="recipient-chip px-3 py-1.5 rounded-full bg-surface-container-lowest text-on-surface-variant text-label-caps font-label-caps border border-outline-variant" data-on="0">Marcus Smith</button>
+          <button class="recipient-chip px-3 py-1.5 rounded-full bg-surface-container-lowest text-on-surface-variant text-label-caps font-label-caps border border-outline-variant" data-on="0">Kenji Tanaka</button>
+          <button class="recipient-chip px-3 py-1.5 rounded-full bg-surface-container-lowest text-on-surface-variant text-label-caps font-label-caps border border-outline-variant" data-on="0">Sarah Johnson</button>
+          <button class="recipient-chip px-3 py-1.5 rounded-full bg-surface-container-lowest text-on-surface-variant text-label-caps font-label-caps border border-outline-variant" data-on="0">Amir Khaled</button>
+        </div>
+        <div class="relative">
+          <select id="student-select" class="w-full bg-surface-container-lowest border border-outline-variant rounded-xl py-3 pl-4 pr-10 text-body-md font-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary transition-all outline-none shadow-sm appearance-none">
+            <optgroup label="Subscribed">
+              <option>Elena Rodriguez — elena.r@example.com</option>
+              <option>Marcus Smith — m.smith@example.com</option>
+              <option>Kenji Tanaka — ktanaka@example.com</option>
+              <option>Priya Patel — priya.p@example.com</option>
+              <option>Lina Nguyen — lina.n@example.com</option>
+            </optgroup>
+            <optgroup label="Unsubscribed">
+              <option>Leo Martin — leo.m@example.com</option>
+              <option>Sarah Johnson — sarah.j@example.com</option>
+              <option>Amir Khaled — amir.k@example.com</option>
+            </optgroup>
+          </select>
+          <span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-on-surface-variant pointer-events-none">expand_more</span>
+        </div>
+        <div class="flex flex-wrap gap-2 mt-3 items-center">
+          <span class="bg-secondary-container/20 text-secondary border border-secondary/30 rounded-full px-3 py-1 text-label-caps font-label-caps flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">check_circle</span>Subscribed · 20</span>
+          <span class="bg-surface-container-high text-on-surface-variant border border-outline-variant/50 rounded-full px-3 py-1 text-label-caps font-label-caps flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">pause_circle</span>Unsubscribed · 4</span>
+          <span id="recipient-count" class="ml-auto text-label-caps font-label-caps text-primary font-bold">Sending to 1 student</span>
+        </div>
+      </div>
+
+      <!-- Note Type Selector -->
+      <div class="glass-card rounded-2xl p-6 bento-hover">
+        <label class="text-title-sm font-title-sm text-on-surface mb-3 flex items-center gap-2" for="note-type">
+          <span class="material-symbols-outlined text-primary">category</span>Note Type
+        </label>
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+          <button class="bg-primary-container text-on-primary-container rounded-xl p-3 flex flex-col items-center gap-2 border border-primary-container shadow-sm scale-[0.98] transition-transform">
+            <span class="material-symbols-outlined" data-weight="fill">edit_note</span>
+            <span class="text-label-caps font-label-caps font-semibold">Lesson notes</span>
+          </button>
+          <button class="bg-surface-container-lowest text-on-surface-variant rounded-xl p-3 flex flex-col items-center gap-2 border border-outline-variant hover:border-primary hover:text-primary transition-colors">
+            <span class="material-symbols-outlined">link</span>
+            <span class="text-label-caps font-label-caps">Resource shared</span>
+          </button>
+          <button class="bg-surface-container-lowest text-on-surface-variant rounded-xl p-3 flex flex-col items-center gap-2 border border-outline-variant hover:border-primary hover:text-primary transition-colors">
+            <span class="material-symbols-outlined">flag</span>
+            <span class="text-label-caps font-label-caps">Goal set</span>
+          </button>
+          <button class="bg-surface-container-lowest text-on-surface-variant rounded-xl p-3 flex flex-col items-center gap-2 border border-outline-variant hover:border-primary hover:text-primary transition-colors">
+            <span class="material-symbols-outlined">sticky_note_2</span>
+            <span class="text-label-caps font-label-caps">General</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Note Content -->
+      <div class="glass-card rounded-2xl p-6 bento-hover relative overflow-hidden">
+        <div class="absolute inset-0 bg-primary/5 blur-3xl rounded-2xl opacity-0 focus-within:opacity-100 transition-opacity pointer-events-none"></div>
+        <label class="text-title-sm font-title-sm text-on-surface mb-3 flex items-center gap-2 relative z-10" for="note-content">
+          <span class="material-symbols-outlined text-primary">subject</span>Note Content
+        </label>
+        <textarea id="note-content" class="w-full bg-surface-container-lowest/80 border-2 border-transparent focus:border-primary focus:ring-0 rounded-xl p-4 text-body-md font-body-md text-on-surface placeholder-on-surface-variant/50 min-h-[220px] resize-y transition-all relative z-10" placeholder="Write your notes here... e.g. 'Elena shows strong reading comprehension but needs work on cohesive devices in writing. Recommended a practice task on linking words.'"></textarea>
+        <div class="flex justify-between items-center mt-3 relative z-10">
+          <span id="note-counter" class="text-label-caps font-label-caps text-on-surface-variant">0 / 2000</span>
+          <div class="flex gap-2">
+            <button class="p-2 rounded-lg hover:bg-surface-container-highest text-on-surface-variant transition-colors" title="Insert link"><span class="material-symbols-outlined">link</span></button>
+            <button class="p-2 rounded-lg hover:bg-surface-container-highest text-on-surface-variant transition-colors" title="Format bold"><span class="material-symbols-outlined">format_bold</span></button>
+            <button class="p-2 rounded-lg hover:bg-surface-container-highest text-on-surface-variant transition-colors" title="Bulleted list"><span class="material-symbols-outlined">format_list_bulleted</span></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Resource Attachments -->
+      <div class="glass-card rounded-2xl p-6 bento-hover">
+        <h3 class="text-title-sm font-title-sm text-on-surface mb-3 flex items-center gap-2">
+          <span class="material-symbols-outlined text-primary">attach_file</span>Resource Attachments
+        </h3>
+        <div class="relative mb-4">
+          <input class="w-full bg-surface-container-lowest border border-outline-variant focus:border-primary focus:ring-0 rounded-xl py-3 pl-4 pr-12 text-body-sm font-body-sm text-on-surface transition-colors" placeholder="Paste link (YouTube, article, PDF...)" type="text"/>
+          <button class="absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 flex items-center justify-center text-on-primary bg-primary-container rounded-lg hover:opacity-80 transition-opacity">
+            <span class="material-symbols-outlined text-[20px]">add</span>
+          </button>
+        </div>
+        <label class="flex flex-col items-center justify-center w-full border-2 border-dashed border-outline-variant rounded-xl py-6 px-4 text-center hover:border-primary hover:bg-primary/5 transition-colors cursor-pointer">
+          <span class="material-symbols-outlined text-primary text-[32px] mb-2">cloud_upload</span>
+          <span class="text-body-sm font-body-sm font-semibold text-on-surface">Click to upload or drag and drop</span>
+          <span class="text-label-caps font-label-caps text-on-surface-variant">PDF, DOCX, MP3, JPG up to 25MB</span>
+          <input type="file" class="hidden"/>
+        </label>
+        <div class="flex flex-col gap-2 mt-4">
+          <div class="flex items-center gap-3 bg-surface-container-lowest/80 rounded-xl p-3 border border-outline-variant/30">
+            <div class="w-10 h-10 rounded-lg bg-skill-listening/20 flex items-center justify-center text-skill-listening"><span class="material-symbols-outlined">smart_display</span></div>
+            <div class="flex-1 min-w-0"><p class="text-body-sm font-body-sm font-semibold text-on-surface truncate">Linking Words — BBC Learning English</p><p class="text-[11px] text-on-surface-variant">youtube.com · 8:42</p></div>
+            <button class="text-on-surface-variant hover:text-error transition-colors p-1"><span class="material-symbols-outlined text-[18px]">close</span></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tags -->
+      <div class="glass-card rounded-2xl p-6 bento-hover">
+        <h3 class="text-title-sm font-title-sm text-on-surface mb-3 flex items-center gap-2">
+          <span class="material-symbols-outlined text-primary">sell</span>Skill & Level Tags
+        </h3>
+        <div class="flex flex-wrap gap-2 mb-4">
+          <span class="bg-skill-reading text-on-primary text-label-caps font-label-caps px-3 py-1 rounded-full flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">menu_book</span>Reading</span>
+          <span class="bg-skill-listening text-on-surface text-label-caps font-label-caps px-3 py-1 rounded-full flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">headphones</span>Listening</span>
+          <span class="bg-surface-container-high text-on-surface-variant text-label-caps font-label-caps px-3 py-1 rounded-full flex items-center gap-1 border border-outline-variant/30 hover:border-primary hover:text-primary transition-colors cursor-pointer"><span class="material-symbols-outlined text-[14px]">add</span>Writing</span>
+          <span class="bg-surface-container-high text-on-surface-variant text-label-caps font-label-caps px-3 py-1 rounded-full flex items-center gap-1 border border-outline-variant/30 hover:border-primary hover:text-primary transition-colors cursor-pointer"><span class="material-symbols-outlined text-[14px]">add</span>Speaking</span>
+          <span class="bg-surface-container-high text-on-surface-variant text-label-caps font-label-caps px-3 py-1 rounded-full flex items-center gap-1 border border-outline-variant/30 hover:border-primary hover:text-primary transition-colors cursor-pointer"><span class="material-symbols-outlined text-[14px]">add</span>Grammar</span>
+          <span class="bg-surface-container-high text-on-surface-variant text-label-caps font-label-caps px-3 py-1 rounded-full flex items-center gap-1 border border-outline-variant/30 hover:border-primary hover:text-primary transition-colors cursor-pointer"><span class="material-symbols-outlined text-[14px]">add</span>Vocabulary</span>
+        </div>
+        <div class="flex items-center gap-3 pt-4 border-t border-outline-variant/30">
+          <span class="text-label-caps font-label-caps text-on-surface-variant uppercase">CEFR Level</span>
+          <div class="flex gap-2">
+            <button class="w-9 h-9 rounded-lg bg-secondary-container text-on-secondary-fixed font-bold text-sm flex items-center justify-center shadow-sm border border-secondary/20">B1</button>
+            <button class="w-9 h-9 rounded-lg bg-surface-container-high text-on-surface-variant font-bold text-sm flex items-center justify-center border border-outline-variant hover:border-primary transition-colors">B2</button>
+            <button class="w-9 h-9 rounded-lg bg-surface-container-high text-on-surface-variant font-bold text-sm flex items-center justify-center border border-outline-variant hover:border-primary transition-colors">C1</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="flex flex-col sm:flex-row gap-3 justify-end">
+        <button class="bg-surface-container-lowest border border-outline-variant rounded-xl px-6 py-3 text-title-sm font-title-sm text-on-surface hover:bg-surface-container-high transition-colors">Save Draft</button>
+        <button id="save-note-btn" class="bg-primary text-on-primary rounded-xl px-8 py-3 text-title-sm font-title-sm font-bold shadow-[0_4px_0_0_#832600] active:translate-y-[4px] active:shadow-none transition-all flex items-center justify-center gap-2">
+          <span class="material-symbols-outlined" data-weight="fill">send</span>Save Note
+        </button>
+      </div>
+    </div>
+
+    <!-- Right Column: Recent Notes Timeline -->
+    <div class="lg:col-span-4 flex flex-col gap-bento-gap">
+      <div class="glass-card rounded-2xl p-6 flex flex-col">
+        <h3 class="text-title-sm font-title-sm text-on-surface mb-1 flex items-center gap-2">
+          <span class="material-symbols-outlined text-primary">history</span>Recent Notes
+        </h3>
+        <p class="text-body-sm font-body-sm text-on-surface-variant mb-4">For Elena Rodriguez</p>
+        <div class="relative flex flex-col gap-4 pl-6">
+          <div class="absolute left-[10px] top-2 bottom-2 w-[2px] bg-outline-variant/50"></div>
+          <div class="relative">
+            <div class="absolute -left-[18px] top-1 w-4 h-4 rounded-full bg-primary-container border-2 border-white shadow"></div>
+            <span class="text-label-caps font-label-caps text-on-surface-variant">Jun 24, 2026 · Lesson</span>
+            <p class="text-body-sm font-body-sm text-on-surface mt-1">Practised present perfect vs. past simple. Elena handled the gap-fill well but hesitated on production tasks.</p>
+          </div>
+          <div class="relative">
+            <div class="absolute -left-[18px] top-1 w-4 h-4 rounded-full bg-skill-reading border-2 border-white shadow"></div>
+            <span class="text-label-caps font-label-caps text-on-surface-variant">Jun 20, 2026 · Resource</span>
+            <p class="text-body-sm font-body-sm text-on-surface mt-1">Shared a Cambridge B2 reading pack + a 30-min TED talk for listening stamina.</p>
+          </div>
+          <div class="relative">
+            <div class="absolute -left-[18px] top-1 w-4 h-4 rounded-full bg-skill-writing border-2 border-white shadow"></div>
+            <span class="text-label-caps font-label-caps text-on-surface-variant">Jun 15, 2026 · Goal</span>
+            <p class="text-body-sm font-body-sm text-on-surface mt-1">Goal set: complete two Task 2 essays per week with a target band of 6.5 by month-end.</p>
+          </div>
+          <div class="relative">
+            <div class="absolute -left-[18px] top-1 w-4 h-4 rounded-full bg-surface-container-high border-2 border-white shadow"></div>
+            <span class="text-label-caps font-label-caps text-on-surface-variant">Jun 09, 2026 · General</span>
+            <p class="text-body-sm font-body-sm text-on-surface mt-1">Mid-cohort check-in. Elena's confidence in speaking has noticeably improved since week 3.</p>
+          </div>
+        </div>
+        <button class="mt-5 text-primary font-label-caps text-label-caps hover:underline flex items-center gap-1 self-start">
+          <span class="material-symbols-outlined text-[16px]">format_list_bulleted</span>View all 12 notes
+        </button>
+      </div>
+
+      <!-- Tip card -->
+      <div class="glass-card rounded-2xl p-6 flex flex-col items-center text-center bg-gradient-to-b from-surface-container-low to-surface-container">
+        <div class="w-14 h-14 rounded-full bg-primary-container/20 flex items-center justify-center mb-3 border border-primary-container/30">
+          <span class="material-symbols-outlined text-primary" data-weight="fill">lightbulb</span>
+        </div>
+        <h3 class="text-title-sm font-title-sm text-primary mb-2">Writing Tip</h3>
+        <p class="text-body-sm font-body-sm text-on-surface-variant">Tag notes with skill + level so they're auto-surfaced in each learner's study plan.</p>
+      </div>
+    </div>
+  </div>
+</main>
+<script src="lingualoop.js"></script>
+<script>
+// H3: live char counter + Save Note confirmation that prepends to Recent Notes.
+(function(){
+  var ta = document.getElementById('note-content');
+  var counter = document.getElementById('note-counter');
+  if(ta && counter){
+    ta.addEventListener('input', function(){
+      var n = ta.value.length;
+      counter.textContent = n + ' / 2000';
+      counter.classList.toggle('text-error', n > 2000);
+    });
+  }
+  function toast(msg){
+    var t = document.createElement('div');
+    t.className = 'fixed bottom-6 right-6 z-[100] bg-tertiary text-on-tertiary px-5 py-3 rounded-xl shadow-lg flex items-center gap-2 text-body-sm font-body-sm';
+    t.innerHTML = '<span class="material-symbols-outlined" style="font-variation-settings:\'FILL\' 1;">check_circle</span>' + msg;
+    document.body.appendChild(t);
+    setTimeout(function(){ t.style.transition='opacity .4s'; t.style.opacity='0'; setTimeout(function(){t.remove();}, 400); }, 2600);
+  }
+  var btn = document.getElementById('save-note-btn');
+  if(btn){
+    btn.addEventListener('click', function(){
+      var text = ta ? ta.value.trim() : '';
+      if(!text){ toast('Add some note text first'); return; }
+      // Prepend to the Recent Notes timeline if present.
+      var timeline = document.querySelector('#recent-notes, [data-recent-notes]') ||
+                     Array.prototype.find.call(document.querySelectorAll('h3,h2'), function(h){return /recent notes/i.test(h.textContent);});
+      var list = null;
+      if(timeline){ list = timeline.closest('div'); list = list ? list.querySelector('.space-y-3,.space-y-4,ul,ol,div') : null; }
+      try{
+        var container = document.querySelector('[data-notes-list]');
+        if(container){
+          var el = document.createElement('div');
+          el.className = 'flex gap-3 p-3 rounded-xl bg-surface-container-low border border-outline-variant/30';
+          el.innerHTML = '<div class="w-2 h-2 rounded-full bg-primary mt-2 shrink-0"></div><div><p class="text-body-sm font-body-sm text-on-surface">'+text.replace(/</g,'&lt;')+'</p><p class="text-label-caps font-label-caps text-on-surface-variant mt-1">Nancy Okafor · just now</p></div>';
+          container.insertBefore(el, container.firstChild);
+        }
+      }catch(e){}
+      toast('Note saved — Elena will see it on her Home');
+      if(ta){ ta.value=''; if(counter) counter.textContent='0 / 2000'; }
+    });
+  }
+
+  // Recipient multi-select chips + live count + mode pills
+  (function(){
+    var chips = Array.prototype.slice.call(document.querySelectorAll('.recipient-chip'));
+    var countEl = document.getElementById('recipient-count');
+    var modeWrap = document.getElementById('recipient-mode');
+    function paint(chip){
+      var on = chip.getAttribute('data-on') === '1';
+      chip.classList.toggle('bg-primary-container', on);
+      chip.classList.toggle('text-on-primary-container', on);
+      chip.classList.toggle('border-primary-container/50', on);
+      chip.classList.toggle('bg-surface-container-lowest', !on);
+      chip.classList.toggle('text-on-surface-variant', !on);
+      chip.classList.toggle('border-outline-variant', !on);
+    }
+    function update(){
+      var n = chips.filter(function(c){ return c.getAttribute('data-on')==='1'; }).length;
+      if(countEl) countEl.textContent = n===0 ? 'No students selected' : ('Sending to ' + n + (n===1?' student':' students'));
+    }
+    chips.forEach(function(c){
+      c.addEventListener('click', function(){
+        c.setAttribute('data-on', c.getAttribute('data-on')==='1' ? '0' : '1');
+        paint(c); update();
+      });
+    });
+    if(modeWrap){
+      var pills = Array.prototype.slice.call(modeWrap.querySelectorAll('button'));
+      pills.forEach(function(p){
+        p.addEventListener('click', function(){
+          pills.forEach(function(x){ x.classList.remove('bg-primary-container','text-on-primary-container','font-bold','border-primary-container/50'); x.classList.add('bg-surface-container-lowest','text-on-surface-variant','border-outline-variant'); });
+          p.classList.add('bg-primary-container','text-on-primary-container','font-bold','border-primary-container/50');
+          p.classList.remove('bg-surface-container-lowest','text-on-surface-variant','border-outline-variant');
+          if(/whole class/i.test(p.textContent) && countEl){ countEl.textContent = 'Sending to whole class · 24'; }
+          else update();
+        });
+      });
+    }
+    update();
+  })();
+})();
+</script>
+</body>
+</html>
