@@ -43,7 +43,7 @@ function NavLinks({ nav, pathname }: { nav: typeof learnerNav; pathname: string 
               active ? "bg-primary-container text-on-primary-container" : "text-on-surface-variant hover:bg-surface-container-high hover:text-primary"
             }`}
           >
-            <span className="material-symbols-outlined text-[20px]">{item.icon}</span>
+            <span className="material-symbols-outlined text-[20px]" data-weight="fill">{item.icon}</span>
             {item.label}
           </Link>
         );
@@ -67,9 +67,9 @@ function SidebarContent({ user, pathname, isTeacher, canSwitch, otherHref, other
   return (
     <>
       <div className="mb-4 flex items-center gap-3 px-2 py-4">
-        <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary-container/20">
-          <span className="material-symbols-outlined text-primary">school</span>
-        </div>
+          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary-container/20">
+            <span className="material-symbols-outlined text-primary" data-weight="fill">school</span>
+          </div>
         <div>
           <h1 className="text-title-sm font-bold tracking-tight text-primary">LinguaLoop</h1>
           <p className="text-[10px] uppercase tracking-wider text-on-surface-variant/80">

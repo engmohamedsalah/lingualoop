@@ -56,7 +56,7 @@ export function GlassCard({ children, className }: { children: ReactNode; classN
   return (
     <div
       className={[
-        "rounded-xl border border-white/40 bg-white/70 shadow-glass backdrop-blur-md",
+        "rounded-2xl border border-white/40 bg-white/70 shadow-glass backdrop-blur-md",
         className,
       ].filter(Boolean).join(" ")}
     >
@@ -82,6 +82,7 @@ export function Chip({
     <button
       type="button"
       title={title}
+      aria-pressed={active ?? undefined}
       onClick={onClick}
       className={[
         "inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-body-sm font-semibold transition-colors",

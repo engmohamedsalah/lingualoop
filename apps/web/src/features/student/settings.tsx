@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useTransition } from "react";
+import { useRouter } from "next/navigation";
 import { Button, GlassCard, Input, Label, Select, Toggle } from "@lingualoop/ui";
 import { logoutAction, saveSettingsAction } from "@/features/student/settings-actions";
 
@@ -19,6 +20,7 @@ interface SettingsFormProps {
 }
 
 export function SettingsForm({ initial }: SettingsFormProps) {
+  const router = useRouter();
   const [form, setForm] = useState(initial);
   const [recording, setRecording] = useState(initial.recordingConsent);
   const [visible, setVisible] = useState(initial.teacherVisibility);
@@ -28,10 +30,16 @@ export function SettingsForm({ initial }: SettingsFormProps) {
   function save(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     startTransition(async () => {
-      const res = await saveSettingsAction(new FormData(e.currentTarget));
-      if (res.ok) {
-        setSaved(true);
-        setTimeout(() => setSaved(false), 2500);
+      try {
+        const res = await saveSettingsAction(new FormData(e.currentTarget));
+        if (res.ok) {
+          setSaved(true);
+          setTimeout(() => setSaved(false), 2500);
+        } else {
+          window.alert(res.error ?? "Couldn't save.");
+        }
+      } catch {
+        window.alert("Couldn't save — try again.");
       }
     });
   }
@@ -129,7 +137,7 @@ export function SettingsForm({ initial }: SettingsFormProps) {
             {pending ? "Saving…" : "Save changes"}
           </Button>
           {saved && <span className="text-body-sm font-semibold text-tertiary">Saved ✓</span>}
-          <Button variant="ghost" className="ml-auto" type="button" onClick={() => void logoutAction()}>
+          <Button variant="ghost" className="ml-auto" type="button" onClick={() => void logoutAction().then(() => router.push("/login"))}>
             <span className="material-symbols-outlined text-[18px]">logout</span> Log out
           </Button>
         </div>

@@ -47,20 +47,36 @@ export function ItemLibrary({ initialItems, lessons }: { initialItems: ItemBankI
     if (missing) return setResult({ ok: false, msg: `"${missing.label}" is required for ${aspect}.` });
     setPending(true);
     startTransition(async () => {
-      const fd = new FormData();
-      if (editingId) fd.set("id", editingId);
-      fd.set("aspect", aspect);
-      fd.set("cefrLevel", cefrLevel);
-      fd.set("skill", skill);
-      fd.set("fields", JSON.stringify(values));
-      const res = await saveItemBankAction(fd);
-      setPending(false);
-      if (res.ok) {
-        setResult({ ok: true, msg: editingId ? "Item updated." : "Item saved to your library." });
-        resetComposer();
-        window.location.reload();
-      } else {
-        setResult({ ok: false, msg: res.error ?? "Failed to save." });
+      try {
+        const fd = new FormData();
+        if (editingId) fd.set("id", editingId);
+        fd.set("aspect", aspect);
+        fd.set("cefrLevel", cefrLevel);
+        fd.set("skill", skill);
+        fd.set("fields", JSON.stringify(values));
+        const res = await saveItemBankAction(fd);
+        if (res.ok) {
+          const now = new Date().toISOString();
+          const entry: ItemBankItemDto = {
+            id: res.id ?? editingId ?? `local-${Date.now()}`,
+            aspect,
+            fields: values,
+            cefrLevel,
+            skill,
+            archived: false,
+            createdAt: now,
+            updatedAt: now,
+          };
+          setItems((prev) => (editingId ? prev.map((i) => (i.id === editingId ? entry : i)) : [entry, ...prev]));
+          setResult({ ok: true, msg: editingId ? "Item updated." : "Item saved to your library." });
+          resetComposer();
+        } else {
+          setResult({ ok: false, msg: res.error ?? "Failed to save." });
+        }
+      } catch {
+        setResult({ ok: false, msg: "Something went wrong — try again." });
+      } finally {
+        setPending(false);
       }
     });
   }
@@ -93,18 +109,24 @@ export function ItemLibrary({ initialItems, lessons }: { initialItems: ItemBankI
 
   function sendSelected() {
     if (selected.size === 0) return setResult({ ok: false, msg: "Select items to send." });
+    if (lessons.length === 0) return setResult({ ok: false, msg: "Create a lesson first — there's nowhere to send items yet." });
     setPending(true);
     startTransition(async () => {
-      const fd = new FormData();
-      fd.set("lessonId", lessonId);
-      fd.set("ids", JSON.stringify([...selected]));
-      const res = await sendItemsToLessonAction(fd);
-      setPending(false);
-      if (res.ok) {
-        setResult({ ok: true, msg: `Sent ${selected.size} item(s) to the lesson — they're kept in your library too.` });
-        setSelected(new Set());
-      } else {
-        setResult({ ok: false, msg: res.error ?? "Failed to send." });
+      try {
+        const fd = new FormData();
+        fd.set("lessonId", lessonId);
+        fd.set("ids", JSON.stringify([...selected]));
+        const res = await sendItemsToLessonAction(fd);
+        if (res.ok) {
+          setResult({ ok: true, msg: `Sent ${selected.size} item(s) to the lesson — they're kept in your library too.` });
+          setSelected(new Set());
+        } else {
+          setResult({ ok: false, msg: res.error ?? "Failed to send." });
+        }
+      } catch {
+        setResult({ ok: false, msg: "Something went wrong — try again." });
+      } finally {
+        setPending(false);
       }
     });
   }
@@ -232,10 +254,10 @@ export function ItemLibrary({ initialItems, lessons }: { initialItems: ItemBankI
                     {item.fields.f2 ? ` · ${item.fields.f2}` : ""}
                   </p>
                 </div>
-                <button onClick={() => startEdit(item)} className="rounded-lg p-2 text-on-surface-variant hover:bg-surface-container-high hover:text-primary" title="Edit">
+                <button onClick={() => startEdit(item)} className="rounded-lg p-2 text-on-surface-variant hover:bg-surface-container-high hover:text-primary" title="Edit" aria-label={`Edit ${item.fields.f1 ?? item.aspect}`}>
                   <span className="material-symbols-outlined text-[18px]">edit</span>
                 </button>
-                <button onClick={() => removeItem(item.id)} className="rounded-lg p-2 text-on-surface-variant hover:bg-surface-container-high hover:text-error" title="Delete">
+                <button onClick={() => removeItem(item.id)} className="rounded-lg p-2 text-on-surface-variant hover:bg-surface-container-high hover:text-error" title="Delete" aria-label={`Delete ${item.fields.f1 ?? item.aspect}`}>
                   <span className="material-symbols-outlined text-[18px]">delete</span>
                 </button>
               </li>
@@ -250,11 +272,15 @@ export function ItemLibrary({ initialItems, lessons }: { initialItems: ItemBankI
               <option key={l.id} value={l.id}>{l.title}</option>
             ))}
           </Select>
-          <Button onClick={sendSelected} disabled={pending || selected.size === 0}>
+          <Button onClick={sendSelected} disabled={pending || selected.size === 0 || lessons.length === 0}>
             <span className="material-symbols-outlined text-[18px]">send</span>
             Send {selected.size || ""} to lesson
           </Button>
-          <p className="text-body-sm text-on-surface-variant">Items stay in your library after sending — edit and re-send anytime.</p>
+          <p className="text-body-sm text-on-surface-variant">
+            {lessons.length === 0
+              ? "Create a lesson first — items are sent into lessons."
+              : "Items stay in your library after sending — edit and re-send anytime."}
+          </p>
         </div>
       </GlassCard>
 

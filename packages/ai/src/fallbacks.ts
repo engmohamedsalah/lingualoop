@@ -17,6 +17,11 @@ const COMMON_STOPWORDS = new Set([
   "the", "a", "an", "and", "or", "but", "for", "with", "was", "were", "have", "has", "had",
   "this", "that", "these", "those", "from", "into", "about", "their", "there", "they", "them",
   "been", "being", "would", "could", "should", "will", "can", "just", "very", "also", "than",
+  "because", "people", "things", "going", "want", "know", "think", "really", "actually", "like",
+  "well", "yeah", "dont", "didnt", "doesnt", "isnt", "wasnt", "were", "are", "you", "your",
+  "we", "our", "it", "its", "he", "she", "him", "her", "his", "what", "when", "where", "which",
+  "who", "how", "why", "not", "no", "yes", "if", "then", "so", "such", "each", "every", "some",
+  "any", "more", "most", "other", "than", "too", "very", "much", "many",
 ]);
 
 function words(text: string): string[] {
@@ -42,22 +47,24 @@ export function parseNotesFallback(rawNotes: string): ParsedNotesResult {
     freq.set(key, (freq.get(key) ?? 0) + 1);
   }
 
-  // 1) grammar signals
+  // 1) grammar signals (past perfect split from present perfect; f3 = the matched sentence)
   const grammarPatterns: Array<{ re: RegExp; name: string }> = [
-    { re: /(have|has|had)\s+(\w+ed|\w+en)/gi, name: "Present perfect" },
-    { re: /\bsince\b|\bfor \d+ (years|months|days)\b/gi, name: "Present perfect + since/for" },
+    { re: /\b(have|has)\s+\w+(ed|en)\b[^.!?]*[.!?]?/gi, name: "Present perfect" },
+    { re: /\b(?:have|has)\s+\w+(?:ed|en)\b[^.!?]*\b(since|for)\b[^.!?]*[.!?]?/gi, name: "Present perfect + since/for" },
+    { re: /\bhad\s+\w+(?:ed|en)\b[^.!?]*[.!?]?/gi, name: "Past perfect" },
     { re: /\bwill\b|\bgoing to\b/gi, name: "Future forms" },
     { re: /\bif .* would\b/gi, name: "Second conditional" },
     { re: /\bused to\b/gi, name: "Used to" },
   ];
   for (const p of grammarPatterns) {
-    if (p.re.test(text)) {
+    const m = p.re.exec(text);
+    if (m) {
       const key = `grammar:${p.name}`;
       if (!seen.has(key)) {
         seen.add(key);
         items.push({
           aspect: "Grammar",
-          fields: { f1: p.name, f2: "Noticed in your notes", f3: text.slice(0, 140) },
+          fields: { f1: p.name, f2: "Noticed in your notes", f3: (m[0] ?? text.slice(0, 140)).trim().slice(0, 140) },
           cefrLevel: "B1",
           skill: "Writing",
         });
@@ -65,16 +72,16 @@ export function parseNotesFallback(rawNotes: string): ParsedNotesResult {
     }
   }
 
-  // 2) repeated / notable words -> vocabulary
+  // 2) repeated words -> vocabulary (only words appearing 2+ times, with a real-ish meaning)
   const ranked = [...freq.entries()].sort((a, b) => b[1] - a[1]);
   for (const [word, count] of ranked.slice(0, 6)) {
     const key = `vocab:${word}`;
     if (seen.has(key)) continue;
-    if (count < 2 && word.length < 7) continue;
+    if (count < 2) continue;
     seen.add(key);
     items.push({
       aspect: "Vocabulary",
-      fields: { f1: word, f2: `appears ${count}x in your notes`, f3: "—" },
+      fields: { f1: word, f2: `a key word in your notes (${count}x)`, f3: "—" },
       cefrLevel: "B1",
       skill: "Reading",
     });
@@ -194,9 +201,19 @@ const TOPIC_BANK: Record<string, { vocab: string[]; grammar: string }> = {
 };
 
 export function suggestLessonContentFallback(topic: string): TeacherPrepSuggestion {
-  const key = Object.keys(TOPIC_BANK).find((k) => topic.toLowerCase().includes(k)) ?? "work";
-  const bank = (TOPIC_BANK[key] ?? TOPIC_BANK.work)!;
-  const title = `Exploring ${capitalize(topic) || "Work & Careers"}`;
+  const matched = Object.keys(TOPIC_BANK).find((k) => topic.toLowerCase().includes(k));
+  if (!matched) {
+    // Honest "no starter for this topic" — never force unrelated template content.
+    return {
+      title: `${capitalize(topic)} — lesson starter`,
+      objective: `Build this lesson with your own vocabulary and grammar for "${topic}".`,
+      items: [],
+      quizTitle: "",
+      quizQuestions: [],
+    };
+  }
+  const bank = TOPIC_BANK[matched]!;
+  const title = `Exploring ${capitalize(topic)}`;
 
   const items: NewLearningItemInput[] = bank.vocab.map((v) => ({
     aspect: "Vocabulary",
@@ -211,6 +228,7 @@ export function suggestLessonContentFallback(topic: string): TeacherPrepSuggesti
     skill: "Writing",
   });
 
+  const topicWord = capitalize(topic);
   const quizQuestions: ExerciseQuestion[] = [
     {
       type: "gapFill",
@@ -224,8 +242,8 @@ export function suggestLessonContentFallback(topic: string): TeacherPrepSuggesti
       type: "mcq",
       skill: "Writing",
       cefrLevel: "B1",
-      prompt: `Which word best fits: "${capitalize(topic)} is a common ____ topic."`,
-      options: ["debate", "bicycle", "kitchen", "orange"],
+      prompt: `Which word best fits: "${topicWord} is a common ____ topic."`,
+      options: ["debate", "example", "practice", "review"],
       answer: "debate",
       points: 1,
     },
@@ -235,7 +253,7 @@ export function suggestLessonContentFallback(topic: string): TeacherPrepSuggesti
     title,
     objective: `Learn and use ${bank.vocab.length} key words about ${topic}, plus ${bank.grammar.toLowerCase()}.`,
     items,
-    quizTitle: `${capitalize(topic)} — Quick Quiz`,
+    quizTitle: `${topicWord} — Quick Quiz`,
     quizQuestions,
   };
 }

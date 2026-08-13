@@ -26,7 +26,11 @@ export default async function LessonDetailPage({ params }: { params: Promise<{ i
   }
 
   const testAssignment = await prisma.testAssignment.findFirst({
-    where: { classGroupId: user.classGroupId ?? undefined, status: "assigned" },
+    where: {
+      classGroupId: user.classGroupId ?? "__none__",
+      status: "assigned",
+      OR: [{ lessonId: lesson.id }, { lessonId: null }],
+    },
     include: { test: true },
   });
 
@@ -36,7 +40,7 @@ export default async function LessonDetailPage({ params }: { params: Promise<{ i
         ← My Lessons
       </Link>
 
-      <header className="glass-card flex flex-col gap-3 rounded-xl p-6">
+      <header className="rounded-2xl border border-white/40 bg-white/70 p-6 shadow-glass backdrop-blur-md">
         <div className="flex flex-wrap items-center gap-3">
           <h1 className="text-headline-md">{lesson.title}</h1>
           <LevelBadge level={lesson.cefrLevel} />

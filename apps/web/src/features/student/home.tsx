@@ -1,8 +1,8 @@
 import Link from "next/link";
 import { prisma } from "@lingualoop/db";
 import { GlassCard, LevelBadge, SkillBadge } from "@lingualoop/ui";
-import type { SessionUser } from "@lingualoop/types";
-import { CEFR_LEVELS } from "@lingualoop/types";
+import type { SessionUser, Skill } from "@lingualoop/types";
+import { CEFR_LEVELS, SKILL_COLORS } from "@lingualoop/types";
 
 export async function StudentHome({ user }: { user: SessionUser }) {
   const [overrides, lessons, tests, notifications, items] = await Promise.all([
@@ -67,8 +67,8 @@ export async function StudentHome({ user }: { user: SessionUser }) {
                     )}
                   </span>
                 </div>
-                <div className="h-3 w-full overflow-hidden rounded-full bg-skill-reading/10">
-                  <div className="h-full rounded-full bg-primary" style={{ width: `${pct}%` }} />
+                <div className="h-3 w-full overflow-hidden rounded-full" style={{ background: `${SKILL_COLORS[skill]}1a` }}>
+                  <div className="h-full rounded-full" style={{ background: SKILL_COLORS[skill], width: `${pct}%` }} />
                 </div>
               </div>
             );
@@ -160,9 +160,10 @@ export async function StudentHome({ user }: { user: SessionUser }) {
             <ul className="flex flex-col divide-y divide-outline-variant/20">
               {items.map((item) => {
                 const fields = JSON.parse(item.fields) as Record<string, string>;
+                const color = SKILL_COLORS[item.skill as Skill] ?? "#ab3500";
                 return (
                   <li key={item.id} className="flex items-center gap-3 py-3">
-                    <span className="h-2.5 w-2.5 rounded-full bg-primary" />
+                    <span className="h-2.5 w-2.5 rounded-full" style={{ background: color }} />
                     <div className="min-w-0 flex-1">
                       <p className="truncate text-body-md font-semibold">{fields.f1 ?? item.aspect}</p>
                       <p className="text-body-sm text-on-surface-variant">{item.aspect}</p>

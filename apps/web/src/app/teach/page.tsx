@@ -6,7 +6,7 @@ import { requireRole } from "@/lib/auth";
 export default async function TeacherDashboard() {
   const user = await requireRole("teacher", "admin");
 
-  const [memberships, lessons, tests, aiLogs] = await Promise.all([
+  const [memberships, lessons, tests, aiLogs, klass] = await Promise.all([
     prisma.membership.findMany({
       where: { classGroupId: user.classGroupId ?? undefined, role: "learner" },
       include: { user: { include: { cefrOverrides: true } } },
@@ -24,6 +24,7 @@ export default async function TeacherDashboard() {
       include: { _count: { select: { questions: true } } },
     }),
     prisma.aiJobLog.groupBy({ by: ["status"], _count: { _all: true } }),
+    user.classGroupId ? prisma.classGroup.findUnique({ where: { id: user.classGroupId } }) : Promise.resolve(null),
   ]);
 
   const students = memberships.map((m) => m.user);
@@ -34,7 +35,7 @@ export default async function TeacherDashboard() {
       <header className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <h1 className="text-headline-md">Teacher Dashboard</h1>
-          <p className="text-body-sm text-on-surface-variant">Morning Cohort · {students.length} students</p>
+          <p className="text-body-sm text-on-surface-variant">{klass?.name ?? "Your class"} · {students.length} students</p>
         </div>
         <div className="flex gap-2">
           <Link href="/teach/lessons/new" className="rounded-xl bg-primary px-4 py-2.5 text-label-caps font-semibold text-on-primary shadow-pop">
@@ -76,7 +77,17 @@ export default async function TeacherDashboard() {
         <div className="border-b border-outline-variant/30 p-5">
           <h2 className="text-title-sm">Student roster</h2>
         </div>
-        <div className="overflow-x-auto">
+        {students.length === 0 ? (
+          <div className="flex flex-col items-center gap-3 p-10 text-center">
+            <p className="text-body-sm text-on-surface-variant">No students yet.</p>
+            <p className="flex items-center gap-2 text-body-sm text-on-surface-variant">
+              <span className="material-symbols-outlined text-[16px] text-tertiary">groups</span>
+              Share this class code so students can join:
+              <span className="rounded-md bg-surface-container-high px-2 py-0.5 font-mono font-bold">{klass?.inviteCode ?? "—"}</span>
+            </p>
+          </div>
+        ) : (
+          <div className="overflow-x-auto">
           <table className="w-full text-left text-body-sm">
             <thead className="bg-surface-container-lowest/50 text-label-caps font-semibold text-on-surface-variant">
               <tr>
@@ -112,6 +123,7 @@ export default async function TeacherDashboard() {
             </tbody>
           </table>
         </div>
+        )}
       </GlassCard>
 
       {/* Recent content */}

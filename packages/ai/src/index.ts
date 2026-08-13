@@ -60,7 +60,10 @@ export async function parseNotes(deps: AiDeps, rawNotes: string): Promise<{ resu
         'Return JSON: {"items":[{"aspect":"Vocabulary","fields":{"f1":"cashless","f2":"meaning","f3":"example"},"cefrLevel":"B1","skill":"Reading"}]}. ' +
         "At most 8 items. Only use field ids that exist for the aspect. " + STRICT;
       const llm = await callClaude({ system, input: rawNotes, maxTokens: 1500 });
-      if (!llm) return null;
+      if (!llm || "error" in llm) {
+        if (llm && "error" in llm) entry.error = llm.error;
+        return null;
+      }
       const parsed = extractJson<ParsedNotesResult>(llm.content);
       if (!parsed || !Array.isArray(parsed.items) || parsed.items.length === 0) return null;
       entry.model = llm.model;
@@ -91,7 +94,10 @@ export async function generateExercise(
         'Return JSON: {"type":"mcq","skill":"Reading","cefrLevel":"B1","prompt":"...","options":["a","b","c","d"],"answer":"a","points":1}. ' +
         "For gapFill answer is the missing word; for writing include a rubric in answer. " + STRICT;
       const llm = await callClaude({ system, input: JSON.stringify(item), maxTokens: 800 });
-      if (!llm) return null;
+      if (!llm || "error" in llm) {
+        if (llm && "error" in llm) entry.error = llm.error;
+        return null;
+      }
       const parsed = extractJson<ExerciseQuestion>(llm.content);
       if (!parsed || !parsed.prompt || !parsed.answer) return null;
       entry.model = llm.model;
@@ -122,7 +128,10 @@ export async function gradeWriting(
         'Return JSON: {"cefr":"B1","band":5.5,"criteria":{"Task response":3,"Coherence":2,"Lexical resource":3,"Grammar":2},"feedback":"...","corrections":["..."]}. ' +
         "Bands are ESTIMATES, never official scores. " + STRICT;
       const llm = await callClaude({ system, input: `PROMPT:\n${prompt}\n\nRESPONSE:\n${response}`, maxTokens: 1200 });
-      if (!llm) return null;
+      if (!llm || "error" in llm) {
+        if (llm && "error" in llm) entry.error = llm.error;
+        return null;
+      }
       const parsed = extractJson<WritingGrade>(llm.content);
       if (!parsed || typeof parsed.band !== "number") return null;
       entry.model = llm.model;
@@ -153,7 +162,10 @@ export async function suggestLessonContent(
         'Return JSON: {"title":"...","objective":"...","items":[{"aspect":"Vocabulary","fields":{"f1":"word","f2":"meaning","f3":"example"},"cefrLevel":"B1","skill":"Reading"}],"quizTitle":"...","quizQuestions":[{"type":"mcq","skill":"Reading","cefrLevel":"B1","prompt":"...","options":["a","b","c","d"],"answer":"a","points":1}]}. ' +
         "6-10 items, 2-3 quiz questions. " + STRICT;
       const llm = await callClaude({ system, input: `Topic: ${topic}`, maxTokens: 1800 });
-      if (!llm) return null;
+      if (!llm || "error" in llm) {
+        if (llm && "error" in llm) entry.error = llm.error;
+        return null;
+      }
       const parsed = extractJson<TeacherPrepSuggestion>(llm.content);
       if (!parsed || !parsed.title || !Array.isArray(parsed.items)) return null;
       entry.model = llm.model;

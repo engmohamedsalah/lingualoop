@@ -179,6 +179,7 @@ async function main() {
     create: {
       id: "ta-vocab-1",
       testId: test.id,
+      lessonId: lesson.id,
       classGroupId: klass.id,
       dueDate: new Date("2026-08-14"),
       attemptsAllowed: 1,

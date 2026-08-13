@@ -1,7 +1,7 @@
 import { prisma } from "@lingualoop/db";
 import { GlassCard } from "@lingualoop/ui";
 import { requireUser } from "@/lib/auth";
-import { CEFR_LEVELS } from "@lingualoop/types";
+import { CEFR_LEVELS, SKILL_COLORS } from "@lingualoop/types";
 
 export default async function ProgressPage() {
   const user = await requireUser();
@@ -51,8 +51,8 @@ export default async function ProgressPage() {
                     <span className="font-bold">{level ?? "Not set"}</span>
                   </span>
                 </div>
-                <div className="h-3 w-full overflow-hidden rounded-full bg-surface-container-high">
-                  <div className="h-full rounded-full bg-primary" style={{ width: `${pct}%` }} />
+                <div className="h-3 w-full overflow-hidden rounded-full" style={{ background: `${SKILL_COLORS[skill]}1a` }}>
+                  <div className="h-full rounded-full" style={{ background: SKILL_COLORS[skill], width: `${pct}%` }} />
                 </div>
               </div>
             );

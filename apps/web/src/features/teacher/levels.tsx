@@ -21,20 +21,25 @@ export function LevelSchemes({ schemes, activeId }: { schemes: LevelScheme[]; ac
     if (!name.trim() || clean.length < 2) return setResult("Give the scheme a name and at least two levels.");
     setPending(true);
     startTransition(async () => {
-      const fd = new FormData();
-      fd.set("name", name);
-      fd.set("levels", JSON.stringify(clean));
-      fd.set("perSkill", String(perSkill));
-      fd.set("levelsBySkill", JSON.stringify({}));
-      const res = await createLevelSchemeAction(fd);
-      setPending(false);
-      if (res.ok) {
-        setResult(`Scheme "${name}" created.`);
-        setOpen(false);
-        setName("");
-        setLevels(["", ""]);
-      } else {
-        setResult(res.error ?? "Failed.");
+      try {
+        const fd = new FormData();
+        fd.set("name", name);
+        fd.set("levels", JSON.stringify(clean));
+        fd.set("perSkill", String(perSkill));
+        fd.set("levelsBySkill", JSON.stringify({}));
+        const res = await createLevelSchemeAction(fd);
+        if (res.ok) {
+          setResult(`Scheme "${name}" created.`);
+          setOpen(false);
+          setName("");
+          setLevels(["", ""]);
+        } else {
+          setResult(res.error ?? "Failed.");
+        }
+      } catch {
+        setResult("Something went wrong — try again.");
+      } finally {
+        setPending(false);
       }
     });
   }

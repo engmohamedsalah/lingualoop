@@ -3,6 +3,7 @@
 import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { Button, GlassCard } from "@lingualoop/ui";
+import { SKILL_COLORS } from "@lingualoop/types";
 import type { LearnerQuestionDto } from "@lingualoop/types";
 import { submitTestAction, type SubmitTestResult } from "@/features/student/actions";
 
@@ -66,10 +67,10 @@ export function TestRunner({ test, questions, attemptsAllowed }: RunnerProps) {
             reviewed by your teacher.
           </p>
         )}
-        <p className="mt-4 text-body-sm text-on-surface-variant">Results are an estimate — your teacher sees them in Reports.</p>
+        <p className="mt-4 text-body-sm text-on-surface-variant">Results are an estimate — your teacher can see your results.</p>
         <div className="mt-6 flex justify-center gap-3">
-          <Button variant="soft" onClick={() => router.push("/app/progress")}>See progress</Button>
-          <Button onClick={() => router.push("/app")}>Back home</Button>
+          <Button onClick={() => router.push("/app/progress")}>See my progress</Button>
+          <Button variant="soft" onClick={() => router.push("/app")}>Back home</Button>
         </div>
       </GlassCard>
     );
@@ -79,7 +80,7 @@ export function TestRunner({ test, questions, attemptsAllowed }: RunnerProps) {
 
   return (
     <div className="mx-auto flex max-w-2xl flex-col gap-6">
-      <header className="glass-card flex flex-col gap-3 rounded-xl p-6">
+      <header className="rounded-2xl border border-white/40 bg-white/70 p-6 shadow-glass backdrop-blur-md">
         <h1 className="text-headline-md">{test.title}</h1>
         <p className="text-body-sm text-on-surface-variant">{test.instructions}</p>
         <div className="flex items-center gap-4 text-body-sm text-on-surface-variant">
@@ -105,7 +106,10 @@ export function TestRunner({ test, questions, attemptsAllowed }: RunnerProps) {
 
       <GlassCard className="p-8">
         <div className="mb-4 flex items-center justify-between">
-          <span className="rounded-full bg-skill-reading/10 px-3 py-1 text-label-caps font-semibold uppercase text-skill-reading">
+          <span
+            className="rounded-full px-3 py-1 text-label-caps font-semibold uppercase"
+            style={{ background: `${SKILL_COLORS[q.skill]}1a`, color: SKILL_COLORS[q.skill] }}
+          >
             {q.skill}
           </span>
           <span className="text-label-caps text-on-surface-variant">{q.points} pt</span>

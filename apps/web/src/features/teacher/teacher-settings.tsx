@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useTransition } from "react";
+import { useRouter } from "next/navigation";
 import { Button, GlassCard, Input, Label } from "@lingualoop/ui";
 import { logoutAction } from "@/features/student/settings-actions";
 import { saveTeacherSettingsAction } from "./actions";
@@ -10,6 +11,7 @@ interface TeacherSettingsFormProps {
 }
 
 export function TeacherSettingsForm({ initial }: TeacherSettingsFormProps) {
+  const router = useRouter();
   const [name, setName] = useState(initial.name);
   const [saved, setSaved] = useState(false);
   const [pending, startTransition] = useTransition();
@@ -17,10 +19,16 @@ export function TeacherSettingsForm({ initial }: TeacherSettingsFormProps) {
   function save(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     startTransition(async () => {
-      const res = await saveTeacherSettingsAction(new FormData(e.currentTarget));
-      if (res.ok) {
-        setSaved(true);
-        setTimeout(() => setSaved(false), 2500);
+      try {
+        const res = await saveTeacherSettingsAction(new FormData(e.currentTarget));
+        if (res.ok) {
+          setSaved(true);
+          setTimeout(() => setSaved(false), 2500);
+        } else {
+          window.alert(res.error ?? "Couldn't save.");
+        }
+      } catch {
+        window.alert("Couldn't save — try again.");
       }
     });
   }
@@ -78,7 +86,7 @@ export function TeacherSettingsForm({ initial }: TeacherSettingsFormProps) {
             {pending ? "Saving…" : "Save changes"}
           </Button>
           {saved && <span className="text-body-sm font-semibold text-tertiary">Saved ✓</span>}
-          <Button variant="ghost" className="ml-auto" type="button" onClick={() => void logoutAction()}>
+          <Button variant="ghost" className="ml-auto" type="button" onClick={() => void logoutAction().then(() => router.push("/login"))}>
             <span className="material-symbols-outlined text-[18px]">logout</span> Log out
           </Button>
         </div>

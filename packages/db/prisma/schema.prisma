@@ -192,6 +192,7 @@ model Question {
 model TestAssignment {
   id            String @id @default(cuid())
   testId        String
+  lessonId      String? // optional: when set, this test is "attached" to a specific lesson
   classGroupId  String
   learnerId     String?
   dueDate       DateTime?
