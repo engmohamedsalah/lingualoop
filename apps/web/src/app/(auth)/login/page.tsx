@@ -4,7 +4,7 @@ import { LoginForm } from "@/features/auth/forms";
 
 export default async function LoginPage() {
   const user = await getSessionUser();
-  if (user) redirect(user.role === "teacher" || user.role === "admin" ? "/teach" : "/app");
+  if (user) redirect(user.role === "admin" ? "/admin" : user.role === "teacher" ? "/teach" : "/app");
 
   return (
     <main className="flex min-h-screen items-center justify-center p-6">

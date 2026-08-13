@@ -32,7 +32,8 @@ export function LessonBuilder() {
   const [pending, setPending] = useState(false);
   const [aiPending, setAiPending] = useState(false);
   const [result, setResult] = useState<{ ok: boolean; msg: string } | null>(null);
-  const [publish, setPublish] = useState(true);
+  const [publish, setPublish] = useState(false);
+  const [published, setPublished] = useState(false);
   const [_, startTransition] = useTransition();
 
   const fields = ASPECT_FIELDS[aspect];
@@ -52,14 +53,22 @@ export function LessonBuilder() {
 
   function aiSuggest() {
     if (topic.trim().length < 3) return;
+    // Never silently replace existing work.
+    if ((title.trim() || items.length > 0) && !window.confirm("Replace the current title and items with the AI suggestion?")) return;
     setAiPending(true);
+    setResult(null);
     startTransition(async () => {
-      const suggestion: TeacherPrepSuggestion = await aiSuggestAction(topic);
-      setTitle(suggestion.title);
-      setObjective(suggestion.objective);
-      setItems(suggestion.items.map((it: NewLearningItemInput) => ({ ...it, fields: it.fields })));
-      setAiPending(false);
-      setResult({ ok: true, msg: "AI suggested a lesson — review and publish." });
+      try {
+        const suggestion: TeacherPrepSuggestion = await aiSuggestAction(topic);
+        setTitle(suggestion.title);
+        setObjective(suggestion.objective);
+        setItems(suggestion.items.map((it: NewLearningItemInput) => ({ ...it, fields: it.fields })));
+        setResult({ ok: true, msg: "Suggestion ready — review and edit before publishing." });
+      } catch {
+        setResult({ ok: false, msg: "Couldn't get a suggestion right now — try again in a moment." });
+      } finally {
+        setAiPending(false);
+      }
     });
   }
 
@@ -78,7 +87,8 @@ export function LessonBuilder() {
       const res = await createLessonAction(fd);
       setPending(false);
       if (res.ok) {
-        setResult({ ok: true, msg: publish ? `Lesson published! Students were notified.` : "Draft saved." });
+        setPublished(true);
+        setResult({ ok: true, msg: publish ? "Lesson published! Students were notified." : "Draft saved — publish it from here anytime." });
       } else {
         setResult({ ok: false, msg: res.error });
       }
@@ -112,7 +122,7 @@ export function LessonBuilder() {
           </Button>
         </div>
         <p className="mt-2 text-body-sm text-on-surface-variant">
-          Without an API key this uses a built-in template bank — the flow still works.
+          Works with AI or a built-in starter bank — you review everything before saving.
         </p>
       </GlassCard>
 
@@ -279,9 +289,9 @@ export function LessonBuilder() {
           <input type="checkbox" checked={publish} onChange={(e) => setPublish(e.target.checked)} className="accent-[#ab3500]" />
           Publish now (notify students)
         </label>
-        <Button className="ml-auto px-8" onClick={publishLesson} disabled={pending || items.length === 0}>
+        <Button className="ml-auto px-8" onClick={publishLesson} disabled={pending || published || items.length === 0}>
           <span className="material-symbols-outlined text-[18px]">send</span>
-          {pending ? "Saving…" : publish ? "Publish lesson" : "Save draft"}
+          {pending ? "Saving…" : published ? "Saved ✓" : publish ? "Publish lesson" : "Save draft"}
         </Button>
       </div>
 

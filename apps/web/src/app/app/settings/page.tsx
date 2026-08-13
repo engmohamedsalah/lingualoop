@@ -15,6 +15,9 @@ export default async function SettingsPage() {
         targetExam: dbUser.targetExam,
         targetScore: dbUser.targetScore,
         targetDate: dbUser.targetDate ? dbUser.targetDate.toISOString().slice(0, 10) : null,
+        recordingConsent: dbUser.recordingConsent,
+        teacherVisibility: dbUser.teacherVisibility,
+        leaderboardVisible: dbUser.leaderboardVisible,
       }}
     />
   );

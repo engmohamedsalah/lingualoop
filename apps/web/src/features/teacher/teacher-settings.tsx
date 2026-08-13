@@ -1,18 +1,16 @@
 "use client";
 
 import { useState, useTransition } from "react";
-import { Button, GlassCard, Input, Label, Toggle } from "@lingualoop/ui";
+import { Button, GlassCard, Input, Label } from "@lingualoop/ui";
 import { logoutAction } from "@/features/student/settings-actions";
 import { saveTeacherSettingsAction } from "./actions";
 
 interface TeacherSettingsFormProps {
   initial: { name: string; email: string; className: string | null; inviteCode: string | null; defaultLevel: string | null };
-  notificationsEnabled: boolean;
 }
 
-export function TeacherSettingsForm({ initial, notificationsEnabled: initialNotifs }: TeacherSettingsFormProps) {
+export function TeacherSettingsForm({ initial }: TeacherSettingsFormProps) {
   const [name, setName] = useState(initial.name);
-  const [notifications, setNotifications] = useState(initialNotifs);
   const [saved, setSaved] = useState(false);
   const [pending, startTransition] = useTransition();
 
@@ -70,11 +68,9 @@ export function TeacherSettingsForm({ initial, notificationsEnabled: initialNoti
 
         <GlassCard className="flex flex-col gap-4 p-6">
           <h2 className="text-title-sm">Notifications</h2>
-          <div className="flex items-center justify-between py-2">
-            <span className="text-body-md">Email me when students submit tests</span>
-            <Toggle checked={notifications} onChange={setNotifications} label="Submission notifications" />
-          </div>
-          <input type="hidden" name="notifications" value={String(notifications)} />
+          <p className="text-body-sm text-on-surface-variant">
+            You'll be notified in-app when students submit tests or complete assignments.
+          </p>
         </GlassCard>
 
         <div className="flex items-center gap-3">
@@ -82,7 +78,7 @@ export function TeacherSettingsForm({ initial, notificationsEnabled: initialNoti
             {pending ? "Saving…" : "Save changes"}
           </Button>
           {saved && <span className="text-body-sm font-semibold text-tertiary">Saved ✓</span>}
-          <Button variant="ghost" className="ml-auto" onClick={() => void logoutAction()}>
+          <Button variant="ghost" className="ml-auto" type="button" onClick={() => void logoutAction()}>
             <span className="material-symbols-outlined text-[18px]">logout</span> Log out
           </Button>
         </div>

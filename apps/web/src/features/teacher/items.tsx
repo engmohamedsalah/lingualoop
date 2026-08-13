@@ -204,7 +204,7 @@ export function ItemLibrary({ initialItems, lessons }: { initialItems: ItemBankI
           <h2 className="text-title-sm">My items ({items.length})</h2>
           <div className="flex flex-wrap gap-1.5">
             <Chip active={filter === "all"} onClick={() => setFilter("all")}>All</Chip>
-            {ASPECTS.slice(0, 6).map((a) => (
+            {ASPECTS.map((a) => (
               <Chip key={a} active={filter === a} onClick={() => setFilter(a)}>{a}</Chip>
             ))}
           </div>

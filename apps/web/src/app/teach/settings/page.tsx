@@ -18,7 +18,6 @@ export default async function TeachSettingsPage() {
         inviteCode: klass?.inviteCode ?? null,
         defaultLevel: klass?.defaultLevel ?? null,
       }}
-      notificationsEnabled
     />
   );
 }

@@ -29,7 +29,6 @@ export async function StudentHome({ user }: { user: SessionUser }) {
   ]);
 
   const overrideBySkill = new Map(overrides.map((o) => [o.skill, o.level]));
-  const defaultLevel = "B1";
   const skills = ["Reading", "Listening", "Writing", "Speaking"] as const;
 
   return (
@@ -52,16 +51,16 @@ export async function StudentHome({ user }: { user: SessionUser }) {
         </div>
         <div className="grid grid-cols-2 gap-6 md:grid-cols-4">
           {skills.map((skill) => {
-            const level = overrideBySkill.get(skill) ?? defaultLevel;
-            const idx = CEFR_LEVELS.indexOf(level as (typeof CEFR_LEVELS)[number]);
-            const pct = idx >= 0 ? ((idx + 1) / CEFR_LEVELS.length) * 100 : 50;
+            const level = overrideBySkill.get(skill);
+            const idx = level ? CEFR_LEVELS.indexOf(level as (typeof CEFR_LEVELS)[number]) : -1;
+            const pct = idx >= 0 ? ((idx + 1) / CEFR_LEVELS.length) * 100 : 0;
             return (
               <div key={skill}>
                 <div className="mb-2 flex items-center justify-between">
                   <span className="text-label-caps font-semibold text-on-surface-variant">{skill}</span>
                   <span className="text-body-sm font-bold">
-                    {level}
-                    {overrideBySkill.has(skill) && (
+                    {level ?? "Not set"}
+                    {level && overrideBySkill.has(skill) && (
                       <span className="ml-1 rounded-full bg-primary-container/20 px-1.5 py-0.5 text-[9px] font-bold uppercase text-primary">
                         Teacher-set
                       </span>

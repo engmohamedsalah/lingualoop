@@ -16,7 +16,7 @@ export default async function LessonsPage() {
       <header className="flex items-center justify-between">
         <div>
           <h1 className="text-headline-md">My Lessons</h1>
-          <p className="text-body-sm text-on-surface-variant">Everything you've captured — your personal English corpus.</p>
+          <p className="text-body-sm text-on-surface-variant">Lessons your teacher shared with your class.</p>
         </div>
         <Link href="/app/capture" className="rounded-xl bg-primary-container px-4 py-2.5 text-label-caps font-semibold text-on-primary-container shadow-pop">
           + Add lesson

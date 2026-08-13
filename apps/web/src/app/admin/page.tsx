@@ -27,7 +27,7 @@ export default async function AdminPage() {
       <header>
         <h1 className="text-headline-md">Platform Admin</h1>
         <p className="text-body-sm text-on-surface-variant">
-          Signed in as <span className="font-semibold">{user.name}</span> — organization-scoped admin controls land here.
+          <span className="font-semibold">Overview only</span> — signed in as {user.name}. Organization-scoped admin controls land here.
         </p>
       </header>
 
@@ -40,8 +40,8 @@ export default async function AdminPage() {
         ))}
       </div>
 
-      <GlassCard className="border-l-4 border-l-outline-variant p-6">
-        <h2 className="text-title-sm">Coming soon</h2>
+      <GlassCard className="border-l-4 border-l-outline-variant p-6 opacity-70">
+        <h2 className="text-title-sm">Coming soon <span className="ml-1 rounded-full bg-surface-container-high px-2 py-0.5 text-[10px] font-bold uppercase text-on-surface-variant">planned</span></h2>
         <ul className="mt-2 flex flex-col gap-1.5 text-body-sm text-on-surface-variant">
           <li>• Billing & seats (Stripe integration)</li>
           <li>• AI token budgets and cost reports per class</li>

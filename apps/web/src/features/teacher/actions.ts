@@ -257,7 +257,6 @@ export async function setDefaultSchemeAction(schemeId: string): Promise<{ ok: bo
 
 const teacherSettingsSchema = z.object({
   name: z.string().min(2),
-  notifications: z.string().optional(),
 });
 
 export async function saveTeacherSettingsAction(formData: FormData): Promise<{ ok: boolean; error?: string }> {
@@ -265,7 +264,6 @@ export async function saveTeacherSettingsAction(formData: FormData): Promise<{ o
   if (user.role !== "teacher" && user.role !== "admin") return { ok: false, error: "Teacher access required." };
   const parsed = teacherSettingsSchema.safeParse({
     name: formData.get("name"),
-    notifications: formData.get("notifications") ?? undefined,
   });
   if (!parsed.success) return { ok: false, error: "Check the form values." };
 

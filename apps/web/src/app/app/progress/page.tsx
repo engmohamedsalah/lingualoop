@@ -35,9 +35,9 @@ export default async function ProgressPage() {
         <div className="space-y-5">
           {skills.map((skill) => {
             const override = overrideBySkill.get(skill);
-            const level = override?.level ?? latestBySkill.get(skill) ?? "A1";
-            const idx = CEFR_LEVELS.indexOf(level as (typeof CEFR_LEVELS)[number]);
-            const pct = idx >= 0 ? ((idx + 1) / CEFR_LEVELS.length) * 100 : 20;
+            const level = override?.level ?? latestBySkill.get(skill) ?? null;
+            const idx = level ? CEFR_LEVELS.indexOf(level as (typeof CEFR_LEVELS)[number]) : -1;
+            const pct = idx >= 0 ? ((idx + 1) / CEFR_LEVELS.length) * 100 : 0;
             return (
               <div key={skill}>
                 <div className="mb-1.5 flex items-center justify-between text-body-sm">
@@ -48,7 +48,7 @@ export default async function ProgressPage() {
                         Teacher-set
                       </span>
                     )}
-                    <span className="font-bold">{level}</span>
+                    <span className="font-bold">{level ?? "Not set"}</span>
                   </span>
                 </div>
                 <div className="h-3 w-full overflow-hidden rounded-full bg-surface-container-high">

@@ -12,13 +12,16 @@ interface SettingsFormProps {
     targetExam: string | null;
     targetScore: string | null;
     targetDate: string | null;
+    recordingConsent: boolean;
+    teacherVisibility: boolean;
+    leaderboardVisible: boolean;
   };
 }
 
 export function SettingsForm({ initial }: SettingsFormProps) {
   const [form, setForm] = useState(initial);
-  const [recording, setRecording] = useState(true);
-  const [visible, setVisible] = useState(true);
+  const [recording, setRecording] = useState(initial.recordingConsent);
+  const [visible, setVisible] = useState(initial.teacherVisibility);
   const [saved, setSaved] = useState(false);
   const [pending, startTransition] = useTransition();
 
@@ -126,7 +129,7 @@ export function SettingsForm({ initial }: SettingsFormProps) {
             {pending ? "Saving…" : "Save changes"}
           </Button>
           {saved && <span className="text-body-sm font-semibold text-tertiary">Saved ✓</span>}
-          <Button variant="ghost" className="ml-auto" onClick={() => void logoutAction()}>
+          <Button variant="ghost" className="ml-auto" type="button" onClick={() => void logoutAction()}>
             <span className="material-symbols-outlined text-[18px]">logout</span> Log out
           </Button>
         </div>

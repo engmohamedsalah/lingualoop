@@ -28,12 +28,14 @@ export function TestRunner({ test, questions, attemptsAllowed }: RunnerProps) {
   if (!q) return <GlassCard className="p-10 text-center">This test has no questions yet.</GlassCard>;
 
   function submit() {
+    const answered = Object.values(answers).filter((v) => (v ?? "").trim() !== "").length;
+    if (!window.confirm(`Submit the test? You answered ${answered} of ${questions.length} questions.`)) return;
     startTransition(async () => {
       const res = await submitTestAction(
         FormDataWithAnswers(test.id, questions, answers),
       );
       if (res.ok) setResult(res);
-      else router.push("/app");
+      else window.alert(res.error);
     });
   }
 
@@ -159,6 +161,9 @@ export function TestRunner({ test, questions, attemptsAllowed }: RunnerProps) {
         <Button variant="ghost" disabled={idx === 0} onClick={() => setIdx((i) => i - 1)}>
           ← Previous
         </Button>
+        <span className="text-body-sm text-on-surface-variant" aria-live="polite">
+          {Object.values(answers).filter((v) => (v ?? "").trim() !== "").length} of {questions.length} answered
+        </span>
         {idx < questions.length - 1 ? (
           <Button onClick={() => setIdx((i) => i + 1)}>Next →</Button>
         ) : (

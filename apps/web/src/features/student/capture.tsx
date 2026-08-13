@@ -21,7 +21,7 @@ export function SessionCapture() {
       <header>
         <h1 className="text-headline-md">Add Session</h1>
         <p className="text-body-sm text-on-surface-variant">
-          Paste your lesson notes — the AI structures them into items to study. Works even without an API key (rule-based mode).
+          Paste your lesson notes — LinguaLoop structures them into items to study (AI-powered, with basic extraction when offline).
         </p>
       </header>
 
@@ -48,7 +48,7 @@ export function SessionCapture() {
             <h2 className="text-title-sm">Extracted items</h2>
             {result.ok ? (
               <span className="rounded-full bg-tertiary/10 px-3 py-1 text-[11px] font-bold text-tertiary">
-                {result.used === "llm" ? "AI-powered" : "Fallback mode (no API key)"} · {result.saved} saved
+                {result.used === "llm" ? "AI-powered" : "Basic extraction"} · {result.saved} saved
               </span>
             ) : (
               <span className="text-body-sm text-error">{result.error}</span>
