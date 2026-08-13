@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Your Progress - LinguaLoop</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&amp;family=Lexend:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-tertiary-fixed-variant": "#004e60",
+                      "background-canvas": "#F8F9FA",
+                      "outline": "#8d7168",
+                      "background": "#fff8f6",
+                      "on-surface-variant": "#594139",
+                      "secondary-fixed-dim": "#e0b6ff",
+                      "inverse-surface": "#3c2d28",
+                      "skill-reading": "#4361EE",
+                      "surface-variant": "#f7ddd5",
+                      "surface-container-lowest": "#ffffff",
+                      "primary-fixed-dim": "#ffb59d",
+                      "primary": "#ab3500",
+                      "error": "#ba1a1a",
+                      "surface-tint": "#ab3500",
+                      "surface-container": "#ffe9e3",
+                      "on-tertiary-fixed": "#001f28",
+                      "skill-speaking": "#B5179E",
+                      "on-surface": "#261814",
+                      "primary-container": "#ff6b35",
+                      "tertiary": "#00677e",
+                      "on-tertiary": "#ffffff",
+                      "skill-listening": "#4CC9F0",
+                      "surface-container-highest": "#f7ddd5",
+                      "surface-container-high": "#fde3db",
+                      "on-background": "#261814",
+                      "error-container": "#ffdad6",
+                      "on-secondary": "#ffffff",
+                      "on-error-container": "#93000a",
+                      "on-tertiary-container": "#003744",
+                      "on-secondary-fixed": "#2e004e",
+                      "secondary": "#8429c8",
+                      "on-primary-fixed": "#390c00",
+                      "on-primary-container": "#5f1900",
+                      "secondary-container": "#9e49e3",
+                      "on-primary": "#ffffff",
+                      "tertiary-container": "#00a7cb",
+                      "secondary-fixed": "#f2daff",
+                      "on-secondary-container": "#fffbff",
+                      "inverse-on-surface": "#ffede8",
+                      "outline-variant": "#e1bfb5",
+                      "skill-writing": "#FB8B24",
+                      "primary-fixed": "#ffdbd0",
+                      "inverse-primary": "#ffb59d",
+                      "on-primary-fixed-variant": "#832600",
+                      "tertiary-fixed-dim": "#59d5fb",
+                      "surface-dim": "#eed5cd",
+                      "glass-surface": "rgba(255, 255, 255, 0.7)",
+                      "surface": "#fff8f6",
+                      "on-secondary-fixed-variant": "#6b00af",
+                      "surface-container-low": "#fff1ed",
+                      "on-error": "#ffffff",
+                      "tertiary-fixed": "#b5ebff",
+                      "surface-bright": "#fff8f6"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "section-padding": "32px",
+                      "unit": "4px",
+                      "container-margin": "24px",
+                      "gutter": "16px",
+                      "bento-gap": "12px"
+              },
+              "fontFamily": {
+                      "display-lg": [
+                              "Lexend"
+                      ],
+                      "display-lg-mobile": [
+                              "Lexend"
+                      ],
+                      "label-caps": [
+                              "Inter"
+                      ],
+                      "headline-md": [
+                              "Lexend"
+                      ],
+                      "body-sm": [
+                              "Inter"
+                      ],
+                      "title-sm": [
+                              "Lexend"
+                      ],
+                      "body-md": [
+                              "Inter"
+                      ]
+              },
+              "fontSize": {
+                      "display-lg": [
+                              "48px",
+                              {
+                                      "lineHeight": "56px",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "display-lg-mobile": [
+                              "32px",
+                              {
+                                      "lineHeight": "40px",
+                                      "letterSpacing": "-0.01em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "label-caps": [
+                              "12px",
+                              {
+                                      "lineHeight": "16px",
+                                      "letterSpacing": "0.05em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "headline-md": [
+                              "24px",
+                              {
+                                      "lineHeight": "32px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "body-sm": [
+                              "14px",
+                              {
+                                      "lineHeight": "20px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "title-sm": [
+                              "18px",
+                              {
+                                      "lineHeight": "24px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "body-md": [
+                              "16px",
+                              {
+                                      "lineHeight": "24px",
+                                      "fontWeight": "400"
+                              }
+                      ]
+              }
+            }
+          }
+        }
+    </script>
+<style>
+        body {
+            background-color: theme('colors.background-canvas');
+            /* Abstract colorful blur background for glassmorphism */
+            background-image: 
+                radial-gradient(circle at 15% 50%, rgba(255, 107, 53, 0.08), transparent 25%),
+                radial-gradient(circle at 85% 30%, rgba(67, 97, 238, 0.08), transparent 25%),
+                radial-gradient(circle at 50% 80%, rgba(181, 23, 158, 0.08), transparent 25%);
+            background-attachment: fixed;
+        }
+        
+        .bento-card {
+            background-color: theme('colors.glass-surface');
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            box-shadow: 0 4px 24px -8px rgba(0,0,0,0.05);
+        }
+
+        .skill-reading-shadow { box-shadow: 0 8px 32px -12px rgba(67, 97, 238, 0.15); }
+        .skill-listening-shadow { box-shadow: 0 8px 32px -12px rgba(76, 201, 240, 0.15); }
+        .skill-writing-shadow { box-shadow: 0 8px 32px -12px rgba(251, 139, 36, 0.15); }
+        .skill-speaking-shadow { box-shadow: 0 8px 32px -12px rgba(181, 23, 158, 0.15); }
+    </style>
+</head>
+<body class="text-on-surface antialiased min-h-screen flex flex-col md:flex-row">
+<!-- SideNavBar (Web/Tablet) -->
+<nav class="hidden lg:flex flex-col h-screen p-4 gap-2 bg-surface dark:bg-surface-dim border-r border-outline-variant shadow-md docked left-0 w-64 fixed z-40">
+<div class="px-4 py-6 mb-4">
+<h1 class="text-title-sm font-headline-md text-primary mb-1">LinguaLoop</h1>
+<p class="text-label-caps font-label-caps text-on-surface-variant">Your English Journey</p>
+</div>
+<div class="flex-1 flex flex-col gap-2">
+<a class="text-on-surface-variant flex items-center gap-3 px-4 py-3 hover:bg-surface-container-high rounded-xl hover:bg-surface-container-highest transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="text-label-caps font-label-caps">Home</span>
+</a>
+<a class="text-on-surface-variant flex items-center gap-3 px-4 py-3 hover:bg-surface-container-high rounded-xl hover:bg-surface-container-highest transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="menu_book">menu_book</span>
+<span class="text-label-caps font-label-caps">Study Plan</span>
+</a>
+<!-- Active State -->
+<a class="bg-primary-container text-on-primary-container rounded-xl flex items-center gap-3 px-4 py-3 scale-98 hover:bg-surface-container-highest transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="leaderboard" data-weight="fill" style="font-variation-settings: 'FILL' 1;">leaderboard</span>
+<span class="text-label-caps font-label-caps font-bold">Progress</span>
+</a>
+<a class="text-on-surface-variant flex items-center gap-3 px-4 py-3 hover:bg-surface-container-high rounded-xl hover:bg-surface-container-highest transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="text-label-caps font-label-caps">Settings</span>
+</a>
+</div>
+<div class="mt-auto pt-4">
+<button class="w-full bg-primary text-on-primary rounded-xl py-3 px-4 text-label-caps font-label-caps font-bold shadow-[0_4px_12px_-2px_rgba(171,53,0,0.3)] hover:scale-[0.98] transition-transform">Start Daily Lesson</button>
+</div>
+</nav>
+<!-- TopAppBar (Mobile/Tablet) -->
+<header class="fixed top-0 w-full z-50 flex justify-between items-center px-container-margin h-16 bg-glass-surface dark:bg-surface-dim/80 backdrop-blur-xl border-b border-white/40 shadow-sm lg:hidden">
+<div class="text-headline-md font-headline-md font-bold text-primary">LinguaLoop</div>
+<div class="hidden md:flex gap-6">
+<a class="text-on-surface-variant font-medium text-label-caps font-label-caps hover:text-primary transition-colors" href="#">Home</a>
+<a class="text-on-surface-variant font-medium text-label-caps font-label-caps hover:text-primary transition-colors" href="#">Study Plan</a>
+<a class="text-primary font-bold border-b-2 border-primary pb-1 text-label-caps font-label-caps hover:text-primary transition-colors" href="#">Progress</a>
+<a class="text-on-surface-variant font-medium text-label-caps font-label-caps hover:text-primary transition-colors" href="#">Settings</a>
+</div>
+<div class="flex items-center gap-4 text-primary">
+<button class="hover:text-primary transition-colors"><span class="material-symbols-outlined" data-icon="local_fire_department">local_fire_department</span></button>
+<button class="hover:text-primary transition-colors"><span class="material-symbols-outlined" data-icon="military_tech">military_tech</span></button>
+<button class="hover:text-primary transition-colors"><span class="material-symbols-outlined" data-icon="notifications">notifications</span></button>
+<img alt="User avatar" class="w-8 h-8 rounded-full border border-white" data-alt="A small, high-quality circular avatar image of a modern language learner student in a bright, clean light-mode setting. Vibrant, professional look." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD8HmgjcnEK2S6r1PA-thsEiolqI8fYO1mcyJFezYAkdgtf3twOSMhWfI88vp93z1fZGbYiWRDrWWkLRqVOJz8pwgMcYBT21D9mFXCCupvQhG7IVqcPgtO8brLf14sP7WaujpBNyp5YxWA9AkrfVWvFRsTZpmqzi8ydMG5brSn6J_qtgZsSMuvga_etSMtZuM8jOU6cbFM1tewPiR0KBLsMHiH_D49-xBv8phRBNNVNvvxc2rGg1j1vIs34z0kWW2GGu0H6YR52ZM06"/>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-1 lg:ml-64 pt-20 lg:pt-8 px-container-margin pb-32 lg:pb-12 max-w-[1280px] mx-auto w-full">
+<header class="mb-8">
+<h1 class="text-display-lg-mobile md:text-display-lg font-display-lg-mobile md:font-display-lg text-on-surface mb-2">Your Progress</h1>
+<p class="text-body-md font-body-md text-on-surface-variant">Track your CEFR journey towards IELTS 6.5</p>
+</header>
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-bento-gap">
+<!-- Overall Level (Span 12 mobile, 4 desktop) -->
+<div class="bento-card rounded-xl p-6 md:col-span-4 flex flex-col justify-center items-center text-center">
+<h2 class="text-title-sm font-title-sm text-on-surface-variant mb-6 w-full text-left">Current Estimate</h2>
+<div class="relative w-40 h-40 flex items-center justify-center mb-4">
+<!-- Faux SVG Progress Ring -->
+<svg class="w-full h-full transform -rotate-90" viewbox="0 0 100 100">
+<circle cx="50" cy="50" fill="none" r="45" stroke="theme('colors.surface-container-high')" stroke-width="8"></circle>
+<circle cx="50" cy="50" fill="none" r="45" stroke="theme('colors.primary-container')" stroke-dasharray="282.7" stroke-dashoffset="84.81" stroke-width="8"></circle> <!-- 70% -->
+</svg>
+<div class="absolute flex flex-col items-center">
+<span class="text-display-lg-mobile font-display-lg-mobile text-primary">B2</span>
+<span class="text-label-caps font-label-caps text-on-surface-variant">Upper Int.</span>
+</div>
+</div>
+<p class="text-body-sm font-body-sm text-on-surface-variant mt-2">Target: <strong class="text-on-surface">C1 (IELTS 6.5)</strong></p>
+</div>
+<!-- Skill Sliders (Span 12 mobile, 8 desktop) -->
+<div class="bento-card rounded-xl p-6 md:col-span-8">
+<div class="flex justify-between items-center mb-6">
+<h2 class="text-title-sm font-title-sm text-on-surface-variant">Skill Breakdown</h2>
+<span class="text-label-caps font-label-caps text-on-surface-variant bg-surface-container py-1 px-3 rounded-full">Target: IELTS 6.5</span>
+</div>
+<div class="space-y-6">
+<!-- Reading -->
+<div>
+<div class="flex justify-between text-body-sm font-body-sm mb-2">
+<span class="font-bold flex items-center gap-2 text-on-surface"><span class="w-3 h-3 rounded-full bg-skill-reading"></span> Reading</span>
+<span class="text-on-surface-variant">B2 <span class="mx-2 text-outline-variant">|</span> Target: C1</span>
+</div>
+<div class="w-full h-3 bg-skill-reading/10 rounded-full overflow-hidden relative">
+<div class="absolute top-0 left-0 h-full bg-skill-reading rounded-full" style="width: 75%;"></div>
+<!-- Target Marker -->
+<div class="absolute top-0 h-full w-1 bg-on-surface right-[10%]"></div>
+</div>
+</div>
+<!-- Listening -->
+<div>
+<div class="flex justify-between text-body-sm font-body-sm mb-2">
+<span class="font-bold flex items-center gap-2 text-on-surface"><span class="w-3 h-3 rounded-full bg-skill-listening"></span> Listening</span>
+<span class="text-on-surface-variant">C1 <span class="mx-2 text-outline-variant">|</span> Target: C1</span>
+</div>
+<div class="w-full h-3 bg-skill-listening/10 rounded-full overflow-hidden relative">
+<div class="absolute top-0 left-0 h-full bg-skill-listening rounded-full" style="width: 90%;"></div>
+<!-- Target Marker -->
+<div class="absolute top-0 h-full w-1 bg-on-surface right-[10%]"></div>
+</div>
+</div>
+<!-- Writing -->
+<div>
+<div class="flex justify-between text-body-sm font-body-sm mb-2">
+<span class="font-bold flex items-center gap-2 text-on-surface"><span class="w-3 h-3 rounded-full bg-skill-writing"></span> Writing</span>
+<span class="text-on-surface-variant">B1+ <span class="mx-2 text-outline-variant">|</span> Target: B2+</span>
+</div>
+<div class="w-full h-3 bg-skill-writing/10 rounded-full overflow-hidden relative">
+<div class="absolute top-0 left-0 h-full bg-skill-writing rounded-full" style="width: 55%;"></div>
+<!-- Target Marker -->
+<div class="absolute top-0 h-full w-1 bg-on-surface right-[20%]"></div>
+</div>
+</div>
+<!-- Speaking -->
+<div>
+<div class="flex justify-between text-body-sm font-body-sm mb-2">
+<span class="font-bold flex items-center gap-2 text-on-surface"><span class="w-3 h-3 rounded-full bg-skill-speaking"></span> Speaking</span>
+<span class="text-on-surface-variant">B2 <span class="mx-2 text-outline-variant">|</span> Target: C1</span>
+</div>
+<div class="w-full h-3 bg-skill-speaking/10 rounded-full overflow-hidden relative">
+<div class="absolute top-0 left-0 h-full bg-skill-speaking rounded-full" style="width: 70%;"></div>
+<!-- Target Marker -->
+<div class="absolute top-0 h-full w-1 bg-on-surface right-[10%]"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Weekly Practice Chart (Span 12 mobile, 8 desktop) -->
+<div class="bento-card rounded-xl p-6 md:col-span-8">
+<h2 class="text-title-sm font-title-sm text-on-surface-variant mb-6">Weekly Practice (Minutes)</h2>
+<div class="h-48 flex items-end gap-2 md:gap-4 justify-between pt-4">
+<!-- Faux Bar Chart -->
+<div class="flex flex-col items-center flex-1 group">
+<div class="w-full bg-primary-container/20 hover:bg-primary-container/40 rounded-t-md transition-colors relative" style="height: 40%;">
+<span class="absolute -top-6 left-1/2 -translate-x-1/2 text-label-caps font-label-caps opacity-0 group-hover:opacity-100 transition-opacity">45m</span>
+</div>
+<span class="text-label-caps font-label-caps text-on-surface-variant mt-2">Mon</span>
+</div>
+<div class="flex flex-col items-center flex-1 group">
+<div class="w-full bg-primary-container/20 hover:bg-primary-container/40 rounded-t-md transition-colors relative" style="height: 60%;">
+<span class="absolute -top-6 left-1/2 -translate-x-1/2 text-label-caps font-label-caps opacity-0 group-hover:opacity-100 transition-opacity">65m</span>
+</div>
+<span class="text-label-caps font-label-caps text-on-surface-variant mt-2">Tue</span>
+</div>
+<div class="flex flex-col items-center flex-1 group">
+<div class="w-full bg-primary-container rounded-t-md relative skill-speaking-shadow" style="height: 85%;">
+<span class="absolute -top-6 left-1/2 -translate-x-1/2 text-label-caps font-label-caps text-primary font-bold">90m</span>
+</div>
+<span class="text-label-caps font-label-caps text-on-surface-variant mt-2 font-bold">Wed</span>
+</div>
+<div class="flex flex-col items-center flex-1 group">
+<div class="w-full bg-primary-container/20 hover:bg-primary-container/40 rounded-t-md transition-colors relative" style="height: 30%;">
+<span class="absolute -top-6 left-1/2 -translate-x-1/2 text-label-caps font-label-caps opacity-0 group-hover:opacity-100 transition-opacity">30m</span>
+</div>
+<span class="text-label-caps font-label-caps text-on-surface-variant mt-2">Thu</span>
+</div>
+<div class="flex flex-col items-center flex-1 group">
+<div class="w-full bg-surface-container-high rounded-t-md border border-dashed border-outline-variant relative" style="height: 50%;">
+</div>
+<span class="text-label-caps font-label-caps text-on-surface-variant mt-2">Fri</span>
+</div>
+<div class="flex flex-col items-center flex-1 group">
+<div class="w-full bg-surface-container-high rounded-t-md border border-dashed border-outline-variant relative" style="height: 50%;">
+</div>
+<span class="text-label-caps font-label-caps text-on-surface-variant mt-2">Sat</span>
+</div>
+<div class="flex flex-col items-center flex-1 group">
+<div class="w-full bg-surface-container-high rounded-t-md border border-dashed border-outline-variant relative" style="height: 50%;">
+</div>
+<span class="text-label-caps font-label-caps text-on-surface-variant mt-2">Sun</span>
+</div>
+</div>
+</div>
+<!-- Side column for smaller widgets (Span 12 mobile, 4 desktop) -->
+<div class="md:col-span-4 flex flex-col gap-bento-gap">
+<!-- Mock Test CTA -->
+<div class="bento-card rounded-xl p-6 relative overflow-hidden flex-1 flex flex-col justify-between group cursor-pointer hover:border-primary/50 transition-colors">
+<div class="absolute -right-6 -top-6 text-primary-container/10">
+<span class="material-symbols-outlined text-[120px]" data-icon="assignment">assignment</span>
+</div>
+<div class="relative z-10">
+<h2 class="text-title-sm font-title-sm text-on-surface mb-2">Ready for a checkup?</h2>
+<p class="text-body-sm font-body-sm text-on-surface-variant mb-6">Take a full-length IELTS mock exam to recalibrate your level.</p>
+</div>
+<button class="relative z-10 w-full bg-primary text-on-primary py-3 px-4 rounded-lg text-label-caps font-label-caps font-bold flex items-center justify-center gap-2 group-hover:-translate-y-1 transition-transform shadow-[0_4px_12px_-2px_rgba(171,53,0,0.3)]">
+                        Take a mock IELTS <span class="material-symbols-outlined text-sm" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+<!-- Recent Badges -->
+<div class="bento-card rounded-xl p-6">
+<h2 class="text-title-sm font-title-sm text-on-surface-variant mb-4">Recent Achievements</h2>
+<div class="flex gap-4 overflow-x-auto pb-2">
+<!-- Badge 1 -->
+<div class="flex flex-col items-center gap-2 min-w-[72px]">
+<div class="w-16 h-16 rounded-full bg-surface-container-high border-2 border-skill-listening flex items-center justify-center skill-listening-shadow">
+<span class="material-symbols-outlined text-skill-listening text-2xl" data-icon="headset_mic">headset_mic</span>
+</div>
+<span class="text-label-caps font-label-caps text-center leading-tight">Listening<br/>Pro</span>
+</div>
+<!-- Badge 2 -->
+<div class="flex flex-col items-center gap-2 min-w-[72px]">
+<div class="w-16 h-16 rounded-full bg-gradient-to-br from-primary-container to-primary flex items-center justify-center shadow-[0_4px_16px_-4px_rgba(171,53,0,0.4)]">
+<span class="material-symbols-outlined text-white text-2xl" data-icon="local_fire_department">local_fire_department</span>
+</div>
+<span class="text-label-caps font-label-caps text-center leading-tight">14 Day<br/>Streak</span>
+</div>
+<!-- Badge 3 (Empty/Locked) -->
+<div class="flex flex-col items-center gap-2 min-w-[72px] opacity-50 grayscale">
+<div class="w-16 h-16 rounded-full bg-surface-container-high border border-dashed border-outline-variant flex items-center justify-center">
+<span class="material-symbols-outlined text-outline-variant text-2xl" data-icon="lock">lock</span>
+</div>
+<span class="text-label-caps font-label-caps text-center leading-tight">Grammar<br/>Hero</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 w-full bg-surface/90 backdrop-blur-xl border-t border-outline-variant/30 flex justify-around items-center h-20 z-50 pb-safe shadow-[0_-4px_24px_rgba(0,0,0,0.05)]">
+<a class="flex flex-col items-center p-2 text-on-surface-variant hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="text-[10px] font-label-caps mt-1">Home</span>
+</a>
+<a class="flex flex-col items-center p-2 text-on-surface-variant hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="menu_book">menu_book</span>
+<span class="text-[10px] font-label-caps mt-1">Plan</span>
+</a>
+<!-- Active -->
+<a class="flex flex-col items-center p-2 text-primary" href="#">
+<div class="bg-primary-container/20 rounded-full p-1 px-4 mb-1">
+<span class="material-symbols-outlined" data-icon="leaderboard" data-weight="fill" style="font-variation-settings: 'FILL' 1;">leaderboard</span>
+</div>
+<span class="text-[10px] font-label-caps font-bold">Progress</span>
+</a>
+<a class="flex flex-col items-center p-2 text-on-surface-variant hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="text-[10px] font-label-caps mt-1">Settings</span>
+</a>
+</nav>
+<!-- Footer -->
+<footer class="w-full py-8 px-container-margin flex flex-col md:flex-row justify-between items-center gap-4 bg-surface-container-lowest dark:bg-surface-dim border-t border-outline-variant mt-section-padding z-10 relative lg:ml-64 lg:w-[calc(100%-256px)] pb-28 md:pb-8">
+<div class="text-label-caps font-label-caps text-on-surface-variant">
+            © 2024 LinguaLoop. Empowering learners worldwide.
+        </div>
+<div class="flex gap-4 flex-wrap justify-center">
+<a class="text-body-sm font-body-sm text-on-surface-variant hover:text-secondary transition-colors" href="#">Terms</a>
+<a class="text-body-sm font-body-sm text-on-surface-variant hover:text-secondary transition-colors" href="#">Privacy</a>
+<a class="text-body-sm font-body-sm text-on-surface-variant hover:text-secondary transition-colors" href="#">Help Center</a>
+<a class="text-body-sm font-body-sm text-on-surface-variant hover:text-secondary transition-colors" href="#">Language Toggle</a>
+</div>
+</footer>
+</body></html>

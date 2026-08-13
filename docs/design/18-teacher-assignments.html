@@ -103,6 +103,9 @@ body{background-color:#fff8f6;background-image:radial-gradient(circle at 15% 50%
     <p class="text-label-caps font-label-caps text-on-surface-variant/60 px-4 pb-1 pt-4">TOOLS</p>
     <a class="text-on-surface-variant flex items-center gap-3 px-4 py-2.5 hover:bg-surface-container-high rounded-xl hover:text-primary transition-colors" href="02-teacher-add-notes.html"><span class="material-symbols-outlined">edit_note</span><span class="text-label-caps font-label-caps">Notes</span></a>
     <a class="text-on-surface-variant flex items-center gap-3 px-4 py-2.5 hover:bg-surface-container-high rounded-xl hover:text-primary transition-colors" href="24-teacher-add-items.html"><span class="material-symbols-outlined">library_add</span><span class="text-label-caps font-label-caps">Add Items</span></a>
+    <a class="text-on-surface-variant flex items-center gap-3 px-4 py-2.5 hover:bg-surface-container-high rounded-xl hover:text-primary transition-colors" href="25-teacher-lesson-builder.html"><span class="material-symbols-outlined">auto_stories</span><span class="text-label-caps font-label-caps">Lessons</span></a>
+    <a class="text-on-surface-variant flex items-center gap-3 px-4 py-2.5 hover:bg-surface-container-high rounded-xl hover:text-primary transition-colors" href="26-teacher-test-builder.html"><span class="material-symbols-outlined">fact_check</span><span class="text-label-caps font-label-caps">Tests</span></a>
+    <a class="text-on-surface-variant flex items-center gap-3 px-4 py-2.5 hover:bg-surface-container-high rounded-xl hover:text-primary transition-colors" href="28-teacher-level-schemes.html"><span class="material-symbols-outlined">stairs</span><span class="text-label-caps font-label-caps">Levels</span></a>
   </div>
 
   <!-- Switch to learner view -->
@@ -189,13 +192,27 @@ body{background-color:#fff8f6;background-image:radial-gradient(circle at 15% 50%
       </div>
     </div>
 
-    <!-- CEFR level chips -->
+    <!-- Level chips (scheme-aware) -->
     <div class="flex flex-col gap-2">
-      <label class="text-label-caps font-label-caps text-on-surface-variant">CEFR LEVEL</label>
+      <div class="flex items-center justify-between">
+        <label class="text-label-caps font-label-caps text-on-surface-variant">LEVEL</label>
+        <div class="flex items-center gap-1">
+          <select id="schemeSelect" class="rounded-lg border-outline-variant bg-surface-container-lowest/70 text-body-sm focus:border-primary focus:ring-primary py-1">
+            <option value="cefr">CEFR · A1–C2</option>
+            <option value="simple">Simple · Beginner–Fluent</option>
+            <option value="abc">Working · A / B / C</option>
+            <option value="custom">My Academy · 5 levels</option>
+          </select>
+          <a href="28-teacher-level-schemes.html" title="Manage level schemes" class="text-on-surface-variant hover:text-primary transition-colors"><span class="material-symbols-outlined text-[18px]">tune</span></a>
+        </div>
+      </div>
       <div class="flex gap-2" data-chip-group="cefr">
+        <button data-chip class="cefr-chip px-5 py-2 rounded-full border border-outline-variant text-body-sm font-bold text-on-surface-variant transition-all">A1</button>
         <button data-chip class="cefr-chip px-5 py-2 rounded-full border border-outline-variant text-body-sm font-bold text-on-surface-variant transition-all">A2</button>
         <button data-chip class="cefr-chip px-5 py-2 rounded-full border border-outline-variant text-body-sm font-bold text-on-surface-variant transition-all">B1</button>
         <button data-chip class="cefr-chip px-5 py-2 rounded-full border border-outline-variant text-body-sm font-bold text-on-surface-variant transition-all">B2</button>
+        <button data-chip class="cefr-chip px-5 py-2 rounded-full border border-outline-variant text-body-sm font-bold text-on-surface-variant transition-all">C1</button>
+        <button data-chip class="cefr-chip px-5 py-2 rounded-full border border-outline-variant text-body-sm font-bold text-on-surface-variant transition-all">C2</button>
       </div>
     </div>
 
@@ -446,6 +463,39 @@ body{background-color:#fff8f6;background-image:radial-gradient(circle at 15% 50%
       chip.classList.add('bg-primary-container', 'text-on-primary-container', 'border-primary-container');
     });
   });
+</script>
+<script>
+// Scheme-aware level chips (swap labels when the scheme changes)
+(function(){
+  var SCHEMES = {
+    cefr:   ["A1","A2","B1","B2","C1","C2"],
+    simple: ["Beginner","Elementary","Intermediate","Advanced","Fluent"],
+    abc:    ["A","B","C"],
+    custom: ["Novice","Developing","Proficient","Advanced","Fluent"]
+  };
+  var sel = document.getElementById('schemeSelect');
+  var group = document.querySelector('[data-chip-group="cefr"]');
+  if(!sel || !group) return;
+  sel.addEventListener('change', function(){
+    var levels = SCHEMES[sel.value];
+    group.innerHTML = "";
+    levels.forEach(function(l){
+      var b = document.createElement('button');
+      b.type = "button";
+      b.className = "cefr-chip px-5 py-2 rounded-full border border-outline-variant text-body-sm font-bold text-on-surface-variant transition-all";
+      b.textContent = l;
+      b.addEventListener('click', function(){
+        group.querySelectorAll('.cefr-chip').forEach(function(c){
+          c.classList.remove('border-primary','bg-primary','text-on-primary');
+          c.classList.add('border-outline-variant','text-on-surface-variant');
+        });
+        b.classList.add('border-primary','bg-primary','text-on-primary');
+        b.classList.remove('border-outline-variant','text-on-surface-variant');
+      });
+      group.appendChild(b);
+    });
+  });
+})();
 </script>
 <script src="lingualoop.js"></script>
 </body>

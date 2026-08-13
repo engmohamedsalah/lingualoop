@@ -103,8 +103,9 @@ body{background-color:#fff8f6;background-image:radial-gradient(circle at 15% 50%
     <a class="text-on-surface-variant flex items-center gap-3 px-4 py-2.5 hover:bg-surface-container-high rounded-xl hover:text-primary transition-colors" href="04-session-capture.html"><span class="material-symbols-outlined">add_circle</span><span class="text-label-caps font-label-caps">Add Lesson</span></a>
     <a class="text-on-surface-variant flex items-center gap-3 px-4 py-2.5 hover:bg-surface-container-high rounded-xl hover:text-primary transition-colors" href="22-language-review.html"><span class="material-symbols-outlined">style</span><span class="text-label-caps font-label-caps">Review</span></a>
   </div>
-  <a href="01-teacher-dashboard.html" class="flex items-center gap-2 px-4 py-2 mb-2 text-label-caps font-label-caps text-on-surface-variant hover:text-primary transition-colors">
-    <span class="material-symbols-outlined text-[18px]">sync_alt</span> Switch to Teacher view
+  <!-- Switch workspace (role-authorized) -->
+  <a href="30-join-workspace.html?ws=1" class="flex items-center gap-2 px-4 py-2 mb-2 text-label-caps font-label-caps text-on-surface-variant hover:text-primary transition-colors">
+    <span class="material-symbols-outlined text-[18px]">sync_alt</span> Switch workspace
   </a>
   <div class="flex items-center gap-3 px-4 py-3 bg-surface-container-lowest/50 rounded-xl border border-outline-variant/30" data-ll-profile>
     <div class="w-8 h-8 rounded-full bg-tertiary-container flex items-center justify-center text-on-primary text-label-caps font-bold" data-ll-avatar>A</div>
@@ -211,7 +212,7 @@ body{background-color:#fff8f6;background-image:radial-gradient(circle at 15% 50%
       <div class="flex flex-col">
         <div class="flex justify-between items-center mb-2">
           <span class="text-label-caps font-label-caps text-on-surface-variant flex items-center gap-1"><span class="material-symbols-outlined text-[16px] text-skill-speaking">record_voice_over</span> Speaking</span>
-          <span class="text-body-sm font-body-sm font-bold text-on-surface">A2</span>
+          <span class="text-body-sm font-body-sm font-bold text-on-surface flex items-center gap-1.5">A2 <span class="text-[9px] font-bold uppercase tracking-wider bg-primary-container/20 text-primary px-1.5 py-0.5 rounded-full" title="Set by your teacher">Teacher-set</span></span>
         </div>
         <div class="h-3 w-full bg-skill-speaking/10 rounded-full overflow-hidden border border-skill-speaking/20"><div class="h-full bg-skill-speaking rounded-full w-[35%]"></div></div>
       </div>
@@ -231,6 +232,22 @@ body{background-color:#fff8f6;background-image:radial-gradient(circle at 15% 50%
     <span class="material-symbols-outlined text-primary">format_quote</span>
   </section>
 
+  <!-- From your teacher -->
+  <section class="glass-card rounded-2xl p-5 border-l-4 border-l-tertiary relative z-10 flex flex-col sm:flex-row sm:items-center gap-4">
+    <div class="w-10 h-10 rounded-full bg-tertiary-container flex items-center justify-center text-on-tertiary-container text-label-caps font-bold shrink-0">N</div>
+    <div class="flex-1 min-w-0">
+      <div class="flex items-center gap-2 mb-1 flex-wrap">
+        <span class="text-label-caps font-label-caps text-tertiary uppercase font-bold">New from Nancy</span>
+        <span class="text-label-caps font-label-caps text-on-surface-variant">· Today</span>
+      </div>
+      <p class="text-body-md font-body-md text-on-surface">She added <a href="21-lesson-detail.html" class="font-semibold text-primary hover:underline">The Cashless Future</a> <span class="inline-flex items-center gap-1 text-[11px] font-bold px-2 py-0.5 rounded-full bg-skill-reading/10 text-skill-reading align-middle">B1</span> <span class="inline-flex items-center gap-1 text-[11px] font-bold px-2 py-0.5 rounded-full bg-tertiary/10 text-tertiary align-middle">includes quiz</span> and assigned a <a href="27-student-test.html" class="font-semibold text-primary hover:underline">Vocabulary Quiz</a> — due Friday.</p>
+    </div>
+    <div class="flex gap-2 shrink-0">
+      <a href="21-lesson-detail.html" class="bg-tertiary-container/20 text-on-tertiary-container font-semibold px-4 py-2.5 rounded-xl hover:bg-tertiary-container/30 transition-colors flex items-center gap-1.5"><span class="material-symbols-outlined text-[18px]">auto_stories</span>Open lesson</a>
+      <a href="27-student-test.html" class="bg-primary text-on-primary font-semibold px-4 py-2.5 rounded-xl shadow-[0_4px_0_0_#832600] active:translate-y-[4px] active:shadow-none transition-all flex items-center gap-1.5"><span class="material-symbols-outlined text-[18px]">fact_check</span>Take quiz</a>
+    </div>
+  </section>
+
   <!-- Quick actions + recent -->
   <section class="grid grid-cols-1 md:grid-cols-12 gap-bento-gap relative z-10">
     <div class="md:col-span-4 flex flex-col gap-bento-gap">
@@ -243,7 +260,7 @@ body{background-color:#fff8f6;background-image:radial-gradient(circle at 15% 50%
           <span class="block text-body-sm font-body-sm text-on-surface-variant">Log external study time</span>
         </div>
       </a>
-      <a href="06-practice-modes.html" class="glass-card rounded-xl p-4 flex items-center gap-4 hover:bg-surface-container-highest transition-colors text-left group bento-hover">
+      <a href="27-student-test.html" class="glass-card rounded-xl p-4 flex items-center gap-4 hover:bg-surface-container-highest transition-colors text-left group bento-hover">
         <div class="w-12 h-12 rounded-lg bg-secondary-container text-on-secondary-fixed-variant flex items-center justify-center group-hover:scale-105 transition-transform">
           <span class="material-symbols-outlined">quiz</span>
         </div>
@@ -308,6 +325,16 @@ body{background-color:#fff8f6;background-image:radial-gradient(circle at 15% 50%
     </div>
   </section>
 </main>
+<script>
+// Profile chip → Account & Settings (31)
+(function(){
+  var chip = document.querySelector('[data-ll-profile]');
+  if(chip){
+    chip.style.cursor = 'pointer';
+    chip.addEventListener('click', function(){ location.href = '31-account-settings.html'; });
+  }
+})();
+</script>
 <script src="lingualoop.js"></script>
 </body>
 </html>

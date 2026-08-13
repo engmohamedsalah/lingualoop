@@ -1,0 +1,284 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+// ---------- identity & tenancy ----------
+
+model Organization {
+  id        String   @id @default(cuid())
+  name      String
+  domain    String?
+  ownerId   String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  classGroups  ClassGroup[]
+  levelSchemes LevelScheme[]
+  lessons      Lesson[]
+  tests        Test[]
+}
+
+model User {
+  id             String   @id @default(cuid())
+  email          String   @unique
+  passwordHash   String
+  name           String
+  nativeLanguage String?  @default("English")
+  role           String   @default("learner") // learner | teacher | admin (workspace role resolved via memberships)
+  targetExam     String?
+  targetScore    String?
+  targetDate     DateTime?
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  memberships    Membership[]
+  lessons        Lesson[]        @relation("LessonAuthor")
+  tests          Test[]          @relation("TestAuthor")
+  learningItems  LearningItem[]
+  cefrOverrides  CefrOverride[]
+  testAttempts   TestAttempt[]
+  notifications  Notification[]
+  progressSnapshots ProgressSnapshot[]
+  assignments    LessonAssignment[] @relation("AssignmentRecipient")
+  testAssignments TestAssignment[] @relation("TestAssignmentRecipient")
+}
+
+model Membership {
+  id       String @id @default(cuid())
+  userId   String
+  classGroupId String
+  role     String @default("learner") // learner | teacher | admin (class-scoped)
+
+  user      User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  classGroup ClassGroup @relation(fields: [classGroupId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, classGroupId])
+}
+
+model ClassGroup {
+  id          String  @id @default(cuid())
+  orgId       String
+  name        String
+  inviteCode  String  @unique
+  levelSchemeId String?
+  defaultLevel String? @default("B1")
+  termLabel   String?
+
+  org          Organization @relation(fields: [orgId], references: [id], onDelete: Cascade)
+  memberships  Membership[]
+  lessons      Lesson[]
+  assignments  LessonAssignment[]
+  testAssignments TestAssignment[]
+}
+
+// ---------- teacher content ----------
+
+model LevelScheme {
+  id         String  @id @default(cuid())
+  orgId      String
+  name       String
+  levels     String // JSON string[]
+  perSkill   Boolean @default(false)
+  levelsBySkill String // JSON Partial<Record<Skill, string[]>>
+  isDefault  Boolean @default(false)
+
+  org Organization @relation(fields: [orgId], references: [id], onDelete: Cascade)
+}
+
+model Lesson {
+  id          String  @id @default(cuid())
+  orgId       String
+  authorId    String
+  classGroupId String?
+  title       String
+  description String  @default("")
+  objective   String  @default("")
+  cefrLevel   String  @default("B1")
+  skills      String  @default("[]") // JSON Skill[]
+  status      String  @default("draft") // draft | published | archived
+  version     Int     @default(1)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  org       Organization @relation(fields: [orgId], references: [id], onDelete: Cascade)
+  author    User         @relation("LessonAuthor", fields: [authorId], references: [id])
+  classGroup ClassGroup?  @relation(fields: [classGroupId], references: [id])
+  items     LessonItem[]
+  resources LessonResource[]
+  assignments LessonAssignment[]
+}
+
+model LessonItem {
+  id        String @id @default(cuid())
+  lessonId  String
+  aspect    String // Aspect
+  fields    String // JSON Record<string,string>
+  cefrLevel String @default("B1")
+  skill     String @default("Reading")
+  sortOrder Int    @default(0)
+
+  lesson Lesson @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+}
+
+model LessonResource {
+  id       String @id @default(cuid())
+  lessonId String
+  kind     String @default("link") // link | upload
+  url      String
+  title    String
+
+  lesson Lesson @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+}
+
+model LessonAssignment {
+  id          String @id @default(cuid())
+  lessonId    String
+  classGroupId String
+  learnerId   String?
+  status      String @default("assigned") // assigned | submitted
+  dueDate     DateTime?
+  assignedAt  DateTime @default(now())
+
+  lesson      Lesson      @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+  classGroup  ClassGroup  @relation(fields: [classGroupId], references: [id], onDelete: Cascade)
+  learner     User?       @relation("AssignmentRecipient", fields: [learnerId], references: [id])
+}
+
+model Test {
+  id          String @id @default(cuid())
+  orgId       String
+  authorId    String
+  title       String
+  instructions String @default("")
+  cefrLevel   String @default("B1")
+  timeLimitMin Int?   @default(10)
+  shuffle     Boolean @default(false)
+  status      String @default("draft") // draft | published
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  org       Organization @relation(fields: [orgId], references: [id], onDelete: Cascade)
+  author    User         @relation("TestAuthor", fields: [authorId], references: [id])
+  questions Question[]
+  assignments TestAssignment[]
+  attempts  TestAttempt[]
+}
+
+model Question {
+  id        String @id @default(cuid())
+  testId    String
+  type      String @default("mcq") // mcq | gapFill | reading | writing | listening
+  prompt    String
+  passage   String @default("")
+  skill     String @default("Reading")
+  cefrLevel String @default("B1")
+  points    Int    @default(1)
+  sortOrder Int    @default(0)
+  options   String @default("[]") // JSON string[] (mcq)
+  answer    String @default("") // answer key / rubric
+
+  test Test @relation(fields: [testId], references: [id], onDelete: Cascade)
+}
+
+model TestAssignment {
+  id            String @id @default(cuid())
+  testId        String
+  classGroupId  String
+  learnerId     String?
+  dueDate       DateTime?
+  attemptsAllowed Int @default(1)
+  status        String @default("assigned")
+  assignedAt    DateTime @default(now())
+
+  test      Test       @relation(fields: [testId], references: [id], onDelete: Cascade)
+  classGroup ClassGroup @relation(fields: [classGroupId], references: [id], onDelete: Cascade)
+  learner   User?      @relation("TestAssignmentRecipient", fields: [learnerId], references: [id])
+}
+
+model TestAttempt {
+  id         String @id @default(cuid())
+  testId     String
+  userId     String
+  score      Int    @default(0)
+  maxScore   Int    @default(0)
+  perSkill   String @default("{}") // JSON
+  status     String @default("in_progress") // in_progress | completed
+  startedAt  DateTime @default(now())
+  completedAt DateTime?
+
+  test Test @relation(fields: [testId], references: [id], onDelete: Cascade)
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+// ---------- learner domain ----------
+
+model LearningItem {
+  id         String @id @default(cuid())
+  userId     String
+  lessonId   String?
+  aspect     String
+  fields     String // JSON Record<string,string>
+  cefrLevel  String @default("B1")
+  skill      String @default("Reading")
+  status     String @default("new") // new | learning | mastered
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model CefrOverride {
+  id       String @id @default(cuid())
+  userId   String
+  skill    String
+  level    String
+  source   String @default("teacher") // teacher | assessment
+  setById  String?
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, skill])
+}
+
+model ProgressSnapshot {
+  id        String @id @default(cuid())
+  userId    String
+  skill     String
+  level     String
+  capturedAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model Notification {
+  id        String @id @default(cuid())
+  userId    String
+  kind      String // lesson_sent | test_assigned | level_updated | note | reminder | achievement
+  payload   String @default("{}") // JSON
+  readAt    DateTime?
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+// ---------- AI ----------
+
+model AiJobLog {
+  id        String @id @default(cuid())
+  type      String // parse_notes | generate_exercise | grade_writing | grade_speaking | teacher_prep
+  status    String @default("ok") // ok | fallback | error
+  inputRef  String @default("")
+  model     String @default("")
+  tokensIn  Int    @default(0)
+  tokensOut Int    @default(0)
+  costUsd   Float  @default(0)
+  latencyMs Int    @default(0)
+  error     String @default("")
+  createdAt DateTime @default(now())
+}

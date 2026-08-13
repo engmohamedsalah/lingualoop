@@ -1,0 +1,57 @@
+<!-- ===========================================================
+  LinguaLoop — TEACHER APP sidebar fragment (teacher-only nav)
+  Copy this <nav> verbatim into every teacher screen.
+  Set the active item by swapping its <a> classes to:
+    bg-primary-container text-on-primary-container ... scale-[0.98]
+  and its icon to data-weight="fill".
+  =========================================================== -->
+<!-- Mobile Top App Bar -->
+<header class="md:hidden glass-card fixed top-0 w-full z-50 flex justify-between items-center px-container-margin h-16 border-b border-outline-variant/30">
+  <div class="flex items-center gap-3">
+    <span class="material-symbols-outlined text-primary text-[28px]" data-weight="fill">school</span>
+    <span class="text-title-sm font-title-sm font-bold text-primary">LinguaLoop</span>
+    <span class="text-[10px] uppercase tracking-wider bg-primary-container/20 text-primary px-2 py-0.5 rounded-full font-bold">Teacher</span>
+  </div>
+  <span class="material-symbols-outlined text-on-surface-variant">menu</span>
+</header>
+<!-- SideNavBar (teacher-only) -->
+<nav class="hidden md:flex flex-col h-screen p-4 gap-1 bg-surface w-64 border-r border-outline-variant shadow-md shrink-0 sticky top-0 z-40 overflow-y-auto">
+  <div class="flex items-center gap-3 px-2 py-6 mb-2">
+    <div class="w-10 h-10 rounded-xl bg-primary-container/20 flex items-center justify-center border border-primary-container/30">
+      <span class="material-symbols-outlined text-primary text-2xl" data-weight="fill">school</span>
+    </div>
+    <div>
+      <h1 class="text-title-sm font-title-sm text-primary font-bold tracking-tight">LinguaLoop</h1>
+      <p class="text-label-caps font-label-caps text-on-surface-variant/80" data-ll-logosub>Teacher Portal</p>
+    </div>
+  </div>
+
+  <div class="flex flex-col gap-1 flex-grow">
+    <p class="text-label-caps font-label-caps text-on-surface-variant/60 px-4 pb-1">WORKSPACE</p>
+    <a class="text-on-surface-variant flex items-center gap-3 px-4 py-2.5 hover:bg-surface-container-high rounded-xl hover:text-primary transition-colors" href="01-teacher-dashboard.html"><span class="material-symbols-outlined">dashboard</span><span class="text-label-caps font-label-caps">Dashboard</span></a>
+    <a class="text-on-surface-variant flex items-center gap-3 px-4 py-2.5 hover:bg-surface-container-high rounded-xl hover:text-primary transition-colors" href="14-teacher-students.html"><span class="material-symbols-outlined">groups</span><span class="text-label-caps font-label-caps">Students</span></a>
+    <a class="text-on-surface-variant flex items-center gap-3 px-4 py-2.5 hover:bg-surface-container-high rounded-xl hover:text-primary transition-colors" href="18-teacher-assignments.html"><span class="material-symbols-outlined">assignment</span><span class="text-label-caps font-label-caps">Assignments</span></a>
+    <a class="text-on-surface-variant flex items-center gap-3 px-4 py-2.5 hover:bg-surface-container-high rounded-xl hover:text-primary transition-colors" href="19-teacher-reports.html"><span class="material-symbols-outlined">monitoring</span><span class="text-label-caps font-label-caps">Reports</span></a>
+
+    <p class="text-label-caps font-label-caps text-on-surface-variant/60 px-4 pb-1 pt-4">ENGAGE</p>
+    <a class="text-on-surface-variant flex items-center gap-3 px-4 py-2.5 hover:bg-surface-container-high rounded-xl hover:text-primary transition-colors" href="15-teacher-messages.html"><span class="material-symbols-outlined">forum</span><span class="text-label-caps font-label-caps">Messages</span><span class="ml-auto text-[10px] bg-error text-on-error px-1.5 py-0.5 rounded-full font-bold">3</span></a>
+    <a class="text-on-surface-variant flex items-center gap-3 px-4 py-2.5 hover:bg-surface-container-high rounded-xl hover:text-primary transition-colors" href="16-teacher-leaderboard.html"><span class="material-symbols-outlined">trophy</span><span class="text-label-caps font-label-caps">Leaderboard</span></a>
+    <a class="text-on-surface-variant flex items-center gap-3 px-4 py-2.5 hover:bg-surface-container-high rounded-xl hover:text-primary transition-colors" href="17-teacher-challenges.html"><span class="material-symbols-outlined">exercise</span><span class="text-label-caps font-label-caps">Challenges</span></a>
+
+    <p class="text-label-caps font-label-caps text-on-surface-variant/60 px-4 pb-1 pt-4">TOOLS</p>
+    <a class="text-on-surface-variant flex items-center gap-3 px-4 py-2.5 hover:bg-surface-container-high rounded-xl hover:text-primary transition-colors" href="02-teacher-add-notes.html"><span class="material-symbols-outlined">edit_note</span><span class="text-label-caps font-label-caps">Notes</span></a>
+    <a class="text-on-surface-variant flex items-center gap-3 px-4 py-2.5 hover:bg-surface-container-high rounded-xl hover:text-primary transition-colors" href="24-teacher-add-items.html"><span class="material-symbols-outlined">library_add</span><span class="text-label-caps font-label-caps">Add Items</span></a>
+  </div>
+
+  <!-- Switch to learner view -->
+  <a href="03-learner-dashboard.html" class="flex items-center gap-2 px-4 py-2 mb-2 text-label-caps font-label-caps text-on-surface-variant hover:text-primary transition-colors">
+    <span class="material-symbols-outlined text-[18px]">sync_alt</span> Switch to Learner view
+  </a>
+  <div class="flex items-center gap-3 px-4 py-3 bg-surface-container-lowest/50 rounded-xl border border-outline-variant/30" data-ll-profile>
+    <div class="w-8 h-8 rounded-full bg-tertiary-container flex items-center justify-center text-on-primary text-label-caps font-bold" data-ll-avatar>N</div>
+    <div class="flex flex-col">
+      <span class="text-body-sm font-body-sm font-semibold text-on-surface" data-ll-name>Nancy Okafor</span>
+      <span class="text-[10px] uppercase tracking-wider text-on-surface-variant font-medium" data-ll-sub>Teacher · English</span>
+    </div>
+  </div>
+</nav>

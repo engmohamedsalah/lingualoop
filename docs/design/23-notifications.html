@@ -188,6 +188,36 @@ body{background-color:#fff8f6;background-image:radial-gradient(circle at 15% 50%
       </div>
     </div>
 
+    <!-- From teacher: new lesson (unread) -->
+    <div class="notif-row glass-card rounded-xl p-4 flex items-start gap-4 border-l-4 border-l-tertiary bento-hover" data-type="teacher" data-unread="true">
+      <div class="shrink-0 w-11 h-11 rounded-full bg-tertiary flex items-center justify-center text-on-primary">
+        <span class="material-symbols-outlined" data-weight="fill">auto_stories</span>
+      </div>
+      <div class="flex-1 min-w-0">
+        <div class="flex items-start justify-between gap-2">
+          <h3 class="font-bold text-on-surface flex items-center gap-2">Nancy added a lesson <span class="unread-dot w-2 h-2 rounded-full bg-primary inline-block shrink-0"></span></h3>
+          <span class="text-label-caps text-on-surface-variant/70 shrink-0">1h ago</span>
+        </div>
+        <p class="text-body-sm text-on-surface-variant mt-0.5">"The Cashless Future" — B1 · 12 items · includes a quiz.</p>
+        <a href="21-lesson-detail.html" class="inline-flex items-center gap-1 mt-3 px-4 py-2 rounded-xl bg-primary text-on-primary text-label-caps font-label-caps shadow-[0_4px_0_0_#832600] active:translate-y-[4px] active:shadow-none transition-all">Open lesson</a>
+      </div>
+    </div>
+
+    <!-- From teacher: test assigned (unread) -->
+    <div class="notif-row glass-card rounded-xl p-4 flex items-start gap-4 border-l-4 border-l-tertiary bento-hover" data-type="teacher" data-unread="true">
+      <div class="shrink-0 w-11 h-11 rounded-full bg-tertiary-container flex items-center justify-center text-on-tertiary-container">
+        <span class="material-symbols-outlined" data-weight="fill">fact_check</span>
+      </div>
+      <div class="flex-1 min-w-0">
+        <div class="flex items-start justify-between gap-2">
+          <h3 class="font-bold text-on-surface flex items-center gap-2">Nancy assigned a test <span class="unread-dot w-2 h-2 rounded-full bg-primary inline-block shrink-0"></span></h3>
+          <span class="text-label-caps text-on-surface-variant/70 shrink-0">3h ago</span>
+        </div>
+        <p class="text-body-sm text-on-surface-variant mt-0.5">"Vocabulary Quiz — The Cashless Future" · 12 questions · due Friday.</p>
+        <a href="27-student-test.html" class="inline-flex items-center gap-1 mt-3 px-4 py-2 rounded-xl bg-primary text-on-primary text-label-caps font-label-caps shadow-[0_4px_0_0_#832600] active:translate-y-[4px] active:shadow-none transition-all">Take the test</a>
+      </div>
+    </div>
+
     <!-- AI suggestion (unread) -->
     <div class="notif-row glass-card rounded-xl p-4 flex items-start gap-4 border-l-4 border-l-skill-speaking bento-hover" data-type="ai" data-unread="true">
       <div class="shrink-0 w-11 h-11 rounded-full bg-skill-speaking/15 flex items-center justify-center">

@@ -103,6 +103,9 @@ body{background-color:#fff8f6;background-image:radial-gradient(circle at 15% 50%
     <p class="text-label-caps font-label-caps text-on-surface-variant/60 px-4 pb-1 pt-4">TOOLS</p>
     <a class="text-on-surface-variant flex items-center gap-3 px-4 py-2.5 hover:bg-surface-container-high rounded-xl hover:text-primary transition-colors" href="02-teacher-add-notes.html"><span class="material-symbols-outlined">edit_note</span><span class="text-label-caps font-label-caps">Notes</span></a>
     <a class="bg-primary-container text-on-primary-container rounded-xl flex items-center gap-3 px-4 py-2.5 shadow-sm border border-primary-container/50 scale-[0.98]" href="24-teacher-add-items.html"><span class="material-symbols-outlined" data-weight="fill">library_add</span><span class="text-label-caps font-label-caps">Add Items</span></a>
+    <a class="text-on-surface-variant flex items-center gap-3 px-4 py-2.5 hover:bg-surface-container-high rounded-xl hover:text-primary transition-colors" href="25-teacher-lesson-builder.html"><span class="material-symbols-outlined">auto_stories</span><span class="text-label-caps font-label-caps">Lessons</span></a>
+    <a class="text-on-surface-variant flex items-center gap-3 px-4 py-2.5 hover:bg-surface-container-high rounded-xl hover:text-primary transition-colors" href="26-teacher-test-builder.html"><span class="material-symbols-outlined">fact_check</span><span class="text-label-caps font-label-caps">Tests</span></a>
+    <a class="text-on-surface-variant flex items-center gap-3 px-4 py-2.5 hover:bg-surface-container-high rounded-xl hover:text-primary transition-colors" href="28-teacher-level-schemes.html"><span class="material-symbols-outlined">stairs</span><span class="text-label-caps font-label-caps">Levels</span></a>
   </div>
 
   <!-- Switch to learner view -->
@@ -190,40 +193,33 @@ body{background-color:#fff8f6;background-image:radial-gradient(circle at 15% 50%
         <button data-aspect="Preposition" data-color="#00677e" class="aspect-chip flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-outline-variant text-body-sm font-semibold text-on-surface-variant transition-all"><span class="aspect-dot w-2.5 h-2.5 rounded-full" style="background:#00677e"></span>Preposition</button>
         <button data-aspect="Collocation" data-color="#F77F00" class="aspect-chip flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-outline-variant text-body-sm font-semibold text-on-surface-variant transition-all"><span class="aspect-dot w-2.5 h-2.5 rounded-full" style="background:#F77F00"></span>Collocation</button>
         <button data-aspect="Phrasal verb" data-color="#B5179E" class="aspect-chip flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-outline-variant text-body-sm font-semibold text-on-surface-variant transition-all"><span class="aspect-dot w-2.5 h-2.5 rounded-full" style="background:#B5179E"></span>Phrasal verb</button>
-        <button data-aspect="Pronunciation" data-color="#4CC9F0" class="aspect-chip flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-outline-variant text-body-sm font-semibold text-on-surface-variant transition-all"><span class="aspect-dot w-2.5 h-2.5 rounded-full" style="background:#4CC9F0"></span>Pronunciation</button>
+        <button data-aspect="Pronunciation" data-color="#0a9bc2" class="aspect-chip flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-outline-variant text-body-sm font-semibold text-on-surface-variant transition-all"><span class="aspect-dot w-2.5 h-2.5 rounded-full" style="background:#0a9bc2"></span>Pronunciation</button>
+        <button data-aspect="Listening" data-color="#4CC9F0" class="aspect-chip flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-outline-variant text-body-sm font-semibold text-on-surface-variant transition-all"><span class="aspect-dot w-2.5 h-2.5 rounded-full" style="background:#4CC9F0"></span>Listening</button>
         <button data-aspect="Idiom" data-color="#8429c8" class="aspect-chip flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-outline-variant text-body-sm font-semibold text-on-surface-variant transition-all"><span class="aspect-dot w-2.5 h-2.5 rounded-full" style="background:#8429c8"></span>Idiom</button>
         <button data-aspect="Function" data-color="#00a7cb" class="aspect-chip flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-outline-variant text-body-sm font-semibold text-on-surface-variant transition-all"><span class="aspect-dot w-2.5 h-2.5 rounded-full" style="background:#00a7cb"></span>Function</button>
       </div>
     </div>
 
-    <!-- Inputs -->
-    <div class="flex flex-col gap-3">
-      <div>
-        <label class="text-label-caps font-label-caps text-on-surface-variant mb-1 block">ITEM / WORD / STRUCTURE</label>
-        <input id="itemInput" type="text" placeholder="e.g. phase out" class="w-full rounded-xl border-outline-variant bg-surface-container-lowest/60 text-body-md focus:border-primary focus:ring-primary"/>
-      </div>
-      <div class="grid md:grid-cols-2 gap-3">
-        <div>
-          <label class="text-label-caps font-label-caps text-on-surface-variant mb-1 block">MEANING / NOTE <span class="opacity-60">(optional)</span></label>
-          <input id="meaningInput" type="text" placeholder="short definition or note" class="w-full rounded-xl border-outline-variant bg-surface-container-lowest/60 text-body-md focus:border-primary focus:ring-primary"/>
-        </div>
-        <div>
-          <label class="text-label-caps font-label-caps text-on-surface-variant mb-1 block">EXAMPLE SENTENCE <span class="opacity-60">(optional)</span></label>
-          <input id="exampleInput" type="text" placeholder="show it in context" class="w-full rounded-xl border-outline-variant bg-surface-container-lowest/60 text-body-md focus:border-primary focus:ring-primary"/>
-        </div>
-      </div>
-    </div>
+    <!-- Type-specific form — rendered fresh for each aspect -->
+    <div id="typeFields" class="flex flex-col gap-3"></div>
+    <p id="fieldHint" class="text-label-caps font-label-caps text-on-surface-variant/70">Pick an aspect above — the form changes to match it.</p>
 
-    <!-- CEFR + Skill -->
+    <!-- Level (scheme-aware) + Skill -->
     <div class="grid md:grid-cols-2 gap-4">
       <div>
-        <p class="text-label-caps font-label-caps text-on-surface-variant mb-2">CEFR LEVEL</p>
-        <div id="cefrChips" class="flex flex-wrap gap-2">
-          <button data-cefr="A2" class="cefr-chip px-3 py-1.5 rounded-full border border-outline-variant text-body-sm font-semibold text-on-surface-variant transition-colors">A2</button>
-          <button data-cefr="B1" class="cefr-chip is-active px-3 py-1.5 rounded-full border border-primary bg-primary text-on-primary text-body-sm font-semibold transition-colors">B1</button>
-          <button data-cefr="B2" class="cefr-chip px-3 py-1.5 rounded-full border border-outline-variant text-body-sm font-semibold text-on-surface-variant transition-colors">B2</button>
-          <button data-cefr="C1" class="cefr-chip px-3 py-1.5 rounded-full border border-outline-variant text-body-sm font-semibold text-on-surface-variant transition-colors">C1</button>
+        <div class="flex items-center justify-between mb-2 gap-2">
+          <p class="text-label-caps font-label-caps text-on-surface-variant">LEVEL</p>
+          <div class="flex items-center gap-1">
+            <select id="schemeSelect" class="rounded-lg border-outline-variant bg-surface-container-lowest/60 text-body-sm focus:border-primary focus:ring-primary py-1">
+              <option value="cefr">CEFR · A1–C2</option>
+              <option value="simple">Simple · Beginner–Fluent</option>
+              <option value="abc">Working · A / B / C</option>
+              <option value="custom">My Academy · 5 levels</option>
+            </select>
+            <a href="28-teacher-level-schemes.html" title="Manage level schemes" class="text-on-surface-variant hover:text-primary transition-colors"><span class="material-symbols-outlined text-[18px]">tune</span></a>
+          </div>
         </div>
+        <div id="levelChips" class="flex flex-wrap gap-2"></div>
       </div>
       <div>
         <p class="text-label-caps font-label-caps text-on-surface-variant mb-2">TRAINS SKILL</p>
@@ -244,8 +240,9 @@ body{background-color:#fff8f6;background-image:radial-gradient(circle at 15% 50%
           <option>The Cashless Future</option>
           <option>Travel &amp; Transport</option>
           <option>Work &amp; Careers</option>
-          <option value="__new">+ New lesson</option>
+          <option value="__new">+ New lesson…</option>
         </select>
+        <p class="text-label-caps font-label-caps text-on-surface-variant/70 mt-1.5 flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">info</span>New lessons open the <a href="25-teacher-lesson-builder.html" class="text-primary hover:underline">Lesson Builder</a>.</p>
       </div>
       <button id="addItemBtn" class="flex items-center gap-2 bg-primary text-on-primary font-semibold px-5 py-2.5 rounded-xl shadow-[0_4px_0_0_#832600] active:translate-y-[4px] active:shadow-none transition-all">
         <span class="material-symbols-outlined text-[20px]">add</span>Add item
@@ -308,8 +305,85 @@ body{background-color:#fff8f6;background-image:radial-gradient(circle at 15% 50%
 <script>
 (function(){
   // ---- state ----
-  var selectedAspect = { name:"Phrasal verb", color:"#B5179E" };
-  var selectedCefr = "B1";
+  var SCHEMES = {
+    cefr:   { label:"CEFR",    levels:["A1","A2","B1","B2","C1","C2"] },
+    simple: { label:"Simple",  levels:["Beginner","Elementary","Intermediate","Advanced","Fluent"] },
+    abc:    { label:"Working", levels:["A","B","C"] },
+    custom: { label:"Academy", levels:["Novice","Developing","Proficient","Advanced","Fluent"] }
+  };
+  var TYPE_FIELDS = {
+    "Vocabulary":   [
+      { id:"f1", label:"WORD / PHRASE", req:true,  type:"input", ph:"e.g. cashless" },
+      { id:"f2", label:"MEANING",        type:"input", ph:"short definition" },
+      { id:"f3", label:"EXAMPLE SENTENCE", type:"input", ph:"show it in context" },
+      { id:"f4", label:"PRONUNCIATION",  type:"input", ph:"e.g. /ˈkæʃləs/" },
+      { id:"f5", label:"PART OF SPEECH", type:"select", options:["noun","verb","adjective","adverb","phrase"] }
+    ],
+    "Grammar":      [
+      { id:"f1", label:"STRUCTURE / RULE", req:true, type:"input", ph:"e.g. Present perfect for recent change" },
+      { id:"f2", label:"HOW TO USE",       type:"textarea", ph:"when do we use it? e.g. for a past action that connects to now" },
+      { id:"f3", label:"EXAMPLE SENTENCE", type:"input", ph:"show it in context" },
+      { id:"f4", label:"COMMON MISTAKE",   type:"input", ph:"what to avoid" }
+    ],
+    "Preposition":  [
+      { id:"f1", label:"PHRASE", req:true, type:"input", ph:"e.g. rely" },
+      { id:"f2", label:"PREPOSITION", req:true, type:"select", options:["ON","IN","AT","FOR","WITH","TO","OF","FROM","ABOUT"] },
+      { id:"f3", label:"MEANING",        type:"input", ph:"short definition" },
+      { id:"f4", label:"EXAMPLE SENTENCE", type:"input", ph:"show it in context" }
+    ],
+    "Collocation":  [
+      { id:"f1", label:"COLLOCATION", req:true, type:"input", ph:"e.g. make a payment" },
+      { id:"f2", label:"MEANING",       type:"input", ph:"short definition" },
+      { id:"f3", label:"EXAMPLE SENTENCE", type:"input", ph:"show it in context" },
+      { id:"f4", label:"REGISTER",      type:"select", options:["formal","informal","neutral"] }
+    ],
+    "Phrasal verb": [
+      { id:"f1", label:"VERB", req:true, type:"input", ph:"e.g. phase" },
+      { id:"f2", label:"PARTICLE", req:true, type:"select", options:["up","out","off","in","on","away","down","over","through"] },
+      { id:"f3", label:"MEANING",        type:"input", ph:"short definition" },
+      { id:"f4", label:"EXAMPLE SENTENCE", type:"input", ph:"show it in context" },
+      { id:"f5", label:"SEPARABLE?",     type:"select", options:["Yes","No"] }
+    ],
+    "Pronunciation":[
+      { id:"f1", label:"WORD / SOUND", req:true, type:"input", ph:"e.g. transaction" },
+      { id:"f2", label:"IPA / STRESS",  type:"input", ph:"e.g. /trænˈzækʃən/" },
+      { id:"f3", label:"EXAMPLE SENTENCE", type:"input", ph:"show it in context" },
+      { id:"f4", label:"AUDIO",         type:"audio", ph:"paste an audio link" }
+    ],
+    "Idiom":        [
+      { id:"f1", label:"IDIOM", req:true, type:"input", ph:"e.g. cash cow" },
+      { id:"f2", label:"MEANING",        type:"input", ph:"short definition" },
+      { id:"f3", label:"EXAMPLE SENTENCE", type:"input", ph:"show it in context" },
+      { id:"f4", label:"ORIGIN / NOTE",  type:"textarea", ph:"where it comes from" }
+    ],
+    "Function":     [
+      { id:"f1", label:"FUNCTION PHRASE", req:true, type:"input", ph:"e.g. I'd like to point out that…" },
+      { id:"f2", label:"WHEN TO USE",     type:"textarea", ph:"in what situation" },
+      { id:"f3", label:"EXAMPLE SENTENCE", type:"input", ph:"show it in context" },
+      { id:"f4", label:"REGISTER",        type:"select", options:["formal","informal","neutral"] }
+    ],
+    "Listening":    [
+      { id:"f1", label:"AUDIO / VIDEO TITLE", req:true, type:"input", ph:"e.g. Cashless payments — BBC 6-min clip" },
+      { id:"f2", label:"AUDIO / VIDEO LINK",  req:true, type:"input", ph:"YouTube, MP3 or file link" },
+      { id:"f3", label:"TRANSCRIPT",          type:"textarea", ph:"paste the transcript (students reveal it after listening)" },
+      { id:"f4", label:"COMPREHENSION QUESTION", req:true, type:"input", ph:"e.g. What does 'cashless' mean?" },
+      { id:"f5", label:"ANSWER",              type:"input", ph:"expected answer" }
+    ]
+  };
+  var FIELD_HINTS = {
+    "Vocabulary": "Vocabulary form: word · meaning · example · pronunciation · part of speech.",
+    "Grammar": "Grammar form: structure · usage note · example · common mistake.",
+    "Preposition": "Preposition form: phrase + the preposition itself, as a dropdown.",
+    "Collocation": "Collocation form: collocation · meaning · example · register.",
+    "Phrasal verb": "Phrasal-verb form: verb + particle dropdown + separability.",
+    "Pronunciation": "Pronunciation form: word · IPA/stress · example · audio clip.",
+    "Idiom": "Idiom form: idiom · meaning · example · origin.",
+    "Function": "Function form: phrase · when to use · example · register.",
+    "Listening": "Listening form: clip + transcript + comprehension question with answer."
+  };
+  var selectedAspect = { name:"Vocabulary", color:"#4361EE" };
+  var selectedLevel = "B1";
+  var selectedScheme = "cefr";
   var selectedSkill = { name:"Writing", color:"#FB8B24" };
   var mode = "several";
 
@@ -406,21 +480,99 @@ body{background-color:#fff8f6;background-image:radial-gradient(circle at 15% 50%
     var c = btn.dataset.color;
     btn.style.color=c; btn.style.borderColor=c; btn.style.background=c+"1a";
     selectedAspect = { name: btn.dataset.aspect, color:c };
+    renderTypeFields();
   }
   document.querySelectorAll('#aspectChips .aspect-chip').forEach(function(b){
     b.addEventListener('click', function(){ activateAspect(b); });
   });
 
-  document.querySelectorAll('#cefrChips .cefr-chip').forEach(function(b){
-    b.addEventListener('click', function(){
-      document.querySelectorAll('#cefrChips .cefr-chip').forEach(function(x){
-        x.classList.remove('is-active','bg-primary','text-on-primary','border-primary');
-        x.classList.add('border-outline-variant','text-on-surface-variant');
+  // ---- type-specific form renderer (each aspect gets its own controls) ----
+  function fieldEl(f){
+    var wrap = document.createElement('div');
+    var label = document.createElement('label');
+    label.className = "text-label-caps font-label-caps text-on-surface-variant mb-1 block";
+    label.innerHTML = f.label + (f.req ? '' : ' <span class="opacity-60">(optional)</span>');
+    wrap.appendChild(label);
+    if(f.type === "select"){
+      var sel = document.createElement('select');
+      sel.id = "item-" + f.id;
+      sel.className = "w-full rounded-xl border-outline-variant bg-surface-container-lowest/60 text-body-md focus:border-primary focus:ring-primary";
+      f.options.forEach(function(o){
+        var op = document.createElement('option');
+        op.textContent = o;
+        sel.appendChild(op);
       });
-      b.classList.add('is-active','bg-primary','text-on-primary','border-primary');
-      b.classList.remove('border-outline-variant','text-on-surface-variant');
-      selectedCefr = b.dataset.cefr;
+      wrap.appendChild(sel);
+    } else if(f.type === "textarea"){
+      var ta = document.createElement('textarea');
+      ta.id = "item-" + f.id;
+      ta.rows = 2;
+      ta.placeholder = f.ph || "";
+      ta.className = "w-full rounded-xl border-outline-variant bg-surface-container-lowest/60 text-body-md focus:border-primary focus:ring-primary";
+      wrap.appendChild(ta);
+    } else if(f.type === "audio"){
+      var row = document.createElement('div');
+      row.className = "flex gap-2";
+      var inp = document.createElement('input');
+      inp.id = "item-" + f.id;
+      inp.type = "text";
+      inp.placeholder = f.ph || "";
+      inp.className = "flex-1 rounded-xl border-outline-variant bg-surface-container-lowest/60 text-body-md focus:border-primary focus:ring-primary";
+      var btn = document.createElement('button');
+      btn.type = "button";
+      btn.title = "Preview audio";
+      btn.className = "shrink-0 px-3 rounded-xl bg-surface-container-high text-on-surface-variant hover:text-primary transition-colors flex items-center gap-1";
+      btn.innerHTML = '<span class="material-symbols-outlined text-[18px]">play_circle</span><span class="text-label-caps font-label-caps hidden sm:inline">Preview</span>';
+      row.appendChild(inp); row.appendChild(btn);
+      wrap.appendChild(row);
+    } else {
+      var input = document.createElement('input');
+      input.id = "item-" + f.id;
+      input.type = "text";
+      input.placeholder = f.ph || "";
+      input.className = "w-full rounded-xl border-outline-variant bg-surface-container-lowest/60 text-body-md focus:border-primary focus:ring-primary";
+      wrap.appendChild(input);
+    }
+    return wrap;
+  }
+
+  function renderTypeFields(){
+    var container = document.getElementById('typeFields');
+    container.innerHTML = "";
+    TYPE_FIELDS[selectedAspect.name].forEach(function(f){
+      container.appendChild(fieldEl(f));
     });
+    document.getElementById('fieldHint').textContent = FIELD_HINTS[selectedAspect.name];
+  }
+
+  // ---- level chips (scheme-aware) ----
+  function renderLevelChips(){
+    var wrap = document.getElementById('levelChips');
+    wrap.innerHTML = "";
+    SCHEMES[selectedScheme].levels.forEach(function(lvl){
+      var b = document.createElement('button');
+      b.type = "button";
+      b.dataset.lvl = lvl;
+      b.className = "lvl-chip px-3 py-1.5 rounded-full border text-body-sm font-semibold transition-colors " +
+        (lvl === selectedLevel ? "border-primary bg-primary text-on-primary" : "border-outline-variant text-on-surface-variant");
+      b.textContent = lvl;
+      b.addEventListener('click', function(){
+        wrap.querySelectorAll('.lvl-chip').forEach(function(x){
+          x.classList.remove('border-primary','bg-primary','text-on-primary');
+          x.classList.add('border-outline-variant','text-on-surface-variant');
+        });
+        b.classList.add('border-primary','bg-primary','text-on-primary');
+        b.classList.remove('border-outline-variant','text-on-surface-variant');
+        selectedLevel = lvl;
+      });
+      wrap.appendChild(b);
+    });
+  }
+  document.getElementById('schemeSelect').addEventListener('change', function(){
+    selectedScheme = this.value;
+    var lv = SCHEMES[selectedScheme].levels;
+    selectedLevel = lv[Math.min(2, lv.length-1)];
+    renderLevelChips();
   });
 
   document.querySelectorAll('#skillChips .skill-chip').forEach(function(b){
@@ -450,6 +602,7 @@ body{background-color:#fff8f6;background-image:radial-gradient(circle at 15% 50%
       +   '<p class="text-body-md font-semibold text-on-surface truncate">'+escapeHtml(item.text)+'</p>'
       +   (item.meaning ? '<p class="text-body-sm text-on-surface-variant truncate">'+escapeHtml(item.meaning)+'</p>' : '')
       + '</div>'
+      + '<span class="text-[11px] font-bold px-2 py-0.5 rounded-full shrink-0" style="color:'+item.aspectColor+';background:'+item.aspectColor+'1a">'+escapeHtml(item.aspect)+'</span>'
       + '<span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-surface-container-high text-on-surface-variant shrink-0">'+escapeHtml(item.cefr)+'</span>'
       + '<span class="text-[11px] font-bold px-2 py-0.5 rounded-full shrink-0" style="color:'+item.skillColor+';background:'+item.skillColor+'1a">'+escapeHtml(item.skill)+'</span>'
       + '<button class="remove-btn material-symbols-outlined text-on-surface-variant hover:text-error transition-colors shrink-0" title="Remove">close</button>';
@@ -468,27 +621,46 @@ body{background-color:#fff8f6;background-image:radial-gradient(circle at 15% 50%
 
   // pre-populate
   [
-    { text:"phase out", meaning:"gradually stop using", color:"#B5179E", cefr:"B1", skill:"Speaking", skillColor:SKILL_COLORS.Speaking },
-    { text:"rely on", meaning:"depend on someone/something", color:"#00677e", cefr:"B1", skill:"Writing", skillColor:SKILL_COLORS.Writing },
-    { text:"cashless", meaning:"without physical money", color:"#4361EE", cefr:"B1", skill:"Reading", skillColor:SKILL_COLORS.Reading },
-    { text:"Present perfect for recent change", meaning:"e.g. 'Shops have gone cashless.'", color:"#FB8B24", cefr:"B1", skill:"Writing", skillColor:SKILL_COLORS.Writing }
+    { text:"phase out", meaning:"gradually stop using", color:"#B5179E", cefr:"B1", skill:"Speaking", skillColor:SKILL_COLORS.Speaking, aspect:"Phrasal verb", aspectColor:"#B5179E" },
+    { text:"rely on", meaning:"depend on someone/something", color:"#00677e", cefr:"B1", skill:"Writing", skillColor:SKILL_COLORS.Writing, aspect:"Preposition", aspectColor:"#00677e" },
+    { text:"cashless", meaning:"without physical money", color:"#4361EE", cefr:"B1", skill:"Reading", skillColor:SKILL_COLORS.Reading, aspect:"Vocabulary", aspectColor:"#4361EE" },
+    { text:"Present perfect for recent change", meaning:"e.g. 'Shops have gone cashless.'", color:"#FB8B24", cefr:"B1", skill:"Writing", skillColor:SKILL_COLORS.Writing, aspect:"Grammar", aspectColor:"#FB8B24" }
   ].forEach(addBasketRow);
 
-  // add item
+  // add item (collects the current aspect's fields)
   document.getElementById('addItemBtn').addEventListener('click', function(){
-    var input = document.getElementById('itemInput');
-    var text = input.value.trim();
-    if(!text){ input.focus(); input.classList.add('border-error','ring-error'); setTimeout(function(){ input.classList.remove('border-error','ring-error'); },1200); return; }
-    addBasketRow({
-      text: text,
-      meaning: document.getElementById('meaningInput').value.trim(),
-      color: selectedAspect.color,
-      cefr: selectedCefr,
-      skill: selectedSkill.name,
-      skillColor: selectedSkill.color
+    var fields = TYPE_FIELDS[selectedAspect.name];
+    var f1 = document.getElementById('item-f1');
+    var text = f1 ? f1.value.trim() : "";
+    if(!text){
+      if(f1){ f1.focus(); f1.classList.add('border-error','ring-error'); setTimeout(function(){ f1.classList.remove('border-error','ring-error'); },1200); }
+      return;
+    }
+    var vals = {};
+    fields.forEach(function(f){
+      var el = document.getElementById('item-' + f.id);
+      if(el) vals[f.id] = el.value.trim();
     });
-    input.value=""; document.getElementById('meaningInput').value=""; document.getElementById('exampleInput').value="";
-    input.focus();
+    var aspectName = selectedAspect.name;
+    var display = text;
+    if((aspectName === "Phrasal verb" || aspectName === "Preposition") && vals.f2) display = text + " " + vals.f2;
+    var extra = [vals.f2, vals.f3, vals.f4, vals.f5];
+    if(aspectName === "Phrasal verb" || aspectName === "Preposition") extra.shift();
+    var sub = extra.filter(Boolean).slice(0,2).join(" · ");
+    addBasketRow({
+      text: display,
+      meaning: sub,
+      color: selectedAspect.color,
+      cefr: selectedLevel,
+      skill: selectedSkill.name,
+      skillColor: selectedSkill.color,
+      aspect: aspectName,
+      aspectColor: selectedAspect.color
+    });
+    var container = document.getElementById('typeFields');
+    container.querySelectorAll('input[type="text"], textarea').forEach(function(el){ el.value = ""; });
+    container.querySelectorAll('select').forEach(function(sel){ sel.selectedIndex = 0; });
+    if(f1) f1.focus();
     updateSummary();
   });
 
@@ -511,6 +683,14 @@ body{background-color:#fff8f6;background-image:radial-gradient(circle at 15% 50%
   // init
   updateRecipientLabel();
   updateSummary();
+  renderTypeFields();
+  renderLevelChips();
+
+  // "+ New lesson" → Lesson Builder (25)
+  var lessonSelect = document.getElementById('lessonSelect');
+  if(lessonSelect) lessonSelect.addEventListener('change', function(){
+    if(lessonSelect.value === '__new') location.href = "25-teacher-lesson-builder.html";
+  });
 })();
 </script>
 <script src="lingualoop.js"></script>

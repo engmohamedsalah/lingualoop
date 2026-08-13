@@ -1,0 +1,580 @@
+# LinguaLoop — Concrete Build Plan
+
+> Working name: **LinguaLoop** (change freely). A personal English-learning companion that turns a learner's own lessons — notes plus the resources their teacher shares — into a personalized, trackable, four-skill training program, with progress measured against international test scales (CEFR / IELTS / TOEFL). Sold as a product; built API-first so one core powers web, a Microsoft Teams tab, and mobile.
+
+---
+
+## 1. Product vision & strategy
+
+**The core loop (the whole product in one sentence):**
+`Capture a lesson → structure it into a tagged study plan → train across L/R/W/S → test against exam scales → see progress → repeat.`
+
+**The differentiator.** Generic apps (Duolingo, Babbel) teach a fixed curriculum. LinguaLoop trains the learner on *their own* lessons — the notes they took and the videos/quizzes/articles their teacher shared. That personalization plus exam-aligned progress tracking is the moat. No existing open-source project does this combination as a sellable multi-surface product.
+
+**Target users.**
+- *Primary:* adult English learners working with a tutor/teacher who shares resources (the original use case).
+- *Secondary:* teachers who want their class to keep practicing between sessions; small language schools.
+
+**Business model.** B2C subscription (learner) + B2B seats (teacher/school). Free tier (capture + plan + limited practice), paid tier (unlimited AI practice, mock exams, all skills), school tier (multi-seat, teacher dashboard, SSO).
+
+**Build strategy (decided).** Hybrid:
+- **Build from scratch:** the API-first core, data model, auth/multi-tenancy, billing, and the surface wrappers. This is the IP.
+- **Reuse (MIT — safe to sell):** lift proven engines from **OpenLingo** (SM-2 spaced repetition, article→CEFR import, TTS/STT wiring, exercise types) and borrow **OpenTutor**'s "upload material → notes/quizzes/flashcards" pattern.
+- **Study, never fork:** **LearnHouse** (AGPL-3.0 — copyleft over the network, enterprise features paid) for how it structures orgs/courses/payments, but write your own.
+- **No repo needed:** assessment = rubric-prompted LLM grading.
+
+---
+
+## 2. Architecture overview
+
+```
+                 ┌──────────────────────── CORE SERVICE (the brain) ────────────────────────┐
+                 │  REST/JSON API  ·  Postgres  ·  Auth  ·  AI orchestration  ·  Job queue   │
+                 │                                                                           │
+                 │  Modules:  Ingestion · Planner · Practice · SRS · Assessment · Progress   │
+                 └───────────────┬───────────────────┬───────────────────┬──────────────────┘
+                                 │                    │                   │
+                    ┌────────────┴───┐     ┌──────────┴────────┐   ┌──────┴───────────┐
+                    │  Web app (PWA) │     │ Microsoft Teams   │   │  Mobile (Expo)   │
+                    │  Next.js       │     │ tab = same web app│   │  React Native    │
+                    └────────────────┘     └───────────────────┘   └──────────────────┘
+                                 │                    │                   │
+                                 └──────── all call the SAME core API ────┘
+
+   External services the core talks to:
+   ── LLM (Claude API): parse notes, generate exercises, grade writing/speaking, estimate level
+   ── Speech: STT (Whisper/Deepgram) + TTS (Azure Speech) + pronunciation scoring (Azure)
+   ── Storage (S3 / Azure Blob): uploaded notes, audio recordings
+   ── Billing (Stripe)
+```
+
+The Teams tab and the website are literally the same web app with a different wrapper, so that surface is mostly free once the core exists.
+
+**Monorepo layout:**
+
+```
+lingualoop/
+├─ apps/
+│  ├─ core-api/        # backend (NestJS) — the brain
+│  ├─ web/             # Next.js web app (also served as the Teams tab)
+│  ├─ teams/           # Teams app manifest + M365 Agents Toolkit config (thin)
+│  └─ mobile/          # Expo / React Native (phase 6)
+├─ packages/
+│  ├─ types/           # shared TypeScript types (API contracts) — used everywhere
+│  ├─ ui/              # shared UI components & design tokens
+│  ├─ srs/             # spaced-repetition engine (adapted from OpenLingo, MIT)
+│  └─ llm/             # prompt templates + AI job wrappers
+└─ infra/              # Docker, CI/CD, IaC
+```
+
+---
+
+## 3. Tech stack (with rationale)
+
+| Layer | Choice | Why |
+|---|---|---|
+| Language | **TypeScript** everywhere | Share types across API, web, mobile via `packages/types` |
+| Backend | **NestJS** + Fastify | Structured, modular, scales to a product; clean module boundaries match the domain |
+| Database | **PostgreSQL** + **Prisma** | Relational fits progress/assessment data; Prisma gives typed queries |
+| Queue/jobs | **BullMQ** + Redis | AI calls (parse, grade) run async so the UI never blocks |
+| Auth | **Clerk** or **Auth0** + **Microsoft Entra** | Provider handles the hard parts; Entra is required for Teams SSO |
+| LLM | **Claude API** (Opus for grading/parsing, Haiku/Sonnet for generation & chat) | Quality where it matters, cheap where it doesn't (see §6) |
+| STT | **Whisper** (OpenAI) or **Deepgram** | Speaking transcription |
+| TTS | **Azure Speech** | Listening audio; fits the Microsoft ecosystem you're already in |
+| Pronunciation | **Azure Pronunciation Assessment** | Phoneme-level scoring out of the box — don't build this |
+| Storage | **S3-compatible** or **Azure Blob** | Notes uploads + audio recordings, served via signed URLs |
+| Web | **Next.js (App Router)** + **PWA** | One codebase = website + installable mobile-like app + Teams tab |
+| Mobile | **Expo / React Native** | Reuses TS + API; native shell later |
+| Teams | **Microsoft 365 Agents Toolkit** (formerly Teams Toolkit) | Current supported tooling; tab embeds the web app. *Avoid the deprecated TeamsFx SDK.* |
+| Billing | **Stripe** | Subscriptions + seats |
+| Monorepo | **Turborepo** + pnpm | Caching, shared packages |
+| Hosting | Docker → Fly.io / Render / Azure Container Apps | Portable; Azure if you lean Microsoft |
+
+---
+
+## 4. Data model
+
+Core entities (Prisma-style sketch; `*` = indexed, all tenant rows scoped by `orgId`):
+
+```
+Organization     id*, name, planTier, createdAt
+User             id*, orgId*, role[learner|teacher|admin], email, authId,
+                 nativeLanguage, targetExam[cefr|ielts|toefl|cambridge], createdAt
+ClassGroup       id*, orgId*, name, teacherId
+Membership       userId*, classGroupId*, role
+
+Session          id*, learnerId*, classGroupId?, title, date,
+                 source[manual|teams|upload], rawNotesText, createdAt
+Resource         id*, sessionId*, type[video|article|quiz|audio|doc],
+                 url, title, skills[], cefrHint, extractedText?
+
+LearningItem     id*, learnerId*, sessionId?, resourceId?,
+                 skill[listening|reading|writing|speaking|grammar|vocab],
+                 cefrLevel, topic, title, summary, status[new|learning|mastered], createdAt
+Exercise         id*, learningItemId?, skill, type, cefrLevel,
+                 promptJson, answerKeyJson, rubricJson, generatedBy[ai|curated], createdAt
+Attempt          id*, learnerId*, exerciseId*, responseJson, score, maxScore,
+                 feedbackJson, durationSec, createdAt
+SrsCard          id*, learnerId*, learningItemId*, ease, intervalDays, dueAt*, reps, lapses
+
+Assessment       id*, learnerId*, type[placement|checkpoint|mock], targetExam, createdAt, completedAt
+AssessmentResult id*, assessmentId*, skill, rawScore, cefrLevel, examBand, criteriaJson
+ProgressSnapshot id*, learnerId*, skill, cefrEstimate, examBandEstimate, capturedAt*
+
+MediaAsset       id*, learnerId*, kind[audioRecording|upload], storageUrl, mime, durationSec
+AiJobLog         id*, type, inputRef, model, tokensIn, tokensOut, costUsd, latencyMs, createdAt
+
+PreferenceProfile  id*, learnerId* (1:1),
+                   modeWeights { visual, reading, auditory, interactive },  // ~sum to 1.0
+                   vibe[playful|calm|focused], mascotEnabled, theme, soundEnabled, reducedMotion, updatedAt
+EngagementSignal   id*, learnerId*, mode, action[completed|skipped|rated], value, createdAt
+GamificationState  id*, learnerId* (1:1), xp, level, streakDays, freezeTokens, badges[]
+
+--- Teacher content (added after the instructor-enablement design pass) ---
+Lesson           id*, orgId*, authorId*, title, description, objective,
+                 cefrLevel, skills[], status[draft|published|archived], version*, createdAt
+LessonItem       id*, lessonId*, aspect, text, meaning, example, cefrLevel, skill, sortOrder
+LessonResource   id*, lessonId*, kind[link|upload], url, title, mime?, sortOrder
+Test             id*, orgId*, authorId*, title, instructions, cefrLevel,
+                 timeLimitMin, shuffle, status[draft|published|archived], version*, createdAt
+TestSection      id*, testId*, title, timeLimitMin?, sortOrder
+Question         id*, testId*|testSectionId?, type[mcq|gapFill|reading|writing|listening],
+                 prompt, passage?, skill, cefrLevel, points, sortOrder
+QuestionOption   id*, questionId*, text, isCorrect, sortOrder   (MCQ only; gap-fill stores answer in Question.answer)
+Question         answer?, rubric?                                (answerKey in JSON for non-MCQ)
+LessonAssignment id*, orgId*, lessonId*, scope[learner|class], learnerId?|classGroupId?,
+                 status[assigned|submitted], dueDate?, assignedAt
+TestAssignment   id*, orgId*, testId*, scope[learner|class], learnerId?|classGroupId?,
+                 dueDate?, attemptsAllowed, status, assignedAt
+TestAttempt      id*, learnerId*, testAssignmentId?, score, maxScore, perSkillJson,
+                 startedAt, completedAt
+CefrOverride     id*, learnerId*, skill, cefrLevel, source[teacher|assessment],
+                 setBy?, setAt, note?      // teacher-set overrides supersede ProgressSnapshot for display
+Notification     id*, learnerId*, kind[lesson_sent|test_assigned|level_updated|note|reminder|achievement],
+                 payloadJson, readAt, createdAt
+```
+
+Key relationships: a `Session` has many `Resource`s and produces many `LearningItem`s → each item spawns `Exercise`s and an `SrsCard` → attempts feed `ProgressSnapshot`s. `Assessment` produces per-skill `AssessmentResult`s that also update progress.
+
+**Teacher content is shared, learner copies are assigned.** A `Lesson`/`Test` is a single org-scoped, versioned template. `LessonAssignment`/`TestAssignment` fan it out to learners or classes (idempotent bulk sends); each learner's `LearningItem`s created from a shared lesson reference `lessonId`/`lessonAssignmentId` so teacher edits propagate to new copies without duplicating the source. `CefrOverride` records teacher-set levels (authoritative for display until reset) and never competes silently with assessment estimates.
+
+---
+
+## 5. Backend / API design
+
+Six core modules map 1:1 to the domain. REST endpoints (all under `/v1`, tenant-scoped, paginated where relevant):
+
+**Identity**
+- `GET /me`, `PATCH /me` (profile, native language, target exam)
+
+**Sessions & resources (capture)**
+- `POST /sessions` · `GET /sessions` · `GET /sessions/:id`
+- `POST /sessions/:id/resources` (attach a link/file; auto-detects type)
+
+**Ingestion (the magic step)**
+- `POST /ingest` `{ sessionId }` → runs `parse_notes` job → returns created `LearningItem`s
+
+**Planner**
+- `GET /plan/today` (today's recommended set, balanced across skills + SRS-due)
+- `GET /plan` · `GET /plan/next`
+
+**Practice**
+- `POST /exercises/generate` `{ learningItemId | skill, cefr, type }`
+- `GET /exercises/:id`
+- `POST /exercises/:id/attempts` `{ responseJson }` → grades → returns `feedbackJson`
+- `GET /srs/due` · `POST /srs/:cardId/review` `{ quality 0–5 }`
+
+**Assessment**
+- `POST /assessments/placement` → adaptive placement → CEFR per skill
+- `POST /assessments/mock` `{ targetExam }` → full timed mock
+- `POST /assessments/:id/submit` → per-skill bands + exam-scale estimate
+
+**Progress**
+- `GET /progress` (current CEFR/band per skill + streak) · `GET /progress/:skill?range=`
+
+**Media**
+- `POST /media` (upload audio for speaking) → returns signed URL + asset id
+
+**Org/admin/billing**
+- `POST /orgs` · `POST /classes` · `POST /memberships`
+- Teacher dashboard reads: `GET /classes/:id/learners`, `GET /learners/:id/progress`
+- `POST /webhooks/stripe`
+
+**AI orchestration layer** (`packages/llm`) sits between modules and the Claude API: it builds prompts, enforces JSON output, validates/retries, logs to `AiJobLog`, and routes to the right model (§6). Long jobs run via BullMQ so the API responds immediately and the client polls or uses websockets.
+
+---
+
+## 6. LLM design
+
+**The six AI jobs** (each = a versioned prompt template + a strict JSON schema):
+
+1. **`parse_notes`** — in: `{ rawNotes, resources[] }` → out: `{ items: [{ skill, cefrLevel, topic, title, summary }], suggestedExercises[] }`. Turns messy notes like *"He has written stories since he was a child"* into a tagged item: `{skill: grammar, cefr: B1, topic: "present perfect + since", ...}`.
+2. **`generate_exercise`** — in: `{ item, skill, cefr, type }` → out: `{ promptJson, answerKey, rubric }`. Types: gap-fill, multiple-choice, reading comprehension, writing prompt, listening Q-set, speaking prompt.
+3. **`grade_writing`** — in: `{ prompt, response, targetExam }` → out: `{ cefr, criteria: { task, coherence, lexical, grammar }, band, feedback, corrections[] }`. Uses the official IELTS/CEFR rubric in the system prompt.
+4. **`grade_speaking`** — in: `{ transcript, audioFeatures, prompt }` → out: `{ cefr, fluency, pronunciationNotes, grammar, band, feedback }`. Combine LLM grammar/fluency judgment with Azure's phoneme scores for pronunciation.
+5. **`estimate_level`** — in: `{ recentAttempts[] }` → out: `{ perSkill: { cefr, confidence } }`.
+6. **`conversation_tutor`** — streaming chat with tools (`add_vocab`, `correct_message`, `generate_exercise`) for live speaking/writing practice.
+
+**Prompt patterns.**
+- System prompt sets role + rubric + **"respond ONLY with valid JSON, no markdown"**; parse defensively and retry once on malformed output.
+- **Low temperature** for grading/parsing (consistency); higher for content generation and chat.
+- **Cache** static parts (rubrics, level descriptors) and reuse; only the variable part changes per call.
+- Keep a **versioned prompt registry** so you can A/B and roll back.
+
+**Model routing (cost control).**
+| Job | Model | Reason |
+|---|---|---|
+| `grade_writing`, `grade_speaking`, `parse_notes` | Opus | Accuracy matters; these define perceived quality |
+| `generate_exercise`, `estimate_level` | Sonnet | Good enough, cheaper, high volume |
+| `conversation_tutor` | Haiku/Sonnet | Latency + volume sensitive |
+
+**Guardrails & honesty.** Always label exam-band outputs as *estimates*, not official scores. Run an **eval harness**: a fixed set of essays with known human bands, checked on every prompt change, to catch grading drift. Set per-plan usage caps to bound cost.
+
+---
+
+## 7. Feature set (MoSCoW by phase)
+
+**Capture & structure**
+- (Must) Paste/type session notes; attach resource links; upload files (PDF/DOCX/image).
+- (Must) AI parses into tagged `LearningItem`s (skill + CEFR + topic).
+- (Should) Pull resources from Microsoft Teams/Stream the teacher shared (Graph API).
+- (Could) Auto-fetch & simplify a linked article to the learner's level (reuse OpenLingo).
+
+**Practice (the four skills)**
+- *Reading* (Must): graded passages from the learner's topics + comprehension Qs; vocab-in-context.
+- *Writing* (Must): prompts (email/essay/report) + AI feedback on the four IELTS criteria + inline corrections.
+- *Listening* (Should): TTS-generated audio or curated clips + Q-sets; transcript reveal.
+- *Speaking* (Should): record → transcribe → fluency/grammar feedback + Azure pronunciation score; conversational tutor mode.
+- (Must) Spaced-repetition review queue for vocab/grammar items (reuse OpenLingo SM-2).
+
+**Assessment**
+- (Must) Adaptive placement test → starting CEFR per skill.
+- (Should) Periodic checkpoint quizzes.
+- (Could) Full timed mock exam aligned to chosen test, with band report.
+
+**Progress & motivation**
+- (Must) Dashboard: current level per skill, streak, today's plan.
+- (Must) Progress timeline per skill over weeks/months.
+- (Should) Goals/targets (e.g. "IELTS 7 by December") with pace tracking.
+
+**Personalization & delight**
+- (Must) Preference Profile: choose learning modes + vibe at onboarding, change anytime.
+- (Must) "See it your way" mode switch on learning items (visual / reading / audio / interactive).
+- (Should) Adaptive mode-weighting driven by engagement signals.
+- (Should) Gamification: XP, levels, streaks (with freezes), badges, celebrations — all opt-out-able.
+- (Could) Mascot guide + selectable themes.
+
+**Teacher / school (B2B)**
+- (Should) Teacher dashboard: class roster + each learner's progress.
+- (Could) Assign specific items/resources to a class.
+
+**Cross-cutting**
+- (Must) Multi-tenant orgs + roles; (Must) subscription billing; (Should) Teams tab; (Could) mobile app.
+
+---
+
+## 8. UX flows
+
+**A. First-run / onboarding (5–7 min)**
+`Sign up → pick native language + target exam + goal → **choose how you like to learn (visual / reading / listening / hands-on) + a vibe (playful · calm · focused)** → short adaptive placement test (R/L/W/S samples) → see your starting level per skill → land on a pre-filled "today's plan."`
+
+**B. Capture a lesson (the habit)**
+`Home → "+ Add session" → paste notes / drop the teacher's links → "Build my plan" → AI shows the new tagged items → they merge into the study plan and SRS queue.`
+
+**C. Daily practice (2–15 min)**
+`Home → "Start today" → mixed queue: a few SRS reviews + one skill exercise → immediate feedback per item → progress ring ticks up → streak preserved.`
+
+**D. Writing/speaking with feedback**
+`Pick a writing prompt → write/record → submit → AI returns band + criteria breakdown + corrections → "save as note" or "retry" → result feeds level estimate.`
+
+**E. Checkpoint / mock test**
+`Progress tab → "Take a mock IELTS" → timed sections → submit → per-skill bands + CEFR→exam estimate + what to improve → new ProgressSnapshot on the timeline.`
+
+Design principle for all flows: **never a blank screen.** Onboarding and every capture immediately produces something to do.
+
+---
+
+## 9. Wireframes — aligned to the user flow
+
+Screens are shown in journey order; `▼` marks the transition between them. Two things to notice: the **"See it your way" mode switch** (adapts each lesson to visual / reader / listener / hands-on learners) and the **XP · streak · mascot** delight layer — both are user preferences, detailed in §10.5.
+
+```
+Onboarding ▸ Home ▸ Add session ▸ Plan built ▸ Practice (your mode) ▸ Feedback ▸ Level-up ▸ Progress
+```
+
+**0 · Onboarding — "How do you like to learn?"**
+```
+┌───────────────────────────────────────────────┐
+│  Let's set up how LinguaLoop feels for you 🎈   │
+├───────────────────────────────────────────────┤
+│  I learn best by… (pick any, change anytime)    │
+│   [ 👁 Seeing ]   [ 📖 Reading ]                 │
+│   [ 🎧 Hearing ]  [ ✋ Doing ]    [ 🤷 Mix it ]  │
+│                                                 │
+│  Vibe:   ( • Playful )  ( Calm )  ( Focused )   │
+│  Mascot: [ on ●——○ off ]                        │
+├───────────────────────────────────────────────┤
+│           [  Continue → placement  ]            │
+└───────────────────────────────────────────────┘
+```
+    │  saves a Preference Profile → tunes content modes + fun level
+    ▼
+
+**1 · Home / Dashboard**  *(XP + streak + mascot sit up top; the "vibe" setting controls how lively this feels)*
+```
+┌───────────────────────────────────────────────┐
+│  LinguaLoop            🔥 12-day streak   ☰     │
+├───────────────────────────────────────────────┤
+│  Your level                                     │
+│   R ●●●●○ B1    W ●●○○○ A2                       │
+│   L ●●●○○ B1    S ●●○○○ A2     Target: IELTS 6.5 │
+├───────────────────────────────────────────────┤
+│  ▶  START TODAY  ·  8 items · ~12 min           │
+│     3 reviews · 1 reading · 1 writing           │
+├───────────────────────────────────────────────┤
+│  [ + Add session ]   [ Take a mock test ]       │
+│                                                 │
+│  Recent: "Present perfect + since" · "Cashless  │
+│  future (video)" · "Anger mgmt vocab"           │
+└───────────────────────────────────────────────┘
+```
+
+    │  tap "+ Add session"
+    ▼
+
+**2 · Session capture**
+```
+┌───────────────────────────────────────────────┐
+│  ← New session            Lesson with Nancy     │
+├───────────────────────────────────────────────┤
+│  Notes                                          │
+│  ┌─────────────────────────────────────────┐   │
+│  │ He has written stories since he was a    │   │
+│  │ child. We did present perfect + since/for│   │
+│  └─────────────────────────────────────────┘   │
+│  Resources                                      │
+│   🔗 youtube.com/...cashless-future   [video]   │
+│   🔗 jeopardylabs.com/...grammar      [quiz]    │
+│   [ + paste link ]   [ ⬆ upload file ]          │
+├───────────────────────────────────────────────┤
+│              [  Build my plan  →  ]             │
+└───────────────────────────────────────────────┘
+```
+
+    │  tap "Build my plan"
+    ▼
+
+**3 · Generated study plan (after ingest)**
+```
+┌───────────────────────────────────────────────┐
+│  Plan built — 6 items added                     │
+├───────────────────────────────────────────────┤
+│  GRAMMAR · B1   Present perfect + since/for     │
+│                 → 3 exercises    [ practice ]   │
+│  VOCAB   · B1   Cashless / transaction / cash…  │
+│                 → flashcards     [ review ]     │
+│  LISTEN  · B1   "Cashless future" video Q-set   │
+│                 → 5 questions    [ start ]      │
+│  WRITE   · A2   Opinion: should cash disappear? │
+│                 → prompt         [ write ]      │
+├───────────────────────────────────────────────┤
+│  [ Add all to today ]        [ Save for later ] │
+└───────────────────────────────────────────────┘
+```
+
+    │  open an item → it opens in YOUR preferred mode
+    ▼
+
+**4 · Practice — "see it your way" (learning-style mode switch)**
+```
+┌───────────────────────────────────────────────┐
+│  Present perfect + since/for · B1               │
+│  See it as:  [👁]  [📖•]  [🎧]  [✋]   ← your pick│
+├───────────────────────────────────────────────┤
+│  📖 Rule: use present perfect for an action     │
+│     that started in the past and continues now. │
+│     "He has written stories since he was a kid."│
+│   ── tap 👁 timeline · 🎧 hear it · ✋ build one ─│
+├───────────────────────────────────────────────┤
+│         [ Got it ]        [ Practice → ]        │
+└───────────────────────────────────────────────┘
+```
+    │  same point, delivered the way you learn best
+    ▼
+
+**5 · Writing practice + feedback**
+```
+┌───────────────────────────────────────────────┐
+│  Writing · A2→B1     "Should cash disappear?"   │
+├───────────────────────────────────────────────┤
+│  ┌─────────────────────────────────────────┐   │
+│  │ I think cash should not disappear        │   │
+│  │ because old people use it...             │   │
+│  └─────────────────────────────────────────┘   │
+│                              words: 142  [Submit]│
+├───────────────────────────────────────────────┤
+│  FEEDBACK                Estimated band: 5.0    │
+│   Task response  ●●●○○   on topic, add examples │
+│   Coherence      ●●○○○   link your ideas        │
+│   Vocabulary     ●●●○○   good range             │
+│   Grammar        ●●○○○   tense slips ↓          │
+│   ✎ "old people use it" → "older people rely…"  │
+│            [ Retry ]   [ Save as note ]         │
+└───────────────────────────────────────────────┘
+```
+
+    │  (other skills work the same way)
+    ▼
+
+**6 · Speaking practice**
+```
+┌───────────────────────────────────────────────┐
+│  Speaking · B1     "Describe a goal you have"   │
+├───────────────────────────────────────────────┤
+│            (  ●  hold to record  )              │
+│            ▒▒▒▒▒▒▒░░░░  0:23                     │
+├───────────────────────────────────────────────┤
+│  Transcript:  "My goal is to improve my..."     │
+│  Fluency      ●●●○○      Pronunciation ●●●●○     │
+│  Grammar      ●●○○○      → "improve my English" │
+│  Tip: slow down on long sentences.              │
+└───────────────────────────────────────────────┘
+```
+
+    │  a strong result can trigger…
+    ▼
+
+**7 · Level-up moment** *(the "fun" layer — scales with the chosen vibe)*
+```
+┌───────────────────────────────────────────────┐
+│              🎉  Level up!  🎉                   │
+│           Reading   A2  →  B1                    │
+├───────────────────────────────────────────────┤
+│   +40 XP   ·   🔥 13-day streak   ·   🏅 badge   │
+│            "Consistent reader"                   │
+├───────────────────────────────────────────────┤
+│   Playful vibe = confetti + sound.              │
+│   Focused vibe = one quiet line instead.        │
+│               [  Keep going  ]                  │
+└───────────────────────────────────────────────┘
+```
+    │  every result is always reflected on…
+    ▼
+
+**8 · Progress**
+```
+┌───────────────────────────────────────────────┐
+│  Progress              Target: IELTS 6.5        │
+├───────────────────────────────────────────────┤
+│  Reading   A2 ─────●──── B1   (▲ since Apr)     │
+│  Listening A2 ────●───── B1                      │
+│  Writing   A1 ──●─────── A2                      │
+│  Speaking  A1 ──●─────── A2                      │
+│                                                 │
+│   ▁▂▃▃▄▅▅▆  weekly practice minutes             │
+│   Next mock test recommended in 5 days          │
+└───────────────────────────────────────────────┘
+```
+
+---
+
+## 10. UI / visual design
+
+- **Tone:** calm, encouraging, uncluttered — progress should feel rewarding, mistakes never punishing.
+- **Color:** one warm accent + neutral grays; **skill color-coding** (e.g. Reading=blue, Listening=teal, Writing=amber, Speaking=violet) used consistently in rings, tags, charts.
+- **Components:** progress rings, skill tags, exercise cards, feedback panels with criteria bars, a recorder, a streak chip. Build once in `packages/ui` with **design tokens** so web/Teams/mobile match.
+- **Teams parity:** respect Teams theme (light/dark/high-contrast) via Fluent UI tokens when rendering inside the tab.
+- **Accessibility (WCAG AA):** captions/transcripts for all audio, keyboard navigation, sufficient contrast, no color-only meaning, adjustable text size.
+- **Mobile-first responsive**; the same layouts collapse cleanly to phone widths (the wireframes above are already phone-width).
+- **i18n:** UI strings in the learner's native language from day one (content stays English).
+
+---
+
+## 10.5 Personalization & delight (learning styles + fun)
+
+This is a first-class requirement, not decoration: the app must feel right for very different people — a visual learner, a reader, a listener, a teen who wants a game, an adult who wants a quiet IELTS trainer. Two user-controlled axes drive it, set at onboarding and changeable anytime.
+
+**Axis 1 — how you learn (content mode).** A `PreferenceProfile` holds weights across four modes: 👁 Visual, 📖 Reading/Writing, 🎧 Auditory, ✋ Interactive. Every `LearningItem` can be rendered in several modes, so the *same* grammar point appears as your preference dictates:
+
+- 👁 a color-coded timeline diagram,
+- 📖 a short written rule + examples,
+- 🎧 an audio explanation you can replay,
+- ✋ a drag-to-build-the-sentence drill.
+
+The app leads with your top mode and offers a one-tap **"see it your way"** switch (wireframe §9, screen 4). The `generate_exercise` LLM job receives `preferredModes`, so generated practice leans toward what you enjoy — while still covering all four exam skills, since the test requires them. The profile **self-tunes**: `EngagementSignal`s (what you complete, skip, replay, or rate) gently re-weight the modes over time, so it gets more "you" the more you use it.
+
+**Axis 2 — how much fun (vibe).** A `vibe` setting (Playful / Calm / Focused) controls the intensity of the delight layer:
+
+- **Gamification:** XP per item, levels, a daily streak with freeze tokens, weekly goals, and badges. Milestones celebrate (confetti/sound) — but a missed day never shames; streak freezes and gentle nudges keep it positive.
+- **Personality:** an optional friendly mascot/guide with warm, playful microcopy — fully switch-off-able for learners who find it childish.
+- **Themes:** light/dark plus a few accent themes.
+- **Feel-good progress:** level-up cards ("Reading A2 → B1!"), progress rings, and shareable milestones.
+
+**Design rules.** Delight is always opt-out-able; "Focused" vibe strips it back to a clean, quiet trainer. It must be accessibility-safe: honor reduced-motion, never rely on sound or color alone, keep contrast high. The goal is that one set of screens genuinely serves both the gamer and the serious exam candidate — the difference is their preferences, not a different app.
+
+These preferences also feed the **Planner** (mode-appropriate item ordering) and the **UI** (which components render), so personalization isn't a setting bolted on — it threads through content, practice generation, and presentation.
+
+---
+
+## 11. Surfaces — one core, three faces
+
+- **Web (PWA):** the primary build. Installable, offline-friendly review queue, push reminders.
+- **Microsoft Teams tab:** wrap the web app with the **Microsoft 365 Agents Toolkit**; use Entra SSO so class members are recognized automatically; optionally a bot that posts "practice reminder" cards. This is where it sits beside the teacher's shared resources.
+- **Mobile (Expo):** later; reuses `packages/types`, `packages/ui`, and the same API. Adds native mic + notifications.
+
+---
+
+## 12. Build order / roadmap
+
+| Phase | Goal | Reuse |
+|---|---|---|
+| **0 — Setup** | Monorepo (Turborepo), core-api skeleton, Postgres+Prisma, auth provider, CI/CD, one deployed "hello" web page | — |
+| **1 — Spine (MVP)** | `Session → /ingest → LearningItems → /plan/today` + placement test + basic dashboard; web only; you are learner #1 | OpenTutor pattern for notes→items |
+| **2 — Reading + Writing** | Generate reading + comprehension; writing prompts + AI feedback; SRS review queue | OpenLingo SRS + article import |
+| **3 — Progress + Assessment** | Level estimation, progress timeline, checkpoint quizzes | — |
+| **4 — Listening + Speaking** | TTS audio + Q-sets; record→STT→feedback + Azure pronunciation; tutor chat | OpenLingo TTS/STT wiring |
+| **5 — Mock tests + Teams** | Full mock exam + band report; ship the Teams tab | M365 Agents Toolkit |
+| **6 — Monetize + Mobile + School** | Stripe tiers, teacher dashboard, multi-tenant polish, Expo app | LearnHouse patterns (studied) |
+
+Ship Phase 1–2 to real users before building everything. The capture→plan→writing-feedback loop alone is a sellable product.
+
+---
+
+## 13. Cross-cutting concerns
+
+**Auth & multi-tenancy.** Every row scoped by `orgId`; enforce row-level access in a single guard. Support email + Microsoft Entra (required for Teams SSO). Roles: learner / teacher / admin.
+
+**Privacy & compliance.** You'll store writing, voice recordings, and progress — treat it as sensitive. Build **consent, data export, and deletion** in early (GDPR-style). If any learners may be minors: age gating, parental consent, no behavioral ads, stricter retention. Encrypt media at rest; serve via short-lived signed URLs; set a recording retention policy. *(General guidance, not legal advice — confirm obligations for your markets.)*
+
+**Licensing hygiene.** Keep MIT notices for any OpenLingo/OpenTutor code you lift. **Audit transitive dependencies** so a permissive top layer doesn't pull in AGPL/GPL underneath. Confirm OpenLingo's bundled dictionaries are redistributable. Keep your own code in its own packages, not derived from AGPL LearnHouse.
+
+**Content & IP.** Link out to the teacher's third-party resources (YouTube, jeopardylabs, etc.) — don't copy their content into the product. Generate your own exercises with the LLM.
+
+**Security.** Input validation on every endpoint, rate limiting, secrets in a vault, signed URLs for media, webhook signature checks (Stripe), no PII in logs.
+
+**Cost control.** Model routing (§6), prompt caching, async batching, per-plan usage caps, and `AiJobLog` for per-feature cost visibility.
+
+**Testing & observability.** Unit + integration tests; an **LLM eval harness** for grading consistency; e2e on the core flow; error tracking (Sentry) and request tracing.
+
+---
+
+## 14. Risks & open questions
+
+- **Grading vs. real examiners.** LLM bands can drift from official scores → calibrate against a labeled essay set, always label as *estimate*.
+- **Speech accuracy** varies by accent/noise → lean on Azure pronunciation scoring; allow re-record.
+- **Cold-start content** for a brand-new learner with no notes yet → ship a small seed library so day 1 isn't empty.
+- **Cost per active user** if everyone hammers Opus → routing + caps (§6).
+- **Open questions:** which exam to support first (IELTS is the safe default)? B2C-first or land a school as design partner? Native mobile in Phase 6 or PWA-only?
+
+---
+
+## 15. Immediate next steps (Sprint 1)
+
+1. Scaffold the Turborepo monorepo with `core-api` (NestJS), `web` (Next.js), `packages/types`.
+2. Stand up Postgres + Prisma with the §4 schema; add auth provider + `GET /me`.
+3. Implement `POST /sessions`, `POST /sessions/:id/resources`, and `POST /ingest` wired to the Claude `parse_notes` job.
+4. Build the **Session capture** + **Generated plan** screens against that API.
+5. Add the adaptive **placement test** and the **Home dashboard**.
+6. Add `grade_writing` + the Writing practice screen.
+
+At the end of Sprint 1 you can take a real lesson note, get a structured plan, write, and receive feedback — the core loop, working, end to end.

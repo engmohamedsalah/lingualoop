@@ -138,6 +138,7 @@ body{background-color:#fff8f6;background-image:radial-gradient(circle at 15% 50%
       <p class="flex items-center gap-2 text-body-sm text-on-surface-variant">
         <span class="material-symbols-outlined text-[18px]">history_edu</span>
         From your session · Updated 2 days ago
+        <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-tertiary/10 text-tertiary text-[11px] font-bold"><span class="material-symbols-outlined text-[13px]">school</span>Shared by Nancy</span>
       </p>
       <div class="flex flex-wrap gap-2 pt-1">
         <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-label-caps font-label-caps text-white" style="background:#4361EE"><span class="material-symbols-outlined text-[14px]">menu_book</span>Reading</span>
@@ -147,9 +148,9 @@ body{background-color:#fff8f6;background-image:radial-gradient(circle at 15% 50%
       </div>
     </div>
     <div class="flex items-center gap-2 shrink-0">
-      <button class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-primary text-on-primary text-label-caps font-label-caps shadow-[0_4px_0_0_#832600] active:translate-y-[4px] active:shadow-none transition-all">
+      <a href="24-teacher-add-items.html" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-primary text-on-primary text-label-caps font-label-caps shadow-[0_4px_0_0_#832600] active:translate-y-[4px] active:shadow-none transition-all">
         <span class="material-symbols-outlined text-[18px]">add</span> Add to this lesson
-      </button>
+      </a>
       <a href="22-language-review.html" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-surface-container text-on-surface text-label-caps font-label-caps border border-outline-variant/40 hover:bg-surface-container-high transition-colors">
         <span class="material-symbols-outlined text-[18px]">style</span> Review all
       </a>
@@ -195,9 +196,20 @@ body{background-color:#fff8f6;background-image:radial-gradient(circle at 15% 50%
 
       <!-- Extracted language -->
       <section class="glass-card rounded-xl p-section-padding flex flex-col gap-4">
-        <div class="flex items-center justify-between">
-          <h2 class="flex items-center gap-2 text-title-sm font-title-sm text-on-surface"><span class="material-symbols-outlined text-primary">spellcheck</span>Extracted language</h2>
-          <span class="text-label-caps font-label-caps text-on-surface-variant/70">28 items</span>
+        <div class="flex flex-col gap-3">
+          <div class="flex items-center justify-between flex-wrap gap-2">
+            <h2 class="flex items-center gap-2 text-title-sm font-title-sm text-on-surface"><span class="material-symbols-outlined text-primary">spellcheck</span>Extracted language</h2>
+            <span class="text-label-caps font-label-caps text-on-surface-variant/70">28 items</span>
+          </div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <span class="text-label-caps font-label-caps text-on-surface-variant/70">See it as:</span>
+            <div id="mode-switch" class="flex gap-1 p-1 bg-surface-container-high/70 rounded-xl">
+              <button type="button" data-mode="seeing" class="mode-pill px-3 py-1.5 rounded-lg text-label-caps font-label-caps text-on-surface-variant transition-colors"><span class="material-symbols-outlined text-[16px] align-middle">visibility</span>Seeing</button>
+              <button type="button" data-mode="reading" class="mode-pill px-3 py-1.5 rounded-lg text-label-caps font-label-caps bg-primary text-on-primary shadow-sm transition-colors">Reading</button>
+              <button type="button" data-mode="hearing" class="mode-pill px-3 py-1.5 rounded-lg text-label-caps font-label-caps text-on-surface-variant transition-colors">Hearing</button>
+              <button type="button" data-mode="doing" class="mode-pill px-3 py-1.5 rounded-lg text-label-caps font-label-caps text-on-surface-variant transition-colors">Doing</button>
+            </div>
+          </div>
         </div>
 
         <!-- FILTER TABS -->
@@ -332,6 +344,21 @@ body{background-color:#fff8f6;background-image:radial-gradient(circle at 15% 50%
         </div>
       </section>
 
+      <!-- Attached test (teacher-built) -->
+      <section class="glass-card rounded-xl p-section-padding flex flex-col gap-4 border-l-4 border-l-tertiary">
+        <div class="flex items-center gap-2">
+          <span class="material-symbols-outlined text-tertiary" data-weight="fill">fact_check</span>
+          <h2 class="text-title-sm font-title-sm text-on-surface">Attached test</h2>
+        </div>
+        <div class="flex flex-col gap-1">
+          <p class="text-body-md font-body-md font-semibold text-on-surface">Vocabulary Quiz — The Cashless Future</p>
+          <p class="text-body-sm font-body-sm text-on-surface-variant">12 questions · B1 · ~10 min · Assigned by Nancy</p>
+        </div>
+        <a href="27-student-test.html" class="inline-flex items-center justify-center gap-1.5 w-full px-4 py-2.5 rounded-xl bg-primary text-on-primary text-label-caps font-label-caps shadow-[0_4px_0_0_#832600] active:translate-y-[4px] active:shadow-none transition-all">
+          <span class="material-symbols-outlined text-[18px]">play_arrow</span>Take the test
+        </a>
+      </section>
+
       <!-- Review schedule -->
       <section class="glass-card rounded-xl p-section-padding flex flex-col gap-4">
         <h2 class="flex items-center gap-2 text-title-sm font-title-sm text-on-surface"><span class="material-symbols-outlined text-primary">event_repeat</span>Review schedule</h2>
@@ -409,6 +436,21 @@ body{background-color:#fff8f6;background-image:radial-gradient(circle at 15% 50%
       filter(btn.dataset.aspect);
     });
   });
+
+  // See-it-your-way mode switch (demo: toggles the active pill)
+  var modeSwitch = document.getElementById('mode-switch');
+  if (modeSwitch) {
+    modeSwitch.querySelectorAll('.mode-pill').forEach(function (p) {
+      p.addEventListener('click', function () {
+        modeSwitch.querySelectorAll('.mode-pill').forEach(function (x) {
+          x.classList.remove('bg-primary', 'text-on-primary', 'shadow-sm');
+          x.classList.add('text-on-surface-variant');
+        });
+        p.classList.add('bg-primary', 'text-on-primary', 'shadow-sm');
+        p.classList.remove('text-on-surface-variant');
+      });
+    });
+  }
 })();
 </script>
 <script src="lingualoop.js"></script>

@@ -97,9 +97,13 @@ body{background-color:#fff8f6;background-image:radial-gradient(circle at 15% 50%
     <p class="text-label-caps font-label-caps text-on-surface-variant/60 px-4 pb-1 pt-4">TOOLS</p>
     <a class="text-on-surface-variant flex items-center gap-3 px-4 py-2.5 hover:bg-surface-container-high rounded-xl hover:text-primary transition-colors" href="02-teacher-add-notes.html"><span class="material-symbols-outlined">edit_note</span><span class="text-label-caps font-label-caps">Notes</span></a>
     <a class="text-on-surface-variant flex items-center gap-3 px-4 py-2.5 hover:bg-surface-container-high rounded-xl hover:text-primary transition-colors" href="24-teacher-add-items.html"><span class="material-symbols-outlined">library_add</span><span class="text-label-caps font-label-caps">Add Items</span></a>
+    <a class="text-on-surface-variant flex items-center gap-3 px-4 py-2.5 hover:bg-surface-container-high rounded-xl hover:text-primary transition-colors" href="25-teacher-lesson-builder.html"><span class="material-symbols-outlined">auto_stories</span><span class="text-label-caps font-label-caps">Lessons</span></a>
+    <a class="text-on-surface-variant flex items-center gap-3 px-4 py-2.5 hover:bg-surface-container-high rounded-xl hover:text-primary transition-colors" href="26-teacher-test-builder.html"><span class="material-symbols-outlined">fact_check</span><span class="text-label-caps font-label-caps">Tests</span></a>
+    <a class="text-on-surface-variant flex items-center gap-3 px-4 py-2.5 hover:bg-surface-container-high rounded-xl hover:text-primary transition-colors" href="28-teacher-level-schemes.html"><span class="material-symbols-outlined">stairs</span><span class="text-label-caps font-label-caps">Levels</span></a>
   </div>
-  <a href="03-learner-dashboard.html" class="flex items-center gap-2 px-4 py-2 mb-2 text-label-caps font-label-caps text-on-surface-variant hover:text-primary transition-colors">
-    <span class="material-symbols-outlined text-[18px]">sync_alt</span> Switch to Learner view
+  <!-- Switch workspace (role-authorized) -->
+  <a href="30-join-workspace.html?ws=1" class="flex items-center gap-2 px-4 py-2 mb-2 text-label-caps font-label-caps text-on-surface-variant hover:text-primary transition-colors">
+    <span class="material-symbols-outlined text-[18px]">sync_alt</span> Switch workspace
   </a>
   <div class="flex items-center gap-3 px-4 py-3 bg-surface-container-lowest/50 rounded-xl border border-outline-variant/30" data-ll-profile>
     <div class="w-8 h-8 rounded-full bg-tertiary-container flex items-center justify-center text-on-primary text-label-caps font-bold" data-ll-avatar>N</div>
@@ -120,9 +124,12 @@ body{background-color:#fff8f6;background-image:radial-gradient(circle at 15% 50%
         <span class="text-label-caps font-label-caps text-on-surface-variant uppercase">Teacher Portal</span>
       </span>
       <h2 class="text-headline-md font-headline-md text-on-surface mb-1">Morning Cohort Overview</h2>
-      <p class="text-body-sm font-body-sm text-on-surface-variant">24 Students • Intermediate (B1-B2) • Week 6 of 12</p>
+      <p class="text-body-sm font-body-sm text-on-surface-variant">24 Students • <button id="cohortLevelBtn" class="inline-flex items-center gap-1 font-semibold text-on-surface hover:text-primary transition-colors" title="Set class default level">Intermediate (B1-B2)<span class="material-symbols-outlined text-[14px]">edit</span></button> • Week 6 of 12</p>
     </div>
     <div class="flex gap-2 w-full md:w-auto">
+      <button id="classLevelBtn" class="bg-surface-container-lowest border border-outline-variant rounded-xl px-3 py-2 text-on-surface-variant hover:text-primary hover:border-primary transition-colors shadow-sm flex items-center gap-2">
+        <span class="material-symbols-outlined text-[20px]">tune</span><span class="text-label-caps font-label-caps hidden sm:inline">Set class level</span>
+      </button>
       <div class="relative flex-grow md:w-64">
         <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-[20px]">search</span>
         <input id="roster-search" class="w-full bg-surface-container-lowest border border-outline-variant rounded-xl py-2 pl-10 pr-4 text-body-sm font-body-sm focus:border-primary focus:ring-1 focus:ring-primary transition-all outline-none placeholder:text-on-surface-variant/60 shadow-sm" placeholder="Find student..." type="text"/>
@@ -268,7 +275,7 @@ body{background-color:#fff8f6;background-image:radial-gradient(circle at 15% 50%
             <td class="py-4 px-6"><div class="flex items-center gap-2"><span class="w-8 h-8 rounded bg-secondary-container text-on-secondary-fixed font-bold flex items-center justify-center text-sm shadow-sm border border-secondary/20">B2</span><div class="flex gap-1"><div class="w-1.5 h-4 bg-skill-reading rounded-full"></div><div class="w-1.5 h-3 bg-skill-writing rounded-full opacity-60"></div><div class="w-1.5 h-4 bg-skill-listening rounded-full"></div><div class="w-1.5 h-3.5 bg-skill-speaking rounded-full opacity-80"></div></div></div></td>
             <td class="py-4 px-6"><div class="flex items-center gap-2"><div class="w-full bg-surface-container rounded-full h-2 max-w-[120px]"><div class="bg-tertiary h-2 rounded-full" style="width: 85%"></div></div><span class="text-[12px] text-on-surface-variant">5.2 hrs</span></div></td>
             <td class="py-4 px-6 text-center"><div class="inline-flex items-center gap-1 bg-surface-container px-2 py-1 rounded-full border border-outline-variant/30"><span class="material-symbols-outlined text-primary text-[14px]">local_fire_department</span><span class="font-bold text-sm text-on-surface">12</span></div></td>
-            <td class="py-4 px-6 text-right"><button class="text-primary hover:bg-primary-container/30 p-2 rounded-lg transition-colors opacity-0 group-hover:opacity-100 focus:opacity-100"><span class="material-symbols-outlined text-[20px]">visibility</span></button></td>
+            <td class="py-4 px-6 text-right"><div class="flex items-center justify-end gap-1"><button class="text-primary hover:bg-primary-container/30 p-2 rounded-lg transition-colors opacity-0 group-hover:opacity-100 focus:opacity-100" title="View profile"><span class="material-symbols-outlined text-[20px]">visibility</span></button><button class="level-adjust-btn text-primary hover:bg-primary-container/30 p-2 rounded-lg transition-colors opacity-0 group-hover:opacity-100 focus:opacity-100" title="Adjust levels"><span class="material-symbols-outlined text-[20px]">tune</span></button></div></td>
           </tr>
           <!-- Row 2 -->
           <tr class="hover:bg-surface-container-lowest/80 transition-colors group cursor-pointer">
@@ -276,7 +283,7 @@ body{background-color:#fff8f6;background-image:radial-gradient(circle at 15% 50%
             <td class="py-4 px-6"><div class="flex items-center gap-2"><span class="w-8 h-8 rounded bg-surface-container-high text-on-surface-variant font-bold flex items-center justify-center text-sm shadow-sm border border-outline-variant/50">B1</span><div class="flex gap-1"><div class="w-1.5 h-3 bg-skill-reading rounded-full opacity-60"></div><div class="w-1.5 h-2 bg-skill-writing rounded-full opacity-40"></div><div class="w-1.5 h-3.5 bg-skill-listening rounded-full opacity-80"></div><div class="w-1.5 h-2.5 bg-skill-speaking rounded-full opacity-50"></div></div></div></td>
             <td class="py-4 px-6"><div class="flex items-center gap-2"><div class="w-full bg-surface-container rounded-full h-2 max-w-[120px]"><div class="bg-primary h-2 rounded-full" style="width: 40%"></div></div><span class="text-[12px] text-on-surface-variant">1.8 hrs</span></div></td>
             <td class="py-4 px-6 text-center"><span class="text-on-surface-variant/50">-</span></td>
-            <td class="py-4 px-6 text-right"><button class="text-primary hover:bg-primary-container/30 p-2 rounded-lg transition-colors opacity-0 group-hover:opacity-100 focus:opacity-100"><span class="material-symbols-outlined text-[20px]">visibility</span></button></td>
+            <td class="py-4 px-6 text-right"><div class="flex items-center justify-end gap-1"><button class="text-primary hover:bg-primary-container/30 p-2 rounded-lg transition-colors opacity-0 group-hover:opacity-100 focus:opacity-100" title="View profile"><span class="material-symbols-outlined text-[20px]">visibility</span></button><button class="level-adjust-btn text-primary hover:bg-primary-container/30 p-2 rounded-lg transition-colors opacity-0 group-hover:opacity-100 focus:opacity-100" title="Adjust levels"><span class="material-symbols-outlined text-[20px]">tune</span></button></div></td>
           </tr>
           <!-- Row 3 -->
           <tr class="hover:bg-surface-container-lowest/80 transition-colors group cursor-pointer">
@@ -284,7 +291,7 @@ body{background-color:#fff8f6;background-image:radial-gradient(circle at 15% 50%
             <td class="py-4 px-6"><div class="flex items-center gap-2"><span class="w-8 h-8 rounded bg-primary-fixed text-on-primary-fixed font-bold flex items-center justify-center text-sm shadow-sm border border-primary/20">C1</span><div class="flex gap-1"><div class="w-1.5 h-4 bg-skill-reading rounded-full"></div><div class="w-1.5 h-4 bg-skill-writing rounded-full"></div><div class="w-1.5 h-4 bg-skill-listening rounded-full"></div><div class="w-1.5 h-4 bg-skill-speaking rounded-full"></div></div></div></td>
             <td class="py-4 px-6"><div class="flex items-center gap-2"><div class="w-full bg-surface-container rounded-full h-2 max-w-[120px]"><div class="bg-tertiary h-2 rounded-full" style="width: 95%"></div></div><span class="text-[12px] text-on-surface-variant">7.1 hrs</span></div></td>
             <td class="py-4 px-6 text-center"><div class="inline-flex items-center gap-1 bg-surface-container px-2 py-1 rounded-full border border-outline-variant/30"><span class="material-symbols-outlined text-primary text-[14px]">local_fire_department</span><span class="font-bold text-sm text-on-surface">34</span></div></td>
-            <td class="py-4 px-6 text-right"><button class="text-primary hover:bg-primary-container/30 p-2 rounded-lg transition-colors opacity-0 group-hover:opacity-100 focus:opacity-100"><span class="material-symbols-outlined text-[20px]">visibility</span></button></td>
+            <td class="py-4 px-6 text-right"><div class="flex items-center justify-end gap-1"><button class="text-primary hover:bg-primary-container/30 p-2 rounded-lg transition-colors opacity-0 group-hover:opacity-100 focus:opacity-100" title="View profile"><span class="material-symbols-outlined text-[20px]">visibility</span></button><button class="level-adjust-btn text-primary hover:bg-primary-container/30 p-2 rounded-lg transition-colors opacity-0 group-hover:opacity-100 focus:opacity-100" title="Adjust levels"><span class="material-symbols-outlined text-[20px]">tune</span></button></div></td>
           </tr>
           <!-- Row 4 -->
           <tr class="hover:bg-surface-container-lowest/80 transition-colors group cursor-pointer">
@@ -292,7 +299,7 @@ body{background-color:#fff8f6;background-image:radial-gradient(circle at 15% 50%
             <td class="py-4 px-6"><div class="flex items-center gap-2"><span class="w-8 h-8 rounded bg-surface-container-high text-on-surface-variant font-bold flex items-center justify-center text-sm shadow-sm border border-outline-variant/50">B1+</span><div class="flex gap-1"><div class="w-1.5 h-3 bg-skill-reading rounded-full opacity-70"></div><div class="w-1.5 h-3.5 bg-skill-writing rounded-full opacity-80"></div><div class="w-1.5 h-4 bg-skill-listening rounded-full"></div><div class="w-1.5 h-3 bg-skill-speaking rounded-full opacity-70"></div></div></div></td>
             <td class="py-4 px-6"><div class="flex items-center gap-2"><div class="w-full bg-surface-container rounded-full h-2 max-w-[120px]"><div class="bg-tertiary h-2 rounded-full" style="width: 70%"></div></div><span class="text-[12px] text-on-surface-variant">3.6 hrs</span></div></td>
             <td class="py-4 px-6 text-center"><div class="inline-flex items-center gap-1 bg-surface-container px-2 py-1 rounded-full border border-outline-variant/30"><span class="material-symbols-outlined text-primary text-[14px]">local_fire_department</span><span class="font-bold text-sm text-on-surface">8</span></div></td>
-            <td class="py-4 px-6 text-right"><button class="text-primary hover:bg-primary-container/30 p-2 rounded-lg transition-colors opacity-0 group-hover:opacity-100 focus:opacity-100"><span class="material-symbols-outlined text-[20px]">visibility</span></button></td>
+            <td class="py-4 px-6 text-right"><div class="flex items-center justify-end gap-1"><button class="text-primary hover:bg-primary-container/30 p-2 rounded-lg transition-colors opacity-0 group-hover:opacity-100 focus:opacity-100" title="View profile"><span class="material-symbols-outlined text-[20px]">visibility</span></button><button class="level-adjust-btn text-primary hover:bg-primary-container/30 p-2 rounded-lg transition-colors opacity-0 group-hover:opacity-100 focus:opacity-100" title="Adjust levels"><span class="material-symbols-outlined text-[20px]">tune</span></button></div></td>
           </tr>
           <!-- Row 5 -->
           <tr class="hover:bg-surface-container-lowest/80 transition-colors group cursor-pointer">
@@ -300,7 +307,7 @@ body{background-color:#fff8f6;background-image:radial-gradient(circle at 15% 50%
             <td class="py-4 px-6"><div class="flex items-center gap-2"><span class="w-8 h-8 rounded bg-surface-container-high text-on-surface-variant font-bold flex items-center justify-center text-sm shadow-sm border border-outline-variant/50">B1</span><div class="flex gap-1"><div class="w-1.5 h-3.5 bg-skill-reading rounded-full opacity-80"></div><div class="w-1.5 h-3 bg-skill-writing rounded-full opacity-70"></div><div class="w-1.5 h-3.5 bg-skill-listening rounded-full opacity-80"></div><div class="w-1.5 h-2 bg-skill-speaking rounded-full opacity-40"></div></div></div></td>
             <td class="py-4 px-6"><div class="flex items-center gap-2"><div class="w-full bg-surface-container rounded-full h-2 max-w-[120px]"><div class="bg-primary h-2 rounded-full" style="width: 30%"></div></div><span class="text-[12px] text-on-surface-variant">1.2 hrs</span></div></td>
             <td class="py-4 px-6 text-center"><span class="text-on-surface-variant/50">-</span></td>
-            <td class="py-4 px-6 text-right"><button class="text-primary hover:bg-primary-container/30 p-2 rounded-lg transition-colors opacity-0 group-hover:opacity-100 focus:opacity-100"><span class="material-symbols-outlined text-[20px]">visibility</span></button></td>
+            <td class="py-4 px-6 text-right"><div class="flex items-center justify-end gap-1"><button class="text-primary hover:bg-primary-container/30 p-2 rounded-lg transition-colors opacity-0 group-hover:opacity-100 focus:opacity-100" title="View profile"><span class="material-symbols-outlined text-[20px]">visibility</span></button><button class="level-adjust-btn text-primary hover:bg-primary-container/30 p-2 rounded-lg transition-colors opacity-0 group-hover:opacity-100 focus:opacity-100" title="Adjust levels"><span class="material-symbols-outlined text-[20px]">tune</span></button></div></td>
           </tr>
           <!-- Row 6 -->
           <tr class="hover:bg-surface-container-lowest/80 transition-colors group cursor-pointer">
@@ -308,7 +315,7 @@ body{background-color:#fff8f6;background-image:radial-gradient(circle at 15% 50%
             <td class="py-4 px-6"><div class="flex items-center gap-2"><span class="w-8 h-8 rounded bg-surface-container-high text-on-surface-variant font-bold flex items-center justify-center text-sm shadow-sm border border-outline-variant/50">A2</span><div class="flex gap-1"><div class="w-1.5 h-2.5 bg-skill-reading rounded-full opacity-60"></div><div class="w-1.5 h-1.5 bg-skill-writing rounded-full opacity-30"></div><div class="w-1.5 h-3 bg-skill-listening rounded-full opacity-70"></div><div class="w-1.5 h-2.5 bg-skill-speaking rounded-full opacity-50"></div></div></div></td>
             <td class="py-4 px-6"><div class="flex items-center gap-2"><div class="w-full bg-surface-container rounded-full h-2 max-w-[120px]"><div class="bg-tertiary h-2 rounded-full" style="width: 55%"></div></div><span class="text-[12px] text-on-surface-variant">2.4 hrs</span></div></td>
             <td class="py-4 px-6 text-center"><div class="inline-flex items-center gap-1 bg-surface-container px-2 py-1 rounded-full border border-outline-variant/30"><span class="material-symbols-outlined text-primary text-[14px]">local_fire_department</span><span class="font-bold text-sm text-on-surface">5</span></div></td>
-            <td class="py-4 px-6 text-right"><button class="text-primary hover:bg-primary-container/30 p-2 rounded-lg transition-colors opacity-0 group-hover:opacity-100 focus:opacity-100"><span class="material-symbols-outlined text-[20px]">visibility</span></button></td>
+            <td class="py-4 px-6 text-right"><div class="flex items-center justify-end gap-1"><button class="text-primary hover:bg-primary-container/30 p-2 rounded-lg transition-colors opacity-0 group-hover:opacity-100 focus:opacity-100" title="View profile"><span class="material-symbols-outlined text-[20px]">visibility</span></button><button class="level-adjust-btn text-primary hover:bg-primary-container/30 p-2 rounded-lg transition-colors opacity-0 group-hover:opacity-100 focus:opacity-100" title="Adjust levels"><span class="material-symbols-outlined text-[20px]">tune</span></button></div></td>
           </tr>
           <!-- Row 7 -->
           <tr class="hover:bg-surface-container-lowest/80 transition-colors group cursor-pointer">
@@ -316,7 +323,7 @@ body{background-color:#fff8f6;background-image:radial-gradient(circle at 15% 50%
             <td class="py-4 px-6"><div class="flex items-center gap-2"><span class="w-8 h-8 rounded bg-surface-container-high text-on-surface-variant font-bold flex items-center justify-center text-sm shadow-sm border border-outline-variant/50">A2</span><div class="flex gap-1"><div class="w-1.5 h-2.5 bg-skill-reading rounded-full opacity-50"></div><div class="w-1.5 h-2 bg-skill-writing rounded-full opacity-40"></div><div class="w-1.5 h-3 bg-skill-listening rounded-full opacity-70"></div><div class="w-1.5 h-2.5 bg-skill-speaking rounded-full opacity-50"></div></div></div></td>
             <td class="py-4 px-6"><div class="flex items-center gap-2"><div class="w-full bg-surface-container rounded-full h-2 max-w-[120px]"><div class="bg-error h-2 rounded-full" style="width: 5%"></div></div><span class="text-[12px] text-error">inactive 6d</span></div></td>
             <td class="py-4 px-6 text-center"><span class="text-on-surface-variant/50">-</span></td>
-            <td class="py-4 px-6 text-right"><button class="text-primary hover:bg-primary-container/30 p-2 rounded-lg transition-colors opacity-0 group-hover:opacity-100 focus:opacity-100"><span class="material-symbols-outlined text-[20px]">visibility</span></button></td>
+            <td class="py-4 px-6 text-right"><div class="flex items-center justify-end gap-1"><button class="text-primary hover:bg-primary-container/30 p-2 rounded-lg transition-colors opacity-0 group-hover:opacity-100 focus:opacity-100" title="View profile"><span class="material-symbols-outlined text-[20px]">visibility</span></button><button class="level-adjust-btn text-primary hover:bg-primary-container/30 p-2 rounded-lg transition-colors opacity-0 group-hover:opacity-100 focus:opacity-100" title="Adjust levels"><span class="material-symbols-outlined text-[20px]">tune</span></button></div></td>
           </tr>
           <!-- Row 8 -->
           <tr class="hover:bg-surface-container-lowest/80 transition-colors group cursor-pointer">
@@ -324,16 +331,26 @@ body{background-color:#fff8f6;background-image:radial-gradient(circle at 15% 50%
             <td class="py-4 px-6"><div class="flex items-center gap-2"><span class="w-8 h-8 rounded bg-secondary-container text-on-secondary-fixed font-bold flex items-center justify-center text-sm shadow-sm border border-secondary/20">B2</span><div class="flex gap-1"><div class="w-1.5 h-4 bg-skill-reading rounded-full"></div><div class="w-1.5 h-3.5 bg-skill-writing rounded-full opacity-80"></div><div class="w-1.5 h-3.5 bg-skill-listening rounded-full opacity-80"></div><div class="w-1.5 h-4 bg-skill-speaking rounded-full"></div></div></div></td>
             <td class="py-4 px-6"><div class="flex items-center gap-2"><div class="w-full bg-surface-container rounded-full h-2 max-w-[120px]"><div class="bg-tertiary h-2 rounded-full" style="width: 78%"></div></div><span class="text-[12px] text-on-surface-variant">4.8 hrs</span></div></td>
             <td class="py-4 px-6 text-center"><div class="inline-flex items-center gap-1 bg-surface-container px-2 py-1 rounded-full border border-outline-variant/30"><span class="material-symbols-outlined text-primary text-[14px]">local_fire_department</span><span class="font-bold text-sm text-on-surface">19</span></div></td>
-            <td class="py-4 px-6 text-right"><button class="text-primary hover:bg-primary-container/30 p-2 rounded-lg transition-colors opacity-0 group-hover:opacity-100 focus:opacity-100"><span class="material-symbols-outlined text-[20px]">visibility</span></button></td>
+            <td class="py-4 px-6 text-right"><div class="flex items-center justify-end gap-1"><button class="text-primary hover:bg-primary-container/30 p-2 rounded-lg transition-colors opacity-0 group-hover:opacity-100 focus:opacity-100" title="View profile"><span class="material-symbols-outlined text-[20px]">visibility</span></button><button class="level-adjust-btn text-primary hover:bg-primary-container/30 p-2 rounded-lg transition-colors opacity-0 group-hover:opacity-100 focus:opacity-100" title="Adjust levels"><span class="material-symbols-outlined text-[20px]">tune</span></button></div></td>
           </tr>
         </tbody>
       </table>
     </div>
     <div class="p-4 border-t border-outline-variant/30 bg-surface-container-lowest/30 flex justify-center mt-auto">
-      <button class="text-primary font-label-caps text-label-caps hover:underline flex items-center gap-1"><span class="material-symbols-outlined text-[16px]">expand_more</span>View All 24 Students</button>
+      <a href="14-teacher-students.html" class="text-primary font-label-caps text-label-caps hover:underline flex items-center gap-1"><span class="material-symbols-outlined text-[16px]">expand_more</span>View All 24 Students</a>
     </div>
   </section>
 </main>
+<script>
+// Profile chip → Account & Settings (31)
+(function(){
+  var chip = document.querySelector('[data-ll-profile]');
+  if(chip){
+    chip.style.cursor = 'pointer';
+    chip.addEventListener('click', function(){ location.href = '31-account-settings.html'; });
+  }
+})();
+</script>
 <script src="lingualoop.js"></script>
 <script>
 // C4 + H6: wire teacher dashboard interactions (rows, View, needs-attention, search).
@@ -363,6 +380,156 @@ body{background-color:#fff8f6;background-image:radial-gradient(circle at 15% 50%
       });
     });
   }
+})();
+</script>
+
+
+
+<!-- Level adjust modal -->
+<div id="levelModal" class="fixed inset-0 z-[100] hidden items-center justify-center bg-on-surface/40 backdrop-blur-sm p-container-margin">
+  <div class="glass-card rounded-2xl w-full max-w-xl p-6 flex flex-col gap-4 max-h-[90vh] overflow-y-auto">
+    <div class="flex items-start justify-between gap-3">
+      <div class="flex flex-col gap-2">
+        <h3 id="lmTitle" class="text-title-sm font-title-sm text-on-surface">Adjust Levels</h3>
+        <div class="flex items-center gap-1">
+          <select id="lmScheme" class="rounded-lg border-outline-variant bg-surface-container-lowest/60 text-body-sm focus:border-primary focus:ring-primary py-1">
+            <option value="cefr">CEFR · A1–C2</option>
+            <option value="simple">Simple · Beginner–Fluent</option>
+            <option value="abc">Working · A / B / C</option>
+            <option value="custom">My Academy · 5 levels</option>
+          </select>
+          <a href="28-teacher-level-schemes.html" title="Manage level schemes" class="text-on-surface-variant hover:text-primary transition-colors"><span class="material-symbols-outlined text-[18px]">tune</span></a>
+        </div>
+        <p class="text-body-sm font-body-sm text-on-surface-variant">Teacher-set levels override assessments until reset.</p>
+      </div>
+      <button id="lmClose" type="button" class="text-on-surface-variant hover:text-error transition-colors p-1"><span class="material-symbols-outlined">close</span></button>
+    </div>
+    <div id="lmRows" class="flex flex-col gap-3"></div>
+    <div class="flex items-center justify-between gap-3 pt-2">
+      <a id="lmProfile" href="12-student-detail.html" class="text-primary font-label-caps text-label-caps hover:underline flex items-center gap-1"><span class="material-symbols-outlined text-[16px]">person</span>Open full profile</a>
+      <button id="lmSave" type="button" class="flex items-center gap-2 bg-primary text-on-primary font-label-caps text-label-caps font-semibold px-5 py-2.5 rounded-xl shadow-[0_4px_0_0_#832600] active:translate-y-[4px] active:shadow-none transition-all"><span class="material-symbols-outlined text-[18px]">save</span>Save levels</button>
+    </div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div id="toast" class="fixed top-6 left-1/2 -translate-x-1/2 z-50 hidden">
+  <div class="flex items-center gap-2 bg-on-surface text-inverse-on-surface px-5 py-3 rounded-xl shadow-lg">
+    <span class="material-symbols-outlined text-skill-listening" data-weight="fill">check_circle</span>
+    <span id="toastMsg" class="text-body-sm font-semibold">Saved!</span>
+  </div>
+</div>
+
+<script>
+// M1: Adjust-levels modal (per roster row + class default)
+(function(){
+  var SCHEMES = {
+    cefr:   ["A1","A2","B1","B2","C1","C2"],
+    simple: ["Beginner","Elementary","Intermediate","Advanced","Fluent"],
+    abc:    ["A","B","C"],
+    custom: ["Novice","Developing","Proficient","Advanced","Fluent"]
+  };
+  var scheme = "cefr";
+  var lastLevel = "B1";
+  var SKILLS = [
+    { name:"Reading",   color:"#4361EE", icon:"menu_book" },
+    { name:"Listening", color:"#4CC9F0", icon:"headphones" },
+    { name:"Writing",   color:"#FB8B24", icon:"edit_note" },
+    { name:"Speaking",  color:"#B5179E", icon:"mic" }
+  ];
+  var modal = document.getElementById('levelModal');
+  var lmRows = document.getElementById('lmRows');
+  var lmTitle = document.getElementById('lmTitle');
+  var lmProfile = document.getElementById('lmProfile');
+  var currentName = "";
+
+  function showToast(msg){
+    var t = document.getElementById('toast');
+    if(!t) return;
+    document.getElementById('toastMsg').textContent = msg;
+    t.classList.remove('hidden');
+    setTimeout(function(){ t.classList.add('hidden'); }, 3500);
+  }
+
+  function chip(lvl, active){
+    var b = document.createElement('button');
+    b.type = "button";
+    b.className = "lvl-chip px-3 py-1.5 rounded-full border text-body-sm font-semibold transition-colors" +
+      (active ? " border-primary bg-primary text-on-primary"
+              : " border-outline-variant text-on-surface-variant hover:border-primary");
+    b.textContent = lvl;
+    b.addEventListener('click', function(){
+      var row = b.closest('.lm-row');
+      row.querySelectorAll('.lvl-chip').forEach(function(c){
+        c.classList.remove('border-primary','bg-primary','text-on-primary');
+        c.classList.add('border-outline-variant','text-on-surface-variant');
+      });
+      b.classList.add('border-primary','bg-primary','text-on-primary');
+      b.classList.remove('border-outline-variant','text-on-surface-variant');
+    });
+    return b;
+  }
+
+  function buildRows(level){
+    lmRows.innerHTML = "";
+    SKILLS.forEach(function(s){
+      var row = document.createElement('div');
+      row.className = "lm-row flex flex-col sm:flex-row sm:items-center gap-3 bg-surface-container-lowest/60 rounded-xl p-3 border border-outline-variant/30";
+      var left = document.createElement('div');
+      left.className = "flex items-center gap-2 w-36 shrink-0";
+      left.innerHTML = '<div class="w-8 h-8 rounded-lg flex items-center justify-center" style="background:'+s.color+'26"><span class="material-symbols-outlined text-[18px]" style="color:'+s.color+'">'+s.icon+'</span></div><span class="text-body-sm font-body-sm font-semibold text-on-surface">'+s.name+'</span>';
+      var chips = document.createElement('div');
+      chips.className = "flex gap-1.5 flex-wrap";
+      SCHEMES[scheme].forEach(function(l){ chips.appendChild(chip(l, l === level)); });
+      row.appendChild(left);
+      row.appendChild(chips);
+      lmRows.appendChild(row);
+    });
+  }
+
+  function openModal(name, level){
+    currentName = name;
+    lastLevel = level;
+    lmTitle.textContent = "Adjust Levels — " + name;
+    lmProfile.classList.toggle('hidden', name === "Morning Cohort");
+    buildRows(level);
+    modal.classList.remove('hidden');
+    modal.classList.add('flex');
+  }
+
+  var lmScheme = document.getElementById('lmScheme');
+  if(lmScheme) lmScheme.addEventListener('change', function(){
+    scheme = lmScheme.value;
+    var lv = SCHEMES[scheme];
+    lastLevel = lv[Math.min(2, lv.length-1)];
+    buildRows(lastLevel);
+  });
+
+  function closeModal(){
+    modal.classList.add('hidden');
+    modal.classList.remove('flex');
+  }
+
+  document.getElementById('lmClose').addEventListener('click', closeModal);
+  modal.addEventListener('click', function(e){ if(e.target === modal) closeModal(); });
+  document.getElementById('lmSave').addEventListener('click', function(){
+    showToast("Levels updated — " + currentName + (currentName === "Morning Cohort" ? " · class default set." : " was notified."));
+    closeModal();
+  });
+
+  document.querySelectorAll('.level-adjust-btn').forEach(function(btn){
+    btn.addEventListener('click', function(e){
+      e.stopPropagation();
+      var tr = btn.closest('tr');
+      var name = tr.querySelector('td:first-child p').textContent.trim();
+      var badge = tr.querySelector('td:nth-child(2) span');
+      var level = badge ? badge.textContent.trim().replace('+','') : "B1";
+      if(SCHEMES[scheme].indexOf(level) === -1) level = SCHEMES[scheme][Math.min(2, SCHEMES[scheme].length-1)];
+      openModal(name, level);
+    });
+  });
+  document.getElementById('cohortLevelBtn').addEventListener('click', function(){ openModal("Morning Cohort", "B2"); });
+  document.getElementById('classLevelBtn').addEventListener('click', function(){ openModal("Morning Cohort", "B2"); });
 })();
 </script>
 </body>

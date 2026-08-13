@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>LinguaLoop — Account &amp; Settings</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700&family=Inter:wght@400;500;700&display=swap" rel="stylesheet"/>
+<script>
+tailwind.config = {
+  darkMode: "class",
+  theme: { extend: {
+    colors: {
+      "on-tertiary-fixed-variant": "#004e60","error": "#ba1a1a","primary": "#ab3500",
+      "surface-tint": "#ab3500","tertiary-fixed": "#b5ebff","on-secondary": "#ffffff",
+      "skill-listening": "#4CC9F0","secondary": "#8429c8","surface-bright": "#fff8f6",
+      "skill-reading": "#4361EE","on-secondary-container": "#fffbff","on-tertiary-fixed": "#001f28",
+      "surface-container-low": "#fff1ed","surface-container-highest": "#f7ddd5",
+      "skill-writing": "#FB8B24","outline": "#8d7168","skill-speaking": "#B5179E",
+      "on-surface-variant": "#594139","tertiary": "#00677e","background-canvas": "#F8F9FA",
+      "on-tertiary-container": "#003744","on-error-container": "#93000a","on-error": "#ffffff",
+      "on-primary": "#ffffff","surface-container-lowest": "#ffffff","error-container": "#ffdad6",
+      "inverse-surface": "#3c2d28","background": "#fff8f6","secondary-container": "#9e49e3",
+      "tertiary-fixed-dim": "#59d5fb","primary-container": "#ff6b35","surface": "#fff8f6",
+      "primary-fixed-dim": "#ffb59d","on-surface": "#261814","glass-surface": "rgba(255,255,255,0.7)",
+      "on-secondary-fixed-variant": "#6b00af","secondary-fixed-dim": "#e0b6ff",
+      "on-primary-container": "#5f1900","surface-container": "#ffe9e3","tertiary-container": "#00a7cb",
+      "inverse-primary": "#ffb59d","surface-container-high": "#fde3db","inverse-on-surface": "#ffede8",
+      "surface-dim": "#eed5cd","on-secondary-fixed": "#2e004e","on-primary-fixed-variant": "#832600",
+      "surface-variant": "#f7ddd5","on-tertiary": "#ffffff","primary-fixed": "#ffdbd0",
+      "on-primary-fixed": "#390c00","secondary-fixed": "#f2daff","outline-variant": "#e1bfb5",
+      "on-background": "#261814"
+    },
+    borderRadius: { DEFAULT:"0.25rem", lg:"0.5rem", xl:"0.75rem", full:"9999px" },
+    spacing: { "section-padding":"32px","unit":"4px","container-margin":"24px","bento-gap":"12px","gutter":"16px" },
+    fontFamily: {
+      "headline-md":["Lexend","sans-serif"],"display-lg":["Lexend","sans-serif"],
+      "label-caps":["Inter","sans-serif"],"body-sm":["Inter","sans-serif"],
+      "title-sm":["Lexend","sans-serif"],"body-md":["Inter","sans-serif"]
+    },
+    fontSize: {
+      "headline-md":["24px",{lineHeight:"32px",fontWeight:"600"}],
+      "display-lg":["48px",{lineHeight:"56px",letterSpacing:"-0.02em",fontWeight:"700"}],
+      "label-caps":["12px",{lineHeight:"16px",letterSpacing:"0.05em",fontWeight:"700"}],
+      "body-sm":["14px",{lineHeight:"20px",fontWeight:"400"}],
+      "title-sm":["18px",{lineHeight:"24px",fontWeight:"600"}],
+      "body-md":["16px",{lineHeight:"24px",fontWeight:"400"}]
+    }
+  }}
+}
+</script>
+<style>
+.material-symbols-outlined{font-variation-settings:'FILL' 0,'wght' 400,'GRAD' 0,'opsz' 24}
+.material-symbols-outlined[data-weight="fill"]{font-variation-settings:'FILL' 1,'wght' 400,'GRAD' 0,'opsz' 24}
+body{background-color:#fff8f6;background-image:radial-gradient(circle at 15% 50%, rgba(255,107,53,0.08), transparent 25%),radial-gradient(circle at 85% 30%, rgba(67,97,238,0.08), transparent 25%);background-attachment:fixed}
+.glass-card{background-color:rgba(255,255,255,0.7);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,0.4);box-shadow:0 4px 6px -1px rgba(251,139,36,0.15),0 2px 4px -1px rgba(251,139,36,0.1)}
+.blur-blob{position:absolute;border-radius:9999px;filter:blur(80px);z-index:0;pointer-events:none}
+.bento-hover{transition:transform 0.2s cubic-bezier(0.4,0,0.2,1),box-shadow 0.2s cubic-bezier(0.4,0,0.2,1)}
+.bento-hover:hover{transform:translateY(-2px);box-shadow:0 8px 32px -12px rgba(171,53,0,0.1)}
+</style>
+</head>
+<body class="text-on-background font-body-md min-h-screen flex antialiased">
+<!-- Mobile Top App Bar -->
+<header class="md:hidden glass-card fixed top-0 w-full z-50 flex justify-between items-center px-container-margin h-16 border-b border-outline-variant/30">
+  <div class="flex items-center gap-3">
+    <span class="material-symbols-outlined text-primary text-[28px]" data-weight="fill">school</span>
+    <span class="text-title-sm font-title-sm font-bold text-primary">LinguaLoop</span>
+  </div>
+  <div class="flex gap-3 items-center text-primary">
+    <span class="material-symbols-outlined">local_fire_department</span>
+    <a href="23-notifications.html" class="relative"><span class="material-symbols-outlined">notifications</span><span class="absolute -top-1 -right-1 w-4 h-4 bg-error text-on-error text-[9px] font-bold rounded-full flex items-center justify-center">3</span></a>
+  </div>
+</header>
+<!-- SideNavBar (student) -->
+<nav class="hidden md:flex flex-col h-screen p-4 gap-1 bg-surface w-64 border-r border-outline-variant shadow-md shrink-0 sticky top-0 z-40 overflow-y-auto">
+  <div class="flex items-center justify-between px-2 py-6 mb-2">
+    <div class="flex items-center gap-3">
+      <div class="w-10 h-10 rounded-xl bg-primary-container/20 flex items-center justify-center border border-primary-container/30">
+        <span class="material-symbols-outlined text-primary text-2xl" data-weight="fill">school</span>
+      </div>
+      <div>
+        <h1 class="text-title-sm font-title-sm text-primary font-bold tracking-tight">LinguaLoop</h1>
+        <p class="text-label-caps font-label-caps text-on-surface-variant/80" data-ll-logosub>Your English Journey</p>
+      </div>
+    </div>
+    <a href="23-notifications.html" class="relative text-on-surface-variant hover:text-primary transition-colors" title="Notifications">
+      <span class="material-symbols-outlined">notifications</span>
+      <span class="absolute -top-1 -right-1 w-4 h-4 bg-error text-on-error text-[9px] font-bold rounded-full flex items-center justify-center">3</span>
+    </a>
+  </div>
+  <div class="flex flex-col gap-1 flex-grow">
+    <p class="text-label-caps font-label-caps text-on-surface-variant/60 px-4 pb-1">LEARN</p>
+    <a class="text-on-surface-variant flex items-center gap-3 px-4 py-2.5 hover:bg-surface-container-high rounded-xl hover:text-primary transition-colors" href="03-learner-dashboard.html"><span class="material-symbols-outlined">home</span><span class="text-label-caps font-label-caps">Home</span></a>
+    <a class="text-on-surface-variant flex items-center gap-3 px-4 py-2.5 hover:bg-surface-container-high rounded-xl hover:text-primary transition-colors" href="05-study-plan.html"><span class="material-symbols-outlined">menu_book</span><span class="text-label-caps font-label-caps">Study Plan</span></a>
+    <a class="text-on-surface-variant flex items-center gap-3 px-4 py-2.5 hover:bg-surface-container-high rounded-xl hover:text-primary transition-colors" href="06-practice-modes.html"><span class="material-symbols-outlined">school</span><span class="text-label-caps font-label-caps">Practice</span></a>
+    <a class="text-on-surface-variant flex items-center gap-3 px-4 py-2.5 hover:bg-surface-container-high rounded-xl hover:text-primary transition-colors" href="07-writing-feedback.html"><span class="material-symbols-outlined">edit_note</span><span class="text-label-caps font-label-caps">Writing</span></a>
+    <a class="text-on-surface-variant flex items-center gap-3 px-4 py-2.5 hover:bg-surface-container-high rounded-xl hover:text-primary transition-colors" href="08-speaking.html"><span class="material-symbols-outlined">mic</span><span class="text-label-caps font-label-caps">Speaking</span></a>
+    <a class="text-on-surface-variant flex items-center gap-3 px-4 py-2.5 hover:bg-surface-container-high rounded-xl hover:text-primary transition-colors" href="09-progress.html"><span class="material-symbols-outlined">leaderboard</span><span class="text-label-caps font-label-caps">Progress</span></a>
+
+    <p class="text-label-caps font-label-caps text-on-surface-variant/60 px-4 pb-1 pt-4">MY LESSONS</p>
+    <a class="text-on-surface-variant flex items-center gap-3 px-4 py-2.5 hover:bg-surface-container-high rounded-xl hover:text-primary transition-colors" href="20-my-lessons.html"><span class="material-symbols-outlined">auto_stories</span><span class="text-label-caps font-label-caps">My Lessons</span></a>
+    <a class="text-on-surface-variant flex items-center gap-3 px-4 py-2.5 hover:bg-surface-container-high rounded-xl hover:text-primary transition-colors" href="04-session-capture.html"><span class="material-symbols-outlined">add_circle</span><span class="text-label-caps font-label-caps">Add Lesson</span></a>
+    <a class="text-on-surface-variant flex items-center gap-3 px-4 py-2.5 hover:bg-surface-container-high rounded-xl hover:text-primary transition-colors" href="22-language-review.html"><span class="material-symbols-outlined">style</span><span class="text-label-caps font-label-caps">Review</span></a>
+
+    <p class="text-label-caps font-label-caps text-on-surface-variant/60 px-4 pb-1 pt-4">ACCOUNT</p>
+    <a class="bg-primary-container text-on-primary-container rounded-xl flex items-center gap-3 px-4 py-2.5 shadow-sm border border-primary-container/50 scale-[0.98]" href="31-account-settings.html"><span class="material-symbols-outlined" data-weight="fill">settings</span><span class="text-label-caps font-label-caps">Account &amp; Settings</span></a>
+  </div>
+  <a href="30-join-workspace.html?ws=1" class="flex items-center gap-2 px-4 py-2 mb-2 text-label-caps font-label-caps text-on-surface-variant hover:text-primary transition-colors">
+    <span class="material-symbols-outlined text-[18px]">sync_alt</span> Switch workspace
+  </a>
+  <div class="flex items-center gap-3 px-4 py-3 bg-surface-container-lowest/50 rounded-xl border border-outline-variant/30" data-ll-profile>
+    <div class="w-8 h-8 rounded-full bg-tertiary-container flex items-center justify-center text-on-primary text-label-caps font-bold" data-ll-avatar>A</div>
+    <div>
+      <div class="text-body-sm font-bold text-on-surface" data-ll-name>Ahmed K.</div>
+      <div class="text-label-caps text-on-surface-variant" data-ll-sub>Learner · IELTS 6.5</div>
+    </div>
+  </div>
+</nav>
+
+<!-- ===================== MAIN ===================== -->
+<main class="flex-1 w-full max-w-4xl mx-auto p-container-margin pt-24 md:pt-container-margin pb-32 md:pb-container-margin flex flex-col gap-bento-gap relative">
+  <div class="blur-blob w-80 h-80 bg-primary-container/20 -top-20 -right-20"></div>
+  <div class="blur-blob w-72 h-72 bg-skill-reading/10 top-1/2 -left-24"></div>
+
+  <!-- Header -->
+  <header class="relative z-10 flex flex-col gap-1">
+    <div class="flex items-center gap-3">
+      <span class="material-symbols-outlined text-primary text-3xl" data-weight="fill">settings</span>
+      <h1 class="text-headline-md font-headline-md text-on-surface">Account &amp; Settings</h1>
+    </div>
+    <p class="text-body-md text-on-surface-variant">Your profile, goals, privacy and data — all in one place.</p>
+  </header>
+
+  <!-- PROFILE -->
+  <section class="relative z-10 glass-card rounded-2xl p-6 flex flex-col gap-5">
+    <div class="flex items-center justify-between">
+      <h2 class="text-title-sm font-title-sm text-on-surface flex items-center gap-2"><span class="material-symbols-outlined text-primary">person</span>Profile</h2>
+      <button id="saveProfile" class="flex items-center gap-1.5 bg-primary text-on-primary font-semibold px-4 py-2 rounded-xl shadow-[0_4px_0_0_#832600] active:translate-y-[4px] active:shadow-none transition-all"><span class="material-symbols-outlined text-[18px]">save</span>Save</button>
+    </div>
+    <div class="flex items-center gap-4">
+      <div class="w-16 h-16 rounded-2xl bg-tertiary-container flex items-center justify-center text-on-primary font-bold text-2xl shrink-0">A</div>
+      <button class="text-label-caps font-label-caps text-primary hover:underline">Change photo</button>
+    </div>
+    <div class="grid md:grid-cols-2 gap-4">
+      <div>
+        <label class="text-label-caps font-label-caps text-on-surface-variant mb-1 block">FULL NAME</label>
+        <input type="text" value="Ahmed K." class="w-full rounded-xl border-outline-variant bg-surface-container-lowest/60 text-body-md focus:border-primary focus:ring-primary"/>
+      </div>
+      <div>
+        <label class="text-label-caps font-label-caps text-on-surface-variant mb-1 block">EMAIL</label>
+        <input type="email" value="ahmed.k@example.com" class="w-full rounded-xl border-outline-variant bg-surface-container-lowest/60 text-body-md focus:border-primary focus:ring-primary"/>
+      </div>
+      <div>
+        <label class="text-label-caps font-label-caps text-on-surface-variant mb-1 block">NATIVE LANGUAGE</label>
+        <select class="w-full rounded-xl border-outline-variant bg-surface-container-lowest/60 text-body-md focus:border-primary focus:ring-primary"><option>Arabic</option><option>English</option><option>Spanish</option><option>French</option><option>Other…</option></select>
+      </div>
+      <div class="grid grid-cols-2 gap-4">
+        <div>
+          <label class="text-label-caps font-label-caps text-on-surface-variant mb-1 block">TIMEZONE</label>
+          <select class="w-full rounded-xl border-outline-variant bg-surface-container-lowest/60 text-body-md focus:border-primary focus:ring-primary"><option>(GMT+2) Cairo</option><option>(GMT+0) London</option><option>(GMT-5) New York</option></select>
+        </div>
+        <div>
+          <label class="text-label-caps font-label-caps text-on-surface-variant mb-1 block">UI LANGUAGE</label>
+          <select class="w-full rounded-xl border-outline-variant bg-surface-container-lowest/60 text-body-md focus:border-primary focus:ring-primary"><option>English</option><option>العربية</option><option>Español</option></select>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LEARNING GOALS -->
+  <section class="relative z-10 glass-card rounded-2xl p-6 flex flex-col gap-5">
+    <div class="flex items-center justify-between">
+      <h2 class="text-title-sm font-title-sm text-on-surface flex items-center gap-2"><span class="material-symbols-outlined text-primary">flag</span>Learning goals</h2>
+      <button id="saveGoals" class="flex items-center gap-1.5 bg-primary text-on-primary font-semibold px-4 py-2 rounded-xl shadow-[0_4px_0_0_#832600] active:translate-y-[4px] active:shadow-none transition-all"><span class="material-symbols-outlined text-[18px]">save</span>Save</button>
+    </div>
+    <div class="grid md:grid-cols-3 gap-4">
+      <div>
+        <label class="text-label-caps font-label-caps text-on-surface-variant mb-1 block">TARGET EXAM</label>
+        <select id="targetExam" class="w-full rounded-xl border-outline-variant bg-surface-container-lowest/60 text-body-md focus:border-primary focus:ring-primary">
+          <option>IELTS</option><option>TOEFL</option><option>CEFR</option><option>Cambridge</option><option>No exam — general English</option>
+        </select>
+      </div>
+      <div>
+        <label class="text-label-caps font-label-caps text-on-surface-variant mb-1 block">TARGET SCORE</label>
+        <select id="targetScore" class="w-full rounded-xl border-outline-variant bg-surface-container-lowest/60 text-body-md focus:border-primary focus:ring-primary">
+          <option>6.5</option><option>6.0</option><option>7.0</option><option>7.5</option><option>8.0</option>
+        </select>
+      </div>
+      <div>
+        <label class="text-label-caps font-label-caps text-on-surface-variant mb-1 block">TEST DATE</label>
+        <input type="date" value="2026-12-15" class="w-full rounded-xl border-outline-variant bg-surface-container-lowest/60 text-body-md focus:border-primary focus:ring-primary"/>
+      </div>
+    </div>
+    <div>
+      <p class="text-label-caps font-label-caps text-on-surface-variant mb-2">PER-SKILL GOALS</p>
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+        <div class="rounded-xl bg-surface-container-lowest/60 border border-outline-variant/40 p-3 flex items-center justify-between">
+          <span class="flex items-center gap-1.5 text-body-sm font-semibold text-on-surface"><span class="w-2.5 h-2.5 rounded-full bg-skill-reading"></span>Reading</span>
+          <select class="text-body-sm rounded-lg border-outline-variant bg-surface-container-lowest/60"><option>B2</option><option>B1</option><option>C1</option></select>
+        </div>
+        <div class="rounded-xl bg-surface-container-lowest/60 border border-outline-variant/40 p-3 flex items-center justify-between">
+          <span class="flex items-center gap-1.5 text-body-sm font-semibold text-on-surface"><span class="w-2.5 h-2.5 rounded-full bg-skill-listening"></span>Listening</span>
+          <select class="text-body-sm rounded-lg border-outline-variant bg-surface-container-lowest/60"><option>B2</option><option>B1</option><option>C1</option></select>
+        </div>
+        <div class="rounded-xl bg-surface-container-lowest/60 border border-outline-variant/40 p-3 flex items-center justify-between">
+          <span class="flex items-center gap-1.5 text-body-sm font-semibold text-on-surface"><span class="w-2.5 h-2.5 rounded-full bg-skill-writing"></span>Writing</span>
+          <select class="text-body-sm rounded-lg border-outline-variant bg-surface-container-lowest/60"><option>B1</option><option>A2</option><option>B2</option></select>
+        </div>
+        <div class="rounded-xl bg-surface-container-lowest/60 border border-outline-variant/40 p-3 flex items-center justify-between">
+          <span class="flex items-center gap-1.5 text-body-sm font-semibold text-on-surface"><span class="w-2.5 h-2.5 rounded-full bg-skill-speaking"></span>Speaking</span>
+          <select class="text-body-sm rounded-lg border-outline-variant bg-surface-container-lowest/60"><option>B1</option><option>A2</option><option>B2</option></select>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECURITY -->
+  <section class="relative z-10 glass-card rounded-2xl p-6 flex flex-col gap-5">
+    <h2 class="text-title-sm font-title-sm text-on-surface flex items-center gap-2"><span class="material-symbols-outlined text-primary">lock</span>Security</h2>
+    <div class="flex flex-col divide-y divide-outline-variant/30">
+      <div class="flex items-center justify-between py-3 gap-3 flex-wrap">
+        <div class="flex items-center gap-3">
+          <span class="material-symbols-outlined text-on-surface-variant">key</span>
+          <div><p class="text-body-md text-on-surface">Password</p><p class="text-body-sm text-on-surface-variant">Last changed 2 months ago</p></div>
+        </div>
+        <button class="text-primary font-semibold px-4 py-2 rounded-xl hover:bg-primary-container/15 transition-colors">Change password</button>
+      </div>
+      <div class="flex items-center justify-between py-3 gap-3 flex-wrap">
+        <div class="flex items-center gap-3">
+          <span class="material-symbols-outlined text-on-surface-variant">link</span>
+          <div><p class="text-body-md text-on-surface">Connected identities</p><p class="text-body-sm text-on-surface-variant">Google · Microsoft — one account, one progress</p></div>
+        </div>
+        <button class="text-primary font-semibold px-4 py-2 rounded-xl hover:bg-primary-container/15 transition-colors">Manage</button>
+      </div>
+      <div class="flex items-center justify-between py-3 gap-3 flex-wrap">
+        <div class="flex items-center gap-3">
+          <span class="material-symbols-outlined text-on-surface-variant">verified_user</span>
+          <div><p class="text-body-md text-on-surface">Two-factor authentication</p><p class="text-body-sm text-on-surface-variant">Extra security at sign-in</p></div>
+        </div>
+        <button class="toggle-switch on relative w-11 h-6 rounded-full bg-primary shrink-0" aria-pressed="true"><span class="toggle-knob absolute top-0.5 right-0.5 w-5 h-5 rounded-full bg-white shadow"></span></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRIVACY & CONSENT -->
+  <section class="relative z-10 glass-card rounded-2xl p-6 flex flex-col gap-5">
+    <div class="flex items-center justify-between">
+      <h2 class="text-title-sm font-title-sm text-on-surface flex items-center gap-2"><span class="material-symbols-outlined text-primary">privacy_tip</span>Privacy &amp; consent</h2>
+      <button id="savePrivacy" class="flex items-center gap-1.5 bg-primary text-on-primary font-semibold px-4 py-2 rounded-xl shadow-[0_4px_0_0_#832600] active:translate-y-[4px] active:shadow-none transition-all"><span class="material-symbols-outlined text-[18px]">save</span>Save</button>
+    </div>
+    <div class="bg-tertiary/5 border-l-4 border-l-tertiary rounded-xl p-4 flex items-start gap-3">
+      <span class="material-symbols-outlined text-tertiary mt-0.5" data-weight="fill">auto_awesome</span>
+      <p class="text-body-sm text-on-surface-variant">LinguaLoop uses AI to grade your writing and speaking. Your recordings are transcribed, processed and shared only with your teacher — never sold. You can turn recording off anytime.</p>
+    </div>
+    <div class="flex flex-col divide-y divide-outline-variant/30">
+      <label class="flex items-center justify-between gap-4 py-3 cursor-pointer">
+        <span class="flex items-center gap-3">
+          <span class="material-symbols-outlined text-skill-speaking">mic</span>
+          <span class="text-body-md text-on-surface">Record my speaking for AI feedback</span>
+        </span>
+        <span class="toggle-switch on relative w-11 h-6 rounded-full bg-primary shrink-0"><span class="toggle-knob absolute top-0.5 right-0.5 w-5 h-5 rounded-full bg-white shadow"></span></span>
+      </label>
+      <label class="flex items-center justify-between gap-4 py-3 cursor-pointer">
+        <span class="flex items-center gap-3">
+          <span class="material-symbols-outlined text-skill-reading">visibility</span>
+          <span class="text-body-md text-on-surface">Show my progress to my teacher</span>
+        </span>
+        <span class="toggle-switch on relative w-11 h-6 rounded-full bg-primary shrink-0"><span class="toggle-knob absolute top-0.5 right-0.5 w-5 h-5 rounded-full bg-white shadow"></span></span>
+      </label>
+      <label class="flex items-center justify-between gap-4 py-3 cursor-pointer">
+        <span class="flex items-center gap-3">
+          <span class="material-symbols-outlined text-skill-writing">leaderboard</span>
+          <span class="text-body-md text-on-surface">Appear on the class leaderboard</span>
+        </span>
+        <span class="toggle-switch relative w-11 h-6 rounded-full bg-outline-variant shrink-0"><span class="toggle-knob absolute top-0.5 left-0.5 w-5 h-5 rounded-full bg-white shadow"></span></span>
+      </label>
+      <label class="flex items-center justify-between gap-4 py-3 cursor-pointer">
+        <span class="flex items-center gap-3">
+          <span class="material-symbols-outlined text-tertiary">schedule</span>
+          <span class="text-body-md text-on-surface">Keep my recordings for 90 days</span>
+        </span>
+        <span class="toggle-switch on relative w-11 h-6 rounded-full bg-primary shrink-0"><span class="toggle-knob absolute top-0.5 right-0.5 w-5 h-5 rounded-full bg-white shadow"></span></span>
+      </label>
+    </div>
+  </section>
+
+  <!-- NOTIFICATIONS + SUBSCRIPTION -->
+  <section class="relative z-10 grid grid-cols-1 md:grid-cols-2 gap-bento-gap">
+    <a href="23-notifications.html" class="glass-card rounded-2xl p-6 flex items-center gap-4 bento-hover group">
+      <div class="w-12 h-12 rounded-xl bg-primary-container/20 text-primary flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform"><span class="material-symbols-outlined" data-weight="fill">notifications</span></div>
+      <div class="flex-1">
+        <p class="text-title-sm font-title-sm text-on-surface">Notifications</p>
+        <p class="text-body-sm text-on-surface-variant">Reminders, teacher updates and delivery preferences</p>
+      </div>
+      <span class="material-symbols-outlined text-on-surface-variant/50 group-hover:text-primary transition-colors">chevron_right</span>
+    </a>
+    <div class="glass-card rounded-2xl p-6 flex items-center gap-4">
+      <div class="w-12 h-12 rounded-xl bg-tertiary/10 text-tertiary flex items-center justify-center shrink-0"><span class="material-symbols-outlined" data-weight="fill">workspace_premium</span></div>
+      <div class="flex-1">
+        <p class="text-title-sm font-title-sm text-on-surface">Free plan</p>
+        <p class="text-body-sm text-on-surface-variant">Capture + practice included. Unlimited AI feedback with Plus.</p>
+      </div>
+      <button id="upgradeBtn" class="bg-primary text-on-primary font-semibold px-4 py-2 rounded-xl shadow-[0_4px_0_0_#832600] active:translate-y-[4px] active:shadow-none transition-all shrink-0">Upgrade</button>
+    </div>
+  </section>
+
+  <!-- DATA -->
+  <section class="relative z-10 glass-card rounded-2xl p-6 flex flex-col gap-4">
+    <h2 class="text-title-sm font-title-sm text-on-surface flex items-center gap-2"><span class="material-symbols-outlined text-primary">database</span>Your data</h2>
+    <div class="flex flex-col gap-2">
+      <button id="exportBtn" class="flex items-center justify-between w-full rounded-xl border border-outline-variant/50 bg-surface-container-lowest/60 px-4 py-3 hover:border-primary transition-colors text-left">
+        <span class="flex items-center gap-3"><span class="material-symbols-outlined text-on-surface-variant">file_download</span><span class="text-body-md text-on-surface">Export my data</span><span class="text-body-sm text-on-surface-variant">JSON · lessons, progress, recordings</span></span>
+        <span class="material-symbols-outlined text-on-surface-variant/50">chevron_right</span>
+      </button>
+      <button id="deleteBtn" class="flex items-center justify-between w-full rounded-xl border border-error/30 bg-error-container/10 px-4 py-3 hover:border-error transition-colors text-left">
+        <span class="flex items-center gap-3"><span class="material-symbols-outlined text-error">delete_forever</span><span class="text-body-md text-error font-semibold">Delete my account and data</span></span>
+        <span class="material-symbols-outlined text-error">chevron_right</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- Logout -->
+  <div class="relative z-10 flex items-center justify-between">
+    <p class="text-body-sm text-on-surface-variant">Signed in as Ahmed K. · Learner</p>
+    <a href="29-auth.html" class="flex items-center gap-2 text-on-surface-variant font-semibold px-4 py-2.5 rounded-xl hover:bg-surface-container-high hover:text-error transition-colors">
+      <span class="material-symbols-outlined text-[18px]">logout</span>Log out
+    </a>
+  </div>
+</main>
+
+<!-- Delete confirmation modal -->
+<div id="deleteModal" class="fixed inset-0 z-[100] hidden items-center justify-center bg-on-surface/40 backdrop-blur-sm p-container-margin">
+  <div class="glass-card rounded-2xl w-full max-w-md p-6 flex flex-col gap-4">
+    <div class="flex items-start justify-between gap-3">
+      <div class="flex items-center gap-2 text-error">
+        <span class="material-symbols-outlined" data-weight="fill">warning</span>
+        <h3 class="text-title-sm font-title-sm font-bold">Delete account?</h3>
+      </div>
+      <button id="dlClose" type="button" class="text-on-surface-variant hover:text-error transition-colors p-1"><span class="material-symbols-outlined">close</span></button>
+    </div>
+    <p class="text-body-sm text-on-surface-variant">This permanently deletes your lessons, progress, recordings and account. This cannot be undone — export your data first if you want a copy.</p>
+    <div class="flex flex-col gap-2">
+      <label class="flex items-center gap-2 text-body-sm text-on-surface cursor-pointer"><input type="checkbox" id="dlConfirm" class="accent-[#ba1a1a]"/>I understand — delete everything</label>
+      <button id="dlDelete" disabled class="w-full bg-error text-on-error font-semibold py-3 rounded-xl opacity-40 cursor-not-allowed transition-opacity">Delete my account</button>
+    </div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div id="toast" class="fixed top-6 left-1/2 -translate-x-1/2 z-[110] hidden">
+  <div class="flex items-center gap-2 bg-on-surface text-inverse-on-surface px-5 py-3 rounded-xl shadow-lg">
+    <span class="material-symbols-outlined text-skill-listening" data-weight="fill">check_circle</span>
+    <span id="toastMsg" class="text-body-sm font-semibold">Saved!</span>
+  </div>
+</div>
+
+<script>
+(function(){
+  function $(id){ return document.getElementById(id); }
+  function showToast(msg){
+    $('toastMsg').textContent = msg;
+    $('toast').classList.remove('hidden');
+    setTimeout(function(){ $('toast').classList.add('hidden'); }, 3500);
+  }
+  document.querySelectorAll('.toggle-switch').forEach(function(sw){
+    sw.addEventListener('click', function(e){
+      e.preventDefault();
+      var on = sw.classList.contains('on');
+      if(on){
+        sw.classList.remove('on','bg-primary'); sw.classList.add('bg-outline-variant');
+        var k = sw.querySelector('.toggle-knob'); if(k){ k.classList.remove('right-0.5'); k.classList.add('left-0.5'); }
+      } else {
+        sw.classList.add('on','bg-primary'); sw.classList.remove('bg-outline-variant');
+        var k = sw.querySelector('.toggle-knob'); if(k){ k.classList.add('right-0.5'); k.classList.remove('left-0.5'); }
+      }
+    });
+  });
+  $('saveProfile').addEventListener('click', function(){ showToast('Profile saved.'); });
+  $('saveGoals').addEventListener('click', function(){ showToast('Goals updated — your Progress reflects the new target.'); });
+  $('savePrivacy').addEventListener('click', function(){ showToast('Privacy settings saved.'); });
+  $('upgradeBtn').addEventListener('click', function(){ showToast('Upgrade flow coming soon — billing is planned for launch.'); });
+  $('exportBtn').addEventListener('click', function(){ showToast('Export requested — we\u2019ll email your data within 24h.'); });
+
+  $('deleteBtn').addEventListener('click', function(){
+    $('deleteModal').classList.remove('hidden');
+    $('deleteModal').classList.add('flex');
+  });
+  $('dlClose').addEventListener('click', function(){
+    $('deleteModal').classList.add('hidden');
+    $('deleteModal').classList.remove('flex');
+  });
+  $('deleteModal').addEventListener('click', function(e){ if(e.target === $('deleteModal')) $('dlClose').click(); });
+  $('dlConfirm').addEventListener('change', function(){
+    $('dlDelete').disabled = !this.checked;
+    $('dlDelete').classList.toggle('opacity-40', !this.checked);
+    $('dlDelete').classList.toggle('cursor-not-allowed', !this.checked);
+  });
+  $('dlDelete').addEventListener('click', function(){
+    $('deleteModal').classList.add('hidden');
+    $('deleteModal').classList.remove('flex');
+    window.location.href = '29-auth.html';
+  });
+})();
+</script>
+<script src="lingualoop.js"></script>
+</body>
+</html>

@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LinguaLoop — Sign in</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+<script>
+tailwind.config = {
+  darkMode: "class",
+  theme: { extend: {
+    colors: {
+      "on-tertiary-fixed-variant": "#004e60","error": "#ba1a1a","primary": "#ab3500",
+      "surface-tint": "#ab3500","tertiary-fixed": "#b5ebff","on-secondary": "#ffffff",
+      "skill-listening": "#4CC9F0","secondary": "#8429c8","surface-bright": "#fff8f6",
+      "skill-reading": "#4361EE","on-secondary-container": "#fffbff","on-tertiary-fixed": "#001f28",
+      "surface-container-low": "#fff1ed","surface-container-highest": "#f7ddd5",
+      "skill-writing": "#FB8B24","outline": "#8d7168","skill-speaking": "#B5179E",
+      "on-surface-variant": "#594139","tertiary": "#00677e","background-canvas": "#F8F9FA",
+      "on-tertiary-container": "#003744","on-error-container": "#93000a","on-error": "#ffffff",
+      "on-primary": "#ffffff","surface-container-lowest": "#ffffff","error-container": "#ffdad6",
+      "inverse-surface": "#3c2d28","background": "#fff8f6","secondary-container": "#9e49e3",
+      "tertiary-fixed-dim": "#59d5fb","primary-container": "#ff6b35","surface": "#fff8f6",
+      "primary-fixed-dim": "#ffb59d","on-surface": "#261814","glass-surface": "rgba(255,255,255,0.7)",
+      "on-secondary-fixed-variant": "#6b00af","secondary-fixed-dim": "#e0b6ff",
+      "on-primary-container": "#5f1900","surface-container": "#ffe9e3","tertiary-container": "#00a7cb",
+      "inverse-primary": "#ffb59d","surface-container-high": "#fde3db","inverse-on-surface": "#ffede8",
+      "surface-dim": "#eed5cd","on-secondary-fixed": "#2e004e","on-primary-fixed-variant": "#832600",
+      "surface-variant": "#f7ddd5","on-tertiary": "#ffffff","primary-fixed": "#ffdbd0",
+      "on-primary-fixed": "#390c00","secondary-fixed": "#f2daff","outline-variant": "#e1bfb5",
+      "on-background": "#261814"
+    },
+    borderRadius: { DEFAULT:"0.25rem", lg:"0.5rem", xl:"0.75rem", full:"9999px", "3xl":"1.5rem", "4xl":"2rem" },
+    spacing: { "section-padding":"32px","unit":"4px","container-margin":"24px","bento-gap":"12px","gutter":"16px" },
+    fontFamily: {
+      "headline-md":["Lexend","sans-serif"],"display-lg":["Lexend","sans-serif"],
+      "label-caps":["Inter","sans-serif"],"body-sm":["Inter","sans-serif"],
+      "display-lg-mobile":["Lexend","sans-serif"],"title-sm":["Lexend","sans-serif"],
+      "body-md":["Inter","sans-serif"]
+    },
+    fontSize: {
+      "headline-md":["24px",{lineHeight:"32px",fontWeight:"600"}],
+      "display-lg":["48px",{lineHeight:"56px",letterSpacing:"-0.02em",fontWeight:"700"}],
+      "label-caps":["12px",{lineHeight:"16px",letterSpacing:"0.05em",fontWeight:"700"}],
+      "body-sm":["14px",{lineHeight:"20px",fontWeight:"400"}],
+      "display-lg-mobile":["32px",{lineHeight:"40px",letterSpacing:"-0.01em",fontWeight:"700"}],
+      "title-sm":["18px",{lineHeight:"24px",fontWeight:"600"}],
+      "body-md":["16px",{lineHeight:"24px",fontWeight:"400"}]
+    }
+  }}
+}
+</script>
+<style>
+.glass-card{background-color:rgba(255,255,255,0.7);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,0.4);box-shadow:0 8px 32px 0 rgba(171,53,0,0.05)}
+.material-symbols-outlined{font-variation-settings:'FILL' 0,'wght' 400,'GRAD' 0,'opsz' 24}
+.material-symbols-outlined[data-weight="fill"]{font-variation-settings:'FILL' 1,'wght' 400,'GRAD' 0,'opsz' 24}
+body{background-color:#fff8f6;background-image:radial-gradient(circle at 15% 50%,rgba(255,107,53,0.12),transparent 45%),radial-gradient(circle at 85% 30%,rgba(76,201,240,0.10),transparent 45%),radial-gradient(circle at 50% 80%,rgba(181,23,158,0.08),transparent 45%);background-attachment:fixed;min-height:100vh}
+.btn-pop{box-shadow:0 4px 0 0 #832600;transition:transform .08s ease,box-shadow .08s ease}
+.btn-pop:active{transform:translateY(4px);box-shadow:none}
+@keyframes fadein{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.animate-fadein{animation:fadein .45s cubic-bezier(0.34,1.56,0.64,1)}
+@media (prefers-reduced-motion: reduce){
+  .animate-fadein{animation:none !important}
+  .btn-pop{transition:none !important}
+}
+</style>
+</head>
+<body class="text-on-surface antialiased overflow-x-hidden">
+
+<!-- Decorative blur blobs -->
+<div class="fixed inset-0 pointer-events-none overflow-hidden -z-10">
+  <div class="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] rounded-full bg-primary-container/25 blur-[100px]"></div>
+  <div class="absolute top-[20%] right-[-5%] w-[30%] h-[30%] rounded-full bg-skill-listening/25 blur-[80px]"></div>
+  <div class="absolute bottom-[-10%] left-[20%] w-[50%] h-[50%] rounded-full bg-skill-speaking/15 blur-[120px]"></div>
+</div>
+
+<main class="min-h-screen flex flex-col items-center justify-center p-container-margin md:py-16">
+  <div class="w-full max-w-md glass-card rounded-4xl p-8 md:p-10 relative overflow-hidden flex flex-col gap-6">
+
+    <!-- Brand mark -->
+    <div class="flex items-center justify-center gap-3">
+      <div class="w-12 h-12 rounded-full bg-primary-container flex items-center justify-center text-2xl shadow-[0_4px_16px_-4px_rgba(255,107,53,0.4)]">🎈</div>
+      <span class="text-title-sm font-headline-md font-bold text-primary">LinguaLoop</span>
+    </div>
+
+    <!-- ============ STATE: LOGIN ============ -->
+    <section id="st-login" class="state flex flex-col gap-5 animate-fadein">
+      <div class="text-center space-y-1.5">
+        <h1 class="font-display-lg-mobile text-display-lg-mobile text-primary leading-tight">Welcome back</h1>
+        <p class="font-body-sm text-body-sm text-on-surface-variant">Sign in to keep your streak alive 🔥</p>
+      </div>
+      <div class="flex flex-col gap-3">
+        <button type="button" class="sso-btn flex items-center justify-center gap-2.5 w-full py-3 rounded-xl border border-outline-variant bg-surface-container-lowest/70 hover:bg-surface-container-high transition-colors font-body-sm font-semibold">
+          <svg class="w-5 h-5" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.77h3.57c2.08-1.92 3.27-4.74 3.27-8.1z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84A11 11 0 0 0 12 23z"/><path fill="#FBBC05" d="M5.84 14.1a6.6 6.6 0 0 1 0-4.2V7.06H2.18a11 11 0 0 0 0 9.88l3.66-2.84z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15A11 11 0 0 0 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/></svg>
+          Continue with Google
+        </button>
+        <button type="button" class="sso-btn flex items-center justify-center gap-2.5 w-full py-3 rounded-xl border border-outline-variant bg-surface-container-lowest/70 hover:bg-surface-container-high transition-colors font-body-sm font-semibold">
+          <svg class="w-5 h-5" viewBox="0 0 24 24"><path fill="#F25022" d="M1 1h10v10H1z"/><path fill="#7FBA00" d="M13 1h10v10H13z"/><path fill="#00A4EF" d="M1 13h10v10H1z"/><path fill="#FFB900" d="M13 13h10v10H13z"/></svg>
+          Continue with Microsoft
+        </button>
+      </div>
+      <div class="flex items-center gap-3 text-on-surface-variant/60">
+        <span class="flex-1 h-px bg-outline-variant"></span>
+        <span class="text-label-caps font-label-caps">OR</span>
+        <span class="flex-1 h-px bg-outline-variant"></span>
+      </div>
+      <form class="flex flex-col gap-3" id="loginForm">
+        <div>
+          <label class="text-label-caps font-label-caps text-on-surface-variant mb-1 block" for="loginEmail">EMAIL</label>
+          <input id="loginEmail" type="email" placeholder="you@example.com" class="w-full rounded-xl border-outline-variant bg-surface-container-lowest/70 text-body-md focus:border-primary focus:ring-primary"/>
+        </div>
+        <div>
+          <div class="flex items-center justify-between mb-1">
+            <label class="text-label-caps font-label-caps text-on-surface-variant" for="loginPass">PASSWORD</label>
+            <button type="button" id="goForgot" class="text-label-caps font-label-caps text-primary hover:underline">Forgot password?</button>
+          </div>
+          <input id="loginPass" type="password" placeholder="••••••••" class="w-full rounded-xl border-outline-variant bg-surface-container-lowest/70 text-body-md focus:border-primary focus:ring-primary"/>
+        </div>
+        <p id="loginErr" class="hidden text-body-sm text-error flex items-center gap-1"><span class="material-symbols-outlined text-[16px]">error</span>Wrong email or password. Try again, or reset it below.</p>
+        <button type="submit" class="btn-pop w-full bg-primary text-on-primary font-headline-md text-headline-md py-3.5 rounded-full flex items-center justify-center gap-2 hover:bg-on-primary-fixed-variant transition-colors">
+          Sign in <span class="material-symbols-outlined">arrow_forward</span>
+        </button>
+      </form>
+      <p class="text-center font-body-sm text-body-sm text-on-surface-variant">New to LinguaLoop? <button type="button" id="goRegister" class="text-primary font-bold hover:underline">Create an account</button></p>
+    </section>
+
+    <!-- ============ STATE: REGISTER ============ -->
+    <section id="st-register" class="state hidden flex-col gap-5 animate-fadein">
+      <div class="text-center space-y-1.5">
+        <h1 class="font-display-lg-mobile text-display-lg-mobile text-primary leading-tight">Create your account</h1>
+        <p class="font-body-sm text-body-sm text-on-surface-variant">Free to start — your lessons, your pace.</p>
+      </div>
+      <form class="flex flex-col gap-3" id="registerForm">
+        <div>
+          <label class="text-label-caps font-label-caps text-on-surface-variant mb-1 block" for="regName">FULL NAME</label>
+          <input id="regName" type="text" placeholder="Ahmed Khaled" class="w-full rounded-xl border-outline-variant bg-surface-container-lowest/70 text-body-md focus:border-primary focus:ring-primary"/>
+        </div>
+        <div>
+          <label class="text-label-caps font-label-caps text-on-surface-variant mb-1 block" for="regEmail">EMAIL</label>
+          <input id="regEmail" type="email" placeholder="you@example.com" class="w-full rounded-xl border-outline-variant bg-surface-container-lowest/70 text-body-md focus:border-primary focus:ring-primary"/>
+        </div>
+        <div>
+          <label class="text-label-caps font-label-caps text-on-surface-variant mb-1 block" for="regPass">PASSWORD</label>
+          <input id="regPass" type="password" placeholder="8+ characters" class="w-full rounded-xl border-outline-variant bg-surface-container-lowest/70 text-body-md focus:border-primary focus:ring-primary"/>
+        </div>
+        <div>
+          <p class="text-label-caps font-label-caps text-on-surface-variant mb-2">I AM A…</p>
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" data-role="student" class="role-card is-active rounded-xl border-2 border-primary bg-primary-container/10 p-4 flex flex-col items-center gap-1.5 transition-all">
+              <span class="material-symbols-outlined text-primary" data-weight="fill">school</span>
+              <span class="font-body-sm font-bold text-on-surface">Student</span>
+              <span class="text-[11px] text-on-surface-variant text-center">Learn and practice</span>
+            </button>
+            <button type="button" data-role="teacher" class="role-card rounded-xl border-2 border-outline-variant p-4 flex flex-col items-center gap-1.5 transition-all hover:border-primary">
+              <span class="material-symbols-outlined text-on-surface-variant" data-weight="fill">co_present</span>
+              <span class="font-body-sm font-bold text-on-surface">Teacher</span>
+              <span class="text-[11px] text-on-surface-variant text-center">Teach a class</span>
+            </button>
+          </div>
+          <p class="text-[11px] text-on-surface-variant mt-1.5">Invited to a class? Sign in instead — the invite link will connect you.</p>
+        </div>
+        <p id="regErr" class="hidden text-body-sm text-error flex items-center gap-1"><span class="material-symbols-outlined text-[16px]">error</span>Please fill all fields — password needs 8+ characters.</p>
+        <button type="submit" class="btn-pop w-full bg-primary text-on-primary font-headline-md text-headline-md py-3.5 rounded-full flex items-center justify-center gap-2 hover:bg-on-primary-fixed-variant transition-colors">
+          Create account <span class="material-symbols-outlined">arrow_forward</span>
+        </button>
+      </form>
+      <p class="text-center font-body-sm text-body-sm text-on-surface-variant">Already have an account? <button type="button" id="backLogin" class="text-primary font-bold hover:underline">Sign in</button></p>
+    </section>
+
+    <!-- ============ STATE: EMAIL VERIFICATION ============ -->
+    <section id="st-verify" class="state hidden flex-col gap-5 animate-fadein text-center">
+      <div class="mx-auto w-16 h-16 rounded-full bg-tertiary/10 text-tertiary flex items-center justify-center">
+        <span class="material-symbols-outlined text-3xl" data-weight="fill">mail</span>
+      </div>
+      <div class="space-y-1.5">
+        <h1 class="font-display-lg-mobile text-display-lg-mobile text-primary leading-tight">Check your inbox</h1>
+        <p class="font-body-sm text-body-sm text-on-surface-variant">We sent a verification link to <span id="verifyEmail" class="font-bold text-on-surface">you@example.com</span>. Click it to activate your account.</p>
+      </div>
+      <div class="bg-surface-container-low rounded-xl p-4 border border-outline-variant/30">
+        <p class="text-label-caps font-label-caps text-on-surface-variant mb-2">Haven't got it?</p>
+        <div class="flex gap-2">
+          <button type="button" id="resendBtn" class="flex-1 py-2.5 rounded-xl bg-surface-container-high text-on-surface font-semibold hover:bg-surface-container-highest transition-colors">Resend email</button>
+          <button type="button" id="resendChange" class="flex-1 py-2.5 rounded-xl border border-outline-variant text-on-surface-variant font-semibold hover:bg-surface-container-high transition-colors">Change email</button>
+        </div>
+      </div>
+      <button type="button" id="verifyDemo" class="btn-pop w-full bg-primary text-on-primary font-headline-md text-headline-md py-3.5 rounded-full flex items-center justify-center gap-2 hover:bg-on-primary-fixed-variant transition-colors">
+        I've verified — continue <span class="material-symbols-outlined">arrow_forward</span>
+      </button>
+    </section>
+
+    <!-- ============ STATE: VERIFIED (role landing) ============ -->
+    <section id="st-verified" class="state hidden flex-col gap-5 animate-fadein text-center">
+      <div class="mx-auto w-16 h-16 rounded-full bg-tertiary/10 text-tertiary flex items-center justify-center">
+        <span class="material-symbols-outlined text-3xl" data-weight="fill">verified</span>
+      </div>
+      <div class="space-y-1.5">
+        <h1 class="font-display-lg-mobile text-display-lg-mobile text-primary leading-tight">You're in!</h1>
+        <p class="font-body-sm text-body-sm text-on-surface-variant">Account verified. Heading to your workspace…</p>
+      </div>
+      <a id="landingLink" href="03-learner-dashboard.html" class="btn-pop w-full bg-primary text-on-primary font-headline-md text-headline-md py-3.5 rounded-full flex items-center justify-center gap-2 hover:bg-on-primary-fixed-variant transition-colors">
+        Continue <span class="material-symbols-outlined">arrow_forward</span>
+      </a>
+    </section>
+
+    <!-- ============ STATE: FORGOT ============ -->
+    <section id="st-forgot" class="state hidden flex-col gap-5 animate-fadein">
+      <div class="text-center space-y-1.5">
+        <h1 class="font-display-lg-mobile text-display-lg-mobile text-primary leading-tight">Reset password</h1>
+        <p class="font-body-sm text-body-sm text-on-surface-variant">We'll email you a secure reset link.</p>
+      </div>
+      <form class="flex flex-col gap-3" id="forgotForm">
+        <div>
+          <label class="text-label-caps font-label-caps text-on-surface-variant mb-1 block" for="forgotEmail">EMAIL</label>
+          <input id="forgotEmail" type="email" placeholder="you@example.com" class="w-full rounded-xl border-outline-variant bg-surface-container-lowest/70 text-body-md focus:border-primary focus:ring-primary"/>
+        </div>
+        <button type="submit" class="btn-pop w-full bg-primary text-on-primary font-headline-md text-headline-md py-3.5 rounded-full flex items-center justify-center gap-2 hover:bg-on-primary-fixed-variant transition-colors">
+          Send reset link <span class="material-symbols-outlined">arrow_forward</span>
+        </button>
+      </form>
+      <p class="text-center font-body-sm text-body-sm text-on-surface-variant"><button type="button" id="backLogin2" class="text-primary font-bold hover:underline">Back to sign in</button></p>
+    </section>
+
+    <!-- ============ STATE: RESET SENT ============ -->
+    <section id="st-reset-sent" class="state hidden flex-col gap-5 animate-fadein text-center">
+      <div class="mx-auto w-16 h-16 rounded-full bg-tertiary/10 text-tertiary flex items-center justify-center">
+        <span class="material-symbols-outlined text-3xl" data-weight="fill">mark_email_read</span>
+      </div>
+      <div class="space-y-1.5">
+        <h1 class="font-display-lg-mobile text-display-lg-mobile text-primary leading-tight">Link sent</h1>
+        <p class="font-body-sm text-body-sm text-on-surface-variant">If an account exists for <span id="resetEmail" class="font-bold text-on-surface">you@example.com</span>, a reset link is on its way. It expires in 30 minutes.</p>
+      </div>
+      <button type="button" id="backLogin3" class="btn-pop w-full bg-primary text-on-primary font-headline-md text-headline-md py-3.5 rounded-full hover:bg-on-primary-fixed-variant transition-colors">Back to sign in</button>
+    </section>
+
+    <!-- Footer -->
+    <p class="text-center text-label-caps font-label-caps text-on-surface-variant">© 2024 LinguaLoop · Empowering learners worldwide</p>
+  </div>
+</main>
+
+<script>
+(function(){
+  var STATES = ["login","register","verify","verified","forgot","reset-sent"];
+  var chosenRole = "student";
+
+  function show(name){
+    document.querySelectorAll('.state').forEach(function(s){ s.classList.add('hidden'); });
+    document.getElementById('st-' + name).classList.remove('hidden');
+  }
+  function showErr(id, on){
+    document.getElementById(id).classList.toggle('hidden', !on);
+  }
+  document.getElementById('goRegister').addEventListener('click', function(){ show('register'); });
+  document.getElementById('backLogin').addEventListener('click', function(){ show('login'); });
+  document.getElementById('backLogin2').addEventListener('click', function(){ show('login'); });
+  document.getElementById('backLogin3').addEventListener('click', function(){ show('login'); });
+  document.getElementById('goForgot').addEventListener('click', function(){ show('forgot'); });
+
+  document.querySelectorAll('.role-card').forEach(function(card){
+    card.addEventListener('click', function(){
+      chosenRole = card.getAttribute('data-role');
+      document.querySelectorAll('.role-card').forEach(function(c){
+        c.classList.remove('is-active','border-primary','bg-primary-container/10');
+        c.classList.add('border-outline-variant');
+        c.querySelector('.material-symbols-outlined').classList.remove('text-primary');
+        c.querySelector('.material-symbols-outlined').classList.add('text-on-surface-variant');
+      });
+      card.classList.add('is-active','border-primary','bg-primary-container/10');
+      card.classList.remove('border-outline-variant');
+      card.querySelector('.material-symbols-outlined').classList.add('text-primary');
+      card.querySelector('.material-symbols-outlined').classList.remove('text-on-surface-variant');
+    });
+  });
+
+  document.getElementById('loginForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    var em = document.getElementById('loginEmail').value.trim();
+    var pw = document.getElementById('loginPass').value;
+    if(!em || !pw){ showErr('loginErr', true); return; }
+    // demo: any email/password signs in; landing depends on role context (teacher demo account lands on teacher shell)
+    if(em.toLowerCase().indexOf('nancy') > -1 || em.toLowerCase().indexOf('teacher') > -1){
+      window.location.href = '01-teacher-dashboard.html';
+    } else {
+      window.location.href = '03-learner-dashboard.html';
+    }
+  });
+
+  document.getElementById('registerForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    var name = document.getElementById('regName').value.trim();
+    var em = document.getElementById('regEmail').value.trim();
+    var pw = document.getElementById('regPass').value;
+    if(!name || !em || pw.length < 8){
+      document.getElementById('regErr').classList.remove('hidden');
+      return;
+    }
+    document.getElementById('regErr').classList.add('hidden');
+    document.getElementById('verifyEmail').textContent = em;
+    show('verify');
+  });
+  document.getElementById('verifyDemo').addEventListener('click', function(){
+    document.getElementById('landingLink').href = chosenRole === 'teacher' ? '01-teacher-dashboard.html' : '03-learner-dashboard.html';
+    show('verified');
+  });
+  document.getElementById('resendBtn').addEventListener('click', function(){
+    this.textContent = 'Sent ✓';
+    var that = this;
+    setTimeout(function(){ that.textContent = 'Resend email'; }, 2500);
+  });
+  document.getElementById('resendChange').addEventListener('click', function(){ show('register'); });
+
+  document.getElementById('forgotForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    document.getElementById('resetEmail').textContent = document.getElementById('forgotEmail').value.trim() || 'you@example.com';
+    show('reset-sent');
+  });
+})();
+</script>
+</body>
+</html>

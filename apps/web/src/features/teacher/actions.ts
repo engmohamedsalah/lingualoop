@@ -1,0 +1,270 @@
+"use server";
+
+import { z } from "zod";
+import { prisma } from "@lingualoop/db";
+import { suggestLessonContent } from "@lingualoop/ai";
+import type { NewLearningItemInput, QuestionType, TeacherPrepSuggestion } from "@lingualoop/types";
+import { requireUser } from "@/lib/auth";
+import { aiDeps } from "@/lib/ai-deps";
+
+/* ---------- AI: teacher lesson-prep assistant ---------- */
+
+export async function aiSuggestAction(topic: string): Promise<TeacherPrepSuggestion> {
+  await requireUser();
+  const { result } = await suggestLessonContent(aiDeps, topic);
+  return result;
+}
+
+/* ---------- lesson builder ---------- */
+
+const itemSchema = z.object({
+  aspect: z.string().min(1),
+  fields: z.record(z.string(), z.string()),
+  cefrLevel: z.string().default("B1"),
+  skill: z.string().default("Reading"),
+});
+
+const lessonSchema = z.object({
+  title: z.string().min(2),
+  description: z.string().optional().default(""),
+  objective: z.string().optional().default(""),
+  cefrLevel: z.string().default("B1"),
+  skills: z.array(z.string()).default([]),
+  items: z.array(itemSchema).default([]),
+  resources: z.array(z.object({ url: z.string(), title: z.string() })).default([]),
+  publish: z.boolean().default(true),
+});
+
+export type CreateLessonResult = { ok: true; id: string; published: boolean } | { ok: false; error: string };
+
+export async function createLessonAction(formData: FormData): Promise<CreateLessonResult> {
+  const user = await requireUser();
+  if (user.role !== "teacher" && user.role !== "admin") return { ok: false, error: "Teacher access required." };
+
+  const parsed = lessonSchema.safeParse({
+    title: formData.get("title"),
+    description: formData.get("description"),
+    objective: formData.get("objective"),
+    cefrLevel: formData.get("cefrLevel") ?? "B1",
+    skills: JSON.parse(String(formData.get("skills") ?? "[]")),
+    items: JSON.parse(String(formData.get("items") ?? "[]")),
+    resources: JSON.parse(String(formData.get("resources") ?? "[]")),
+    publish: formData.get("publish") !== "false",
+  });
+  if (!parsed.success) return { ok: false, error: "Check the lesson fields." };
+  if (parsed.data.items.length === 0) return { ok: false, error: "Add at least one item." };
+
+  const membership = await prisma.membership.findFirst({
+    where: { userId: user.id, role: { in: ["teacher", "admin"] } },
+    orderBy: { role: "desc" },
+  });
+  if (!membership) return { ok: false, error: "You're not attached to a class yet." };
+  const klass = await prisma.classGroup.findUniqueOrThrow({ where: { id: membership.classGroupId } });
+
+  const lesson = await prisma.lesson.create({
+    data: {
+      orgId: klass.orgId,
+      authorId: user.id,
+      classGroupId: klass.id,
+      title: parsed.data.title,
+      description: parsed.data.description,
+      objective: parsed.data.objective,
+      cefrLevel: parsed.data.cefrLevel,
+      skills: JSON.stringify(parsed.data.skills),
+      status: parsed.data.publish ? "published" : "draft",
+      items: {
+        create: parsed.data.items.map((item, i) => ({
+          aspect: item.aspect,
+          fields: JSON.stringify(item.fields),
+          cefrLevel: item.cefrLevel,
+          skill: item.skill,
+          sortOrder: i,
+        })),
+      },
+      resources: {
+        create: parsed.data.resources.map((r) => ({ url: r.url, title: r.title })),
+      },
+    },
+  });
+
+  if (parsed.data.publish) {
+    await prisma.lessonAssignment.create({
+      data: { lessonId: lesson.id, classGroupId: klass.id, status: "assigned" },
+    });
+    const learners = await prisma.membership.findMany({ where: { classGroupId: klass.id, role: "learner" } });
+    await prisma.notification.createMany({
+      data: learners.map((m) => ({
+        userId: m.userId,
+        kind: "lesson_sent",
+        payload: JSON.stringify({ text: `Nancy added a lesson: "${lesson.title}"` }),
+      })),
+    });
+  }
+
+  return { ok: true, id: lesson.id, published: parsed.data.publish };
+}
+
+/* ---------- test builder ---------- */
+
+const questionSchema = z.object({
+  type: z.enum(["mcq", "gapFill", "reading", "writing", "listening"]),
+  prompt: z.string().min(1),
+  passage: z.string().optional().default(""),
+  skill: z.string().default("Reading"),
+  cefrLevel: z.string().default("B1"),
+  points: z.number().int().min(1).default(1),
+  options: z.array(z.string()).default([]),
+  answer: z.string().default(""),
+});
+
+const testSchema = z.object({
+  title: z.string().min(2),
+  instructions: z.string().optional().default(""),
+  cefrLevel: z.string().default("B1"),
+  timeLimitMin: z.number().int().min(1).max(180).default(10),
+  questions: z.array(questionSchema).min(1),
+});
+
+export type CreateTestResult = { ok: true; id: string } | { ok: false; error: string };
+
+export async function createTestAction(formData: FormData): Promise<CreateTestResult> {
+  const user = await requireUser();
+  if (user.role !== "teacher" && user.role !== "admin") return { ok: false, error: "Teacher access required." };
+
+  const parsed = testSchema.safeParse({
+    title: formData.get("title"),
+    instructions: formData.get("instructions"),
+    cefrLevel: formData.get("cefrLevel") ?? "B1",
+    timeLimitMin: Number(formData.get("timeLimitMin") ?? 10),
+    questions: JSON.parse(String(formData.get("questions") ?? "[]")),
+  });
+  if (!parsed.success) return { ok: false, error: "Check the test fields and questions." };
+
+  const membership = await prisma.membership.findFirst({
+    where: { userId: user.id, role: { in: ["teacher", "admin"] } },
+    orderBy: { role: "desc" },
+  });
+  if (!membership) return { ok: false, error: "You're not attached to a class yet." };
+  const klass = await prisma.classGroup.findUniqueOrThrow({ where: { id: membership.classGroupId } });
+
+  const test = await prisma.test.create({
+    data: {
+      orgId: klass.orgId,
+      authorId: user.id,
+      title: parsed.data.title,
+      instructions: parsed.data.instructions,
+      cefrLevel: parsed.data.cefrLevel,
+      timeLimitMin: parsed.data.timeLimitMin,
+      status: "published",
+      questions: {
+        create: parsed.data.questions.map((q, i) => ({
+          type: q.type as QuestionType,
+          prompt: q.prompt,
+          passage: q.passage,
+          skill: q.skill,
+          cefrLevel: q.cefrLevel,
+          points: q.points,
+          sortOrder: i,
+          options: JSON.stringify(q.options),
+          answer: q.answer,
+        })),
+      },
+    },
+  });
+
+  await prisma.testAssignment.create({
+    data: { testId: test.id, classGroupId: klass.id, status: "assigned" },
+  });
+  const learners = await prisma.membership.findMany({ where: { classGroupId: klass.id, role: "learner" } });
+  await prisma.notification.createMany({
+    data: learners.map((m) => ({
+      userId: m.userId,
+      kind: "test_assigned",
+      payload: JSON.stringify({ text: `Nancy assigned a test: "${test.title}"` }),
+    })),
+  });
+
+  return { ok: true, id: test.id };
+}
+
+/* ---------- level schemes ---------- */
+
+const schemeSchema = z.object({
+  name: z.string().min(2),
+  levels: z.array(z.string().min(1)).min(2),
+  perSkill: z.boolean().default(false),
+  levelsBySkill: z.record(z.string(), z.array(z.string())).default({}),
+});
+
+export async function createLevelSchemeAction(formData: FormData): Promise<{ ok: boolean; error?: string }> {
+  const user = await requireUser();
+  if (user.role !== "teacher" && user.role !== "admin") return { ok: false, error: "Teacher access required." };
+
+  const parsed = schemeSchema.safeParse({
+    name: formData.get("name"),
+    levels: JSON.parse(String(formData.get("levels") ?? "[]")),
+    perSkill: formData.get("perSkill") === "true",
+    levelsBySkill: JSON.parse(String(formData.get("levelsBySkill") ?? "{}")),
+  });
+  if (!parsed.success) return { ok: false, error: "Check the scheme fields." };
+
+  const membership = await prisma.membership.findFirst({
+    where: { userId: user.id, role: { in: ["teacher", "admin"] } },
+    orderBy: { role: "desc" },
+  });
+  if (!membership) return { ok: false, error: "You're not attached to a class yet." };
+  const klass = await prisma.classGroup.findUniqueOrThrow({ where: { id: membership.classGroupId } });
+
+  await prisma.levelScheme.create({
+    data: {
+      orgId: klass.orgId,
+      name: parsed.data.name,
+      levels: JSON.stringify(parsed.data.levels),
+      perSkill: parsed.data.perSkill,
+      levelsBySkill: JSON.stringify(parsed.data.levelsBySkill),
+    },
+  });
+  return { ok: true };
+}
+
+export async function setDefaultSchemeAction(schemeId: string): Promise<{ ok: boolean }> {
+  const user = await requireUser();
+  if (user.role !== "teacher" && user.role !== "admin") return { ok: false };
+  const membership = await prisma.membership.findFirst({ where: { userId: user.id } });
+  if (!membership) return { ok: false };
+  const klass = await prisma.classGroup.findUniqueOrThrow({ where: { id: membership.classGroupId } });
+  await prisma.levelScheme.updateMany({ where: { orgId: klass.orgId }, data: { isDefault: false } });
+  await prisma.levelScheme.update({ where: { id: schemeId }, data: { isDefault: true } });
+  await prisma.classGroup.update({ where: { id: klass.id }, data: { levelSchemeId: schemeId } });
+  return { ok: true };
+}
+
+/* ---------- quick items (24-style composer) ---------- */
+
+export async function addItemsToLessonAction(formData: FormData): Promise<{ ok: boolean; error?: string }> {
+  const user = await requireUser();
+  if (user.role !== "teacher" && user.role !== "admin") return { ok: false, error: "Teacher access required." };
+
+  const lessonId = String(formData.get("lessonId") ?? "");
+  const items = JSON.parse(String(formData.get("items") ?? "[]")) as NewLearningItemInput[];
+  if (items.length === 0) return { ok: false, error: "Add at least one item." };
+
+  const lesson = await prisma.lesson.findUnique({
+    where: { id: lessonId },
+    include: { _count: { select: { items: true } } },
+  });
+  if (!lesson || lesson.authorId !== user.id) return { ok: false, error: "Lesson not found." };
+
+  const start = lesson._count.items;
+  await prisma.lessonItem.createMany({
+    data: items.map((item, i) => ({
+      lessonId,
+      aspect: item.aspect,
+      fields: JSON.stringify(item.fields),
+      cefrLevel: item.cefrLevel,
+      skill: item.skill,
+      sortOrder: start + i,
+    })),
+  });
+  return { ok: true };
+}

@@ -101,6 +101,9 @@ body{background-color:#fff8f6;background-image:radial-gradient(circle at 15% 50%
     <p class="text-label-caps font-label-caps text-on-surface-variant/60 px-4 pb-1 pt-4">TOOLS</p>
     <a class="text-on-surface-variant flex items-center gap-3 px-4 py-2.5 hover:bg-surface-container-high rounded-xl hover:text-primary transition-colors" href="02-teacher-add-notes.html"><span class="material-symbols-outlined">edit_note</span><span class="text-label-caps font-label-caps">Notes</span></a>
     <a class="text-on-surface-variant flex items-center gap-3 px-4 py-2.5 hover:bg-surface-container-high rounded-xl hover:text-primary transition-colors" href="24-teacher-add-items.html"><span class="material-symbols-outlined">library_add</span><span class="text-label-caps font-label-caps">Add Items</span></a>
+    <a class="text-on-surface-variant flex items-center gap-3 px-4 py-2.5 hover:bg-surface-container-high rounded-xl hover:text-primary transition-colors" href="25-teacher-lesson-builder.html"><span class="material-symbols-outlined">auto_stories</span><span class="text-label-caps font-label-caps">Lessons</span></a>
+    <a class="text-on-surface-variant flex items-center gap-3 px-4 py-2.5 hover:bg-surface-container-high rounded-xl hover:text-primary transition-colors" href="26-teacher-test-builder.html"><span class="material-symbols-outlined">fact_check</span><span class="text-label-caps font-label-caps">Tests</span></a>
+    <a class="text-on-surface-variant flex items-center gap-3 px-4 py-2.5 hover:bg-surface-container-high rounded-xl hover:text-primary transition-colors" href="28-teacher-level-schemes.html"><span class="material-symbols-outlined">stairs</span><span class="text-label-caps font-label-caps">Levels</span></a>
   </div>
 
   <!-- Switch to learner view -->
@@ -232,6 +235,117 @@ body{background-color:#fff8f6;background-image:radial-gradient(circle at 15% 50%
         <div class="h-2 rounded-full" style="width:54%;background:#B5179E"></div>
       </div>
     </div>
+  </section>
+
+  <!-- Language Levels — teacher-set overrides -->
+  <section class="glass-card rounded-2xl p-6 relative z-10">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
+      <div>
+        <div class="flex items-center gap-2">
+          <span class="material-symbols-outlined text-primary" data-weight="fill">tune</span>
+          <h3 class="text-title-sm font-title-sm text-on-surface">Language Levels</h3>
+        </div>
+        <p class="text-body-sm font-body-sm text-on-surface-variant mt-1">Set or override Elena's level per skill. Teacher-set levels stay until you reset them — assessment estimates never overwrite them silently.</p>
+      </div>
+      <div class="flex items-center gap-2 flex-wrap self-start sm:self-auto">
+        <div class="flex items-center gap-1">
+          <select id="schemeSelect" class="rounded-lg border-outline-variant bg-surface-container-lowest/60 text-body-sm focus:border-primary focus:ring-primary py-1">
+            <option value="cefr">CEFR · A1–C2</option>
+            <option value="simple">Simple · Beginner–Fluent</option>
+            <option value="abc">Working · A / B / C</option>
+            <option value="custom">My Academy · 5 levels</option>
+          </select>
+          <a href="28-teacher-level-schemes.html" title="Manage level schemes" class="text-on-surface-variant hover:text-primary transition-colors"><span class="material-symbols-outlined text-[18px]">tune</span></a>
+        </div>
+        <button id="levelsSave" class="flex items-center gap-2 bg-primary text-on-primary font-label-caps text-label-caps font-semibold px-5 py-2.5 rounded-xl shadow-[0_4px_0_0_#832600] active:translate-y-[4px] active:shadow-none transition-all">
+          <span class="material-symbols-outlined text-[18px]">save</span>Save levels
+        </button>
+      </div>
+    </div>
+
+    <div id="levelRows" class="flex flex-col gap-3">
+      <!-- Reading — assessed B2 -->
+      <div class="level-row flex flex-col md:flex-row md:items-center gap-3 md:gap-4 bg-surface-container-lowest/60 rounded-xl p-4 border border-outline-variant/30" data-skill="Reading" data-color="#4361EE" data-icon="menu_book" data-default="B2">
+        <div class="flex items-center gap-2 w-44 shrink-0">
+          <div class="w-8 h-8 rounded-lg flex items-center justify-center" style="background:rgba(67,97,238,0.15)"><span class="material-symbols-outlined text-[18px]" style="color:#4361EE">menu_book</span></div>
+          <div class="flex flex-col">
+            <span class="text-body-sm font-body-sm font-semibold text-on-surface">Reading</span>
+            <span class="level-source text-[11px] font-medium flex items-center gap-1 text-tertiary"><span class="src-dot w-1.5 h-1.5 rounded-full bg-tertiary"></span><span class="src-label">From placement</span></span>
+          </div>
+        </div>
+        <div class="cefr-select flex flex-wrap gap-1.5">
+          <button data-lvl="A1" class="lvl-chip w-9 h-8 rounded-lg border border-outline-variant text-on-surface-variant text-body-sm font-bold hover:border-primary transition-colors">A1</button>
+          <button data-lvl="A2" class="lvl-chip w-9 h-8 rounded-lg border border-outline-variant text-on-surface-variant text-body-sm font-bold hover:border-primary transition-colors">A2</button>
+          <button data-lvl="B1" class="lvl-chip w-9 h-8 rounded-lg border border-outline-variant text-on-surface-variant text-body-sm font-bold hover:border-primary transition-colors">B1</button>
+          <button data-lvl="B2" class="lvl-chip is-active w-9 h-8 rounded-lg border border-primary bg-primary text-on-primary text-body-sm font-bold transition-colors">B2</button>
+          <button data-lvl="C1" class="lvl-chip w-9 h-8 rounded-lg border border-outline-variant text-on-surface-variant text-body-sm font-bold hover:border-primary transition-colors">C1</button>
+          <button data-lvl="C2" class="lvl-chip w-9 h-8 rounded-lg border border-outline-variant text-on-surface-variant text-body-sm font-bold hover:border-primary transition-colors">C2</button>
+        </div>
+        <button class="reset-lvl hidden text-primary font-label-caps text-label-caps hover:underline flex items-center gap-1 shrink-0"><span class="material-symbols-outlined text-[16px]">undo</span>Reset to assessed</button>
+      </div>
+      <!-- Listening — assessed B2 -->
+      <div class="level-row flex flex-col md:flex-row md:items-center gap-3 md:gap-4 bg-surface-container-lowest/60 rounded-xl p-4 border border-outline-variant/30" data-skill="Listening" data-color="#4CC9F0" data-icon="headphones" data-default="B2">
+        <div class="flex items-center gap-2 w-44 shrink-0">
+          <div class="w-8 h-8 rounded-lg flex items-center justify-center" style="background:rgba(76,201,240,0.15)"><span class="material-symbols-outlined text-[18px]" style="color:#4CC9F0">headphones</span></div>
+          <div class="flex flex-col">
+            <span class="text-body-sm font-body-sm font-semibold text-on-surface">Listening</span>
+            <span class="level-source text-[11px] font-medium flex items-center gap-1 text-tertiary"><span class="src-dot w-1.5 h-1.5 rounded-full bg-tertiary"></span><span class="src-label">From placement</span></span>
+          </div>
+        </div>
+        <div class="cefr-select flex flex-wrap gap-1.5">
+          <button data-lvl="A1" class="lvl-chip w-9 h-8 rounded-lg border border-outline-variant text-on-surface-variant text-body-sm font-bold hover:border-primary transition-colors">A1</button>
+          <button data-lvl="A2" class="lvl-chip w-9 h-8 rounded-lg border border-outline-variant text-on-surface-variant text-body-sm font-bold hover:border-primary transition-colors">A2</button>
+          <button data-lvl="B1" class="lvl-chip w-9 h-8 rounded-lg border border-outline-variant text-on-surface-variant text-body-sm font-bold hover:border-primary transition-colors">B1</button>
+          <button data-lvl="B2" class="lvl-chip is-active w-9 h-8 rounded-lg border border-primary bg-primary text-on-primary text-body-sm font-bold transition-colors">B2</button>
+          <button data-lvl="C1" class="lvl-chip w-9 h-8 rounded-lg border border-outline-variant text-on-surface-variant text-body-sm font-bold hover:border-primary transition-colors">C1</button>
+          <button data-lvl="C2" class="lvl-chip w-9 h-8 rounded-lg border border-outline-variant text-on-surface-variant text-body-sm font-bold hover:border-primary transition-colors">C2</button>
+        </div>
+        <button class="reset-lvl hidden text-primary font-label-caps text-label-caps hover:underline flex items-center gap-1 shrink-0"><span class="material-symbols-outlined text-[16px]">undo</span>Reset to assessed</button>
+      </div>
+      <!-- Writing — teacher-set B1 -->
+      <div class="level-row flex flex-col md:flex-row md:items-center gap-3 md:gap-4 bg-surface-container-lowest/60 rounded-xl p-4 border border-outline-variant/30" data-skill="Writing" data-color="#FB8B24" data-icon="edit_note" data-default="B1">
+        <div class="flex items-center gap-2 w-44 shrink-0">
+          <div class="w-8 h-8 rounded-lg flex items-center justify-center" style="background:rgba(251,139,36,0.15)"><span class="material-symbols-outlined text-[18px]" style="color:#FB8B24">edit_note</span></div>
+          <div class="flex flex-col">
+            <span class="text-body-sm font-body-sm font-semibold text-on-surface">Writing</span>
+            <span class="level-source text-[11px] font-medium flex items-center gap-1 text-primary"><span class="src-dot w-1.5 h-1.5 rounded-full bg-primary"></span><span class="src-label">Teacher-set</span></span>
+          </div>
+        </div>
+        <div class="cefr-select flex flex-wrap gap-1.5">
+          <button data-lvl="A1" class="lvl-chip w-9 h-8 rounded-lg border border-outline-variant text-on-surface-variant text-body-sm font-bold hover:border-primary transition-colors">A1</button>
+          <button data-lvl="A2" class="lvl-chip w-9 h-8 rounded-lg border border-outline-variant text-on-surface-variant text-body-sm font-bold hover:border-primary transition-colors">A2</button>
+          <button data-lvl="B1" class="lvl-chip is-active w-9 h-8 rounded-lg border border-primary bg-primary text-on-primary text-body-sm font-bold transition-colors">B1</button>
+          <button data-lvl="B2" class="lvl-chip w-9 h-8 rounded-lg border border-outline-variant text-on-surface-variant text-body-sm font-bold hover:border-primary transition-colors">B2</button>
+          <button data-lvl="C1" class="lvl-chip w-9 h-8 rounded-lg border border-outline-variant text-on-surface-variant text-body-sm font-bold hover:border-primary transition-colors">C1</button>
+          <button data-lvl="C2" class="lvl-chip w-9 h-8 rounded-lg border border-outline-variant text-on-surface-variant text-body-sm font-bold hover:border-primary transition-colors">C2</button>
+        </div>
+        <button class="reset-lvl text-primary font-label-caps text-label-caps hover:underline flex items-center gap-1 shrink-0"><span class="material-symbols-outlined text-[16px]">undo</span>Reset to assessed</button>
+      </div>
+      <!-- Speaking — assessed B1 -->
+      <div class="level-row flex flex-col md:flex-row md:items-center gap-3 md:gap-4 bg-surface-container-lowest/60 rounded-xl p-4 border border-outline-variant/30" data-skill="Speaking" data-color="#B5179E" data-icon="mic" data-default="B1">
+        <div class="flex items-center gap-2 w-44 shrink-0">
+          <div class="w-8 h-8 rounded-lg flex items-center justify-center" style="background:rgba(181,23,158,0.15)"><span class="material-symbols-outlined text-[18px]" style="color:#B5179E">mic</span></div>
+          <div class="flex flex-col">
+            <span class="text-body-sm font-body-sm font-semibold text-on-surface">Speaking</span>
+            <span class="level-source text-[11px] font-medium flex items-center gap-1 text-tertiary"><span class="src-dot w-1.5 h-1.5 rounded-full bg-tertiary"></span><span class="src-label">From placement</span></span>
+          </div>
+        </div>
+        <div class="cefr-select flex flex-wrap gap-1.5">
+          <button data-lvl="A1" class="lvl-chip w-9 h-8 rounded-lg border border-outline-variant text-on-surface-variant text-body-sm font-bold hover:border-primary transition-colors">A1</button>
+          <button data-lvl="A2" class="lvl-chip w-9 h-8 rounded-lg border border-outline-variant text-on-surface-variant text-body-sm font-bold hover:border-primary transition-colors">A2</button>
+          <button data-lvl="B1" class="lvl-chip is-active w-9 h-8 rounded-lg border border-primary bg-primary text-on-primary text-body-sm font-bold transition-colors">B1</button>
+          <button data-lvl="B2" class="lvl-chip w-9 h-8 rounded-lg border border-outline-variant text-on-surface-variant text-body-sm font-bold hover:border-primary transition-colors">B2</button>
+          <button data-lvl="C1" class="lvl-chip w-9 h-8 rounded-lg border border-outline-variant text-on-surface-variant text-body-sm font-bold hover:border-primary transition-colors">C1</button>
+          <button data-lvl="C2" class="lvl-chip w-9 h-8 rounded-lg border border-outline-variant text-on-surface-variant text-body-sm font-bold hover:border-primary transition-colors">C2</button>
+        </div>
+        <button class="reset-lvl hidden text-primary font-label-caps text-label-caps hover:underline flex items-center gap-1 shrink-0"><span class="material-symbols-outlined text-[16px]">undo</span>Reset to assessed</button>
+      </div>
+    </div>
+
+    <p class="flex items-center gap-1.5 text-body-sm text-on-surface-variant mt-4">
+      <span class="material-symbols-outlined text-[18px] text-tertiary">info</span>
+      Elena sees these levels on her Home and Progress. A change notifies her.
+    </p>
   </section>
 
   <!-- Activity trend + Recent items -->
@@ -375,6 +489,107 @@ body{background-color:#fff8f6;background-image:radial-gradient(circle at 15% 50%
     </div>
   </section>
 </main>
+<script>
+// M1: Language Levels — teacher-set override per skill (A1-C2)
+(function(){
+  var SCHEMES = {
+    cefr:   ["A1","A2","B1","B2","C1","C2"],
+    simple: ["Beginner","Elementary","Intermediate","Advanced","Fluent"],
+    abc:    ["A","B","C"],
+    custom: ["Novice","Developing","Proficient","Advanced","Fluent"]
+  };
+  var rows = Array.prototype.slice.call(document.querySelectorAll('#levelRows .level-row'));
+  var scheme = "cefr";
+
+  function showToast(msg){
+    var t = document.getElementById('toast');
+    if(!t) return;
+    var tm = document.getElementById('toastMsg');
+    if(tm) tm.textContent = msg;
+    t.classList.remove('hidden');
+    setTimeout(function(){ t.classList.add('hidden'); }, 3500);
+  }
+
+  function markTeacherSet(row){
+    var src = row.querySelector('.level-source');
+    src.classList.remove('text-tertiary');
+    src.classList.add('text-primary');
+    src.querySelector('.src-dot').classList.remove('bg-tertiary');
+    src.querySelector('.src-dot').classList.add('bg-primary');
+    src.querySelector('.src-label').textContent = 'Teacher-set';
+    var reset = row.querySelector('.reset-lvl');
+    if(reset) reset.classList.remove('hidden');
+  }
+
+  function markAssessed(row){
+    var src = row.querySelector('.level-source');
+    src.classList.remove('text-primary');
+    src.classList.add('text-tertiary');
+    src.querySelector('.src-dot').classList.remove('bg-primary');
+    src.querySelector('.src-dot').classList.add('bg-tertiary');
+    src.querySelector('.src-label').textContent = 'From placement';
+    var reset = row.querySelector('.reset-lvl');
+    if(reset) reset.classList.add('hidden');
+  }
+
+  // render a row's level chips from the active scheme
+  function renderRow(row){
+    var levels = SCHEMES[scheme];
+    var current = row.dataset.current || row.dataset.default;
+    if(levels.indexOf(current) === -1) current = levels[Math.min(2, levels.length-1)];
+    var wrap = row.querySelector('.cefr-select');
+    wrap.innerHTML = "";
+    levels.forEach(function(lvl){
+      var b = document.createElement('button');
+      b.type = "button";
+      b.dataset.lvl = lvl;
+      var active = lvl === current;
+      b.className = "lvl-chip px-3 py-1.5 rounded-full border text-body-sm font-semibold transition-colors " +
+        (active ? "border-primary bg-primary text-on-primary" : "border-outline-variant text-on-surface-variant hover:border-primary");
+      b.textContent = lvl;
+      b.addEventListener('click', function(){
+        row.dataset.current = lvl;
+        wrap.querySelectorAll('.lvl-chip').forEach(function(c){
+          c.classList.remove('border-primary','bg-primary','text-on-primary');
+          c.classList.add('border-outline-variant','text-on-surface-variant');
+        });
+        b.classList.add('border-primary','bg-primary','text-on-primary');
+        b.classList.remove('border-outline-variant','text-on-surface-variant');
+        markTeacherSet(row);
+      });
+      wrap.appendChild(b);
+    });
+    var reset = row.querySelector('.reset-lvl');
+    if(reset) reset.addEventListener('click', function(){
+      row.dataset.current = row.dataset.default;
+      renderRow(row);
+      markAssessed(row);
+    });
+  }
+  rows.forEach(renderRow);
+
+  var schemeSel = document.getElementById('schemeSelect');
+  if(schemeSel) schemeSel.addEventListener('change', function(){
+    scheme = schemeSel.value;
+    rows.forEach(function(r){ r.dataset.current = r.dataset.default; renderRow(r); markAssessed(r); });
+  });
+
+  var save = document.getElementById('levelsSave');
+  if(save) save.addEventListener('click', function(){
+    var overrides = rows.filter(function(r){ return r.querySelector('.src-label').textContent === 'Teacher-set'; })
+                        .map(function(r){ return r.getAttribute('data-skill') + ' ' + r.dataset.current; });
+    showToast(overrides.length ? 'Levels updated: ' + overrides.join(', ') + ' — Elena was notified.' : 'Levels unchanged — no overrides to save.');
+  });
+})();
+</script>
 <script src="lingualoop.js"></script>
+
+<!-- Toast -->
+<div id="toast" class="fixed top-6 left-1/2 -translate-x-1/2 z-50 hidden">
+  <div class="flex items-center gap-2 bg-on-surface text-inverse-on-surface px-5 py-3 rounded-xl shadow-lg">
+    <span class="material-symbols-outlined text-skill-listening" data-weight="fill">check_circle</span>
+    <span id="toastMsg" class="text-body-sm font-semibold">Saved!</span>
+  </div>
+</div>
 </body>
 </html>

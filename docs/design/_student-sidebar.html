@@ -1,0 +1,59 @@
+<!-- ===========================================================
+  LinguaLoop — STUDENT sidebar fragment (with My Lessons group + bell)
+  Paste verbatim. Set active item: swap its <a> to
+    bg-primary-container text-on-primary-container ... scale-[0.98]
+  and icon data-weight="fill".
+  =========================================================== -->
+<!-- Mobile Top App Bar -->
+<header class="md:hidden glass-card fixed top-0 w-full z-50 flex justify-between items-center px-container-margin h-16 border-b border-outline-variant/30">
+  <div class="flex items-center gap-3">
+    <span class="material-symbols-outlined text-primary text-[28px]" data-weight="fill">school</span>
+    <span class="text-title-sm font-title-sm font-bold text-primary">LinguaLoop</span>
+  </div>
+  <div class="flex gap-3 items-center text-primary">
+    <span class="material-symbols-outlined">local_fire_department</span>
+    <a href="23-notifications.html" class="relative"><span class="material-symbols-outlined">notifications</span><span class="absolute -top-1 -right-1 w-4 h-4 bg-error text-on-error text-[9px] font-bold rounded-full flex items-center justify-center">3</span></a>
+  </div>
+</header>
+<!-- SideNavBar (student) -->
+<nav class="hidden md:flex flex-col h-screen p-4 gap-1 bg-surface w-64 border-r border-outline-variant shadow-md shrink-0 sticky top-0 z-40 overflow-y-auto">
+  <div class="flex items-center justify-between px-2 py-6 mb-2">
+    <div class="flex items-center gap-3">
+      <div class="w-10 h-10 rounded-xl bg-primary-container/20 flex items-center justify-center border border-primary-container/30">
+        <span class="material-symbols-outlined text-primary text-2xl" data-weight="fill">school</span>
+      </div>
+      <div>
+        <h1 class="text-title-sm font-title-sm text-primary font-bold tracking-tight">LinguaLoop</h1>
+        <p class="text-label-caps font-label-caps text-on-surface-variant/80" data-ll-logosub>Your English Journey</p>
+      </div>
+    </div>
+    <a href="23-notifications.html" class="relative text-on-surface-variant hover:text-primary transition-colors" title="Notifications">
+      <span class="material-symbols-outlined">notifications</span>
+      <span class="absolute -top-1 -right-1 w-4 h-4 bg-error text-on-error text-[9px] font-bold rounded-full flex items-center justify-center">3</span>
+    </a>
+  </div>
+  <div class="flex flex-col gap-1 flex-grow">
+    <p class="text-label-caps font-label-caps text-on-surface-variant/60 px-4 pb-1">LEARN</p>
+    <a class="text-on-surface-variant flex items-center gap-3 px-4 py-2.5 hover:bg-surface-container-high rounded-xl hover:text-primary transition-colors" href="03-learner-dashboard.html"><span class="material-symbols-outlined">home</span><span class="text-label-caps font-label-caps">Home</span></a>
+    <a class="text-on-surface-variant flex items-center gap-3 px-4 py-2.5 hover:bg-surface-container-high rounded-xl hover:text-primary transition-colors" href="05-study-plan.html"><span class="material-symbols-outlined">menu_book</span><span class="text-label-caps font-label-caps">Study Plan</span></a>
+    <a class="text-on-surface-variant flex items-center gap-3 px-4 py-2.5 hover:bg-surface-container-high rounded-xl hover:text-primary transition-colors" href="06-practice-modes.html"><span class="material-symbols-outlined">school</span><span class="text-label-caps font-label-caps">Practice</span></a>
+    <a class="text-on-surface-variant flex items-center gap-3 px-4 py-2.5 hover:bg-surface-container-high rounded-xl hover:text-primary transition-colors" href="07-writing-feedback.html"><span class="material-symbols-outlined">edit_note</span><span class="text-label-caps font-label-caps">Writing</span></a>
+    <a class="text-on-surface-variant flex items-center gap-3 px-4 py-2.5 hover:bg-surface-container-high rounded-xl hover:text-primary transition-colors" href="08-speaking.html"><span class="material-symbols-outlined">mic</span><span class="text-label-caps font-label-caps">Speaking</span></a>
+    <a class="text-on-surface-variant flex items-center gap-3 px-4 py-2.5 hover:bg-surface-container-high rounded-xl hover:text-primary transition-colors" href="09-progress.html"><span class="material-symbols-outlined">leaderboard</span><span class="text-label-caps font-label-caps">Progress</span></a>
+
+    <p class="text-label-caps font-label-caps text-on-surface-variant/60 px-4 pb-1 pt-4">MY LESSONS</p>
+    <a class="text-on-surface-variant flex items-center gap-3 px-4 py-2.5 hover:bg-surface-container-high rounded-xl hover:text-primary transition-colors" href="20-my-lessons.html"><span class="material-symbols-outlined">auto_stories</span><span class="text-label-caps font-label-caps">My Lessons</span></a>
+    <a class="text-on-surface-variant flex items-center gap-3 px-4 py-2.5 hover:bg-surface-container-high rounded-xl hover:text-primary transition-colors" href="04-session-capture.html"><span class="material-symbols-outlined">add_circle</span><span class="text-label-caps font-label-caps">Add Lesson</span></a>
+    <a class="text-on-surface-variant flex items-center gap-3 px-4 py-2.5 hover:bg-surface-container-high rounded-xl hover:text-primary transition-colors" href="22-language-review.html"><span class="material-symbols-outlined">style</span><span class="text-label-caps font-label-caps">Review</span></a>
+  </div>
+  <a href="01-teacher-dashboard.html" class="flex items-center gap-2 px-4 py-2 mb-2 text-label-caps font-label-caps text-on-surface-variant hover:text-primary transition-colors">
+    <span class="material-symbols-outlined text-[18px]">sync_alt</span> Switch to Teacher view
+  </a>
+  <div class="flex items-center gap-3 px-4 py-3 bg-surface-container-lowest/50 rounded-xl border border-outline-variant/30" data-ll-profile>
+    <div class="w-8 h-8 rounded-full bg-tertiary-container flex items-center justify-center text-on-primary text-label-caps font-bold" data-ll-avatar>A</div>
+    <div>
+      <div class="text-body-sm font-bold text-on-surface" data-ll-name>Ahmed K.</div>
+      <div class="text-label-caps text-on-surface-variant" data-ll-sub>Learner · IELTS 6.5</div>
+    </div>
+  </div>
+</nav>

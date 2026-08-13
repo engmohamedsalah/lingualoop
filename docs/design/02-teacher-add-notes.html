@@ -97,6 +97,10 @@ body{background-color:#fff8f6;background-image:radial-gradient(circle at 15% 50%
 
     <p class="text-label-caps font-label-caps text-on-surface-variant/60 px-4 pb-1 pt-4">TOOLS</p>
     <a class="bg-primary-container text-on-primary-container rounded-xl flex items-center gap-3 px-4 py-2.5 shadow-sm border border-primary-container/50 scale-[0.98]" href="02-teacher-add-notes.html"><span class="material-symbols-outlined" data-weight="fill">edit_note</span><span class="text-label-caps font-label-caps">Notes</span></a>
+    <a class="text-on-surface-variant flex items-center gap-3 px-4 py-2.5 hover:bg-surface-container-high rounded-xl hover:text-primary transition-colors" href="24-teacher-add-items.html"><span class="material-symbols-outlined">library_add</span><span class="text-label-caps font-label-caps">Add Items</span></a>
+    <a class="text-on-surface-variant flex items-center gap-3 px-4 py-2.5 hover:bg-surface-container-high rounded-xl hover:text-primary transition-colors" href="25-teacher-lesson-builder.html"><span class="material-symbols-outlined">auto_stories</span><span class="text-label-caps font-label-caps">Lessons</span></a>
+    <a class="text-on-surface-variant flex items-center gap-3 px-4 py-2.5 hover:bg-surface-container-high rounded-xl hover:text-primary transition-colors" href="26-teacher-test-builder.html"><span class="material-symbols-outlined">fact_check</span><span class="text-label-caps font-label-caps">Tests</span></a>
+    <a class="text-on-surface-variant flex items-center gap-3 px-4 py-2.5 hover:bg-surface-container-high rounded-xl hover:text-primary transition-colors" href="28-teacher-level-schemes.html"><span class="material-symbols-outlined">stairs</span><span class="text-label-caps font-label-caps">Levels</span></a>
   </div>
 
   <!-- Switch to learner view -->
@@ -276,11 +280,23 @@ body{background-color:#fff8f6;background-image:radial-gradient(circle at 15% 50%
           <span class="bg-surface-container-high text-on-surface-variant text-label-caps font-label-caps px-3 py-1 rounded-full flex items-center gap-1 border border-outline-variant/30 hover:border-primary hover:text-primary transition-colors cursor-pointer"><span class="material-symbols-outlined text-[14px]">add</span>Vocabulary</span>
         </div>
         <div class="flex items-center gap-3 pt-4 border-t border-outline-variant/30">
-          <span class="text-label-caps font-label-caps text-on-surface-variant uppercase">CEFR Level</span>
-          <div class="flex gap-2">
+          <span class="text-label-caps font-label-caps text-on-surface-variant uppercase">Level</span>
+          <div class="flex items-center gap-1">
+            <select id="schemeSelect" class="rounded-lg border-outline-variant bg-surface-container-lowest/70 text-body-sm focus:border-primary focus:ring-primary py-1">
+              <option value="cefr">CEFR · A1–C2</option>
+              <option value="simple">Simple · Beginner–Fluent</option>
+              <option value="abc">Working · A / B / C</option>
+              <option value="custom">My Academy · 5 levels</option>
+            </select>
+            <a href="28-teacher-level-schemes.html" title="Manage level schemes" class="text-on-surface-variant hover:text-primary transition-colors"><span class="material-symbols-outlined text-[18px]">tune</span></a>
+          </div>
+          <div class="flex gap-2" id="lvlButtons">
+            <button class="w-9 h-9 rounded-lg bg-surface-container-high text-on-surface-variant font-bold text-sm flex items-center justify-center border border-outline-variant hover:border-primary transition-colors">A1</button>
+            <button class="w-9 h-9 rounded-lg bg-surface-container-high text-on-surface-variant font-bold text-sm flex items-center justify-center border border-outline-variant hover:border-primary transition-colors">A2</button>
             <button class="w-9 h-9 rounded-lg bg-secondary-container text-on-secondary-fixed font-bold text-sm flex items-center justify-center shadow-sm border border-secondary/20">B1</button>
             <button class="w-9 h-9 rounded-lg bg-surface-container-high text-on-surface-variant font-bold text-sm flex items-center justify-center border border-outline-variant hover:border-primary transition-colors">B2</button>
             <button class="w-9 h-9 rounded-lg bg-surface-container-high text-on-surface-variant font-bold text-sm flex items-center justify-center border border-outline-variant hover:border-primary transition-colors">C1</button>
+            <button class="w-9 h-9 rounded-lg bg-surface-container-high text-on-surface-variant font-bold text-sm flex items-center justify-center border border-outline-variant hover:border-primary transition-colors">C2</button>
           </div>
         </div>
       </div>
@@ -340,6 +356,39 @@ body{background-color:#fff8f6;background-image:radial-gradient(circle at 15% 50%
     </div>
   </div>
 </main>
+<script>
+// Scheme-aware level buttons (swap labels when the scheme changes)
+(function(){
+  var SCHEMES = {
+    cefr:   ["A1","A2","B1","B2","C1","C2"],
+    simple: ["Beginner","Elementary","Intermediate","Advanced","Fluent"],
+    abc:    ["A","B","C"],
+    custom: ["Novice","Developing","Proficient","Advanced","Fluent"]
+  };
+  var sel = document.getElementById('schemeSelect');
+  var wrap = document.getElementById('lvlButtons');
+  if(!sel || !wrap) return;
+  sel.addEventListener('change', function(){
+    var levels = SCHEMES[sel.value];
+    wrap.innerHTML = "";
+    levels.forEach(function(l, i){
+      var b = document.createElement('button');
+      b.type = "button";
+      b.textContent = l;
+      b.className = "rounded-lg font-bold text-sm flex items-center justify-center border transition-colors px-2.5 h-9 " +
+        (i === 1 ? "bg-secondary-container text-on-secondary-fixed shadow-sm border-secondary/20"
+                 : "bg-surface-container-high text-on-surface-variant border-outline-variant hover:border-primary");
+      b.addEventListener('click', function(){
+        wrap.querySelectorAll('button').forEach(function(x){
+          x.className = "rounded-lg font-bold text-sm flex items-center justify-center border transition-colors px-2.5 h-9 bg-surface-container-high text-on-surface-variant border-outline-variant hover:border-primary";
+        });
+        b.className = "rounded-lg font-bold text-sm flex items-center justify-center border transition-colors px-2.5 h-9 bg-secondary-container text-on-secondary-fixed shadow-sm border-secondary/20";
+      });
+      wrap.appendChild(b);
+    });
+  });
+})();
+</script>
 <script src="lingualoop.js"></script>
 <script>
 // H3: live char counter + Save Note confirmation that prepends to Recent Notes.

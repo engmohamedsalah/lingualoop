@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>LinguaLoop — Test Builder</title>
+<!-- Tailwind CDN -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Material Symbols Outlined -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<!-- Google Fonts: Lexend + Inter -->
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700&family=Inter:wght@400;500;700&display=swap" rel="stylesheet"/>
+<script>
+tailwind.config = {
+  darkMode: "class",
+  theme: { extend: {
+    colors: {
+      "on-tertiary-fixed-variant": "#004e60","error": "#ba1a1a","primary": "#ab3500",
+      "surface-tint": "#ab3500","tertiary-fixed": "#b5ebff","on-secondary": "#ffffff",
+      "skill-listening": "#4CC9F0","secondary": "#8429c8","surface-bright": "#fff8f6",
+      "skill-reading": "#4361EE","on-secondary-container": "#fffbff","on-tertiary-fixed": "#001f28",
+      "surface-container-low": "#fff1ed","surface-container-highest": "#f7ddd5",
+      "skill-writing": "#FB8B24","outline": "#8d7168","skill-speaking": "#B5179E",
+      "on-surface-variant": "#594139","tertiary": "#00677e","background-canvas": "#F8F9FA",
+      "on-tertiary-container": "#003744","on-error-container": "#93000a","on-error": "#ffffff",
+      "on-primary": "#ffffff","surface-container-lowest": "#ffffff","error-container": "#ffdad6",
+      "inverse-surface": "#3c2d28","background": "#fff8f6","secondary-container": "#9e49e3",
+      "tertiary-fixed-dim": "#59d5fb","primary-container": "#ff6b35","surface": "#fff8f6",
+      "primary-fixed-dim": "#ffb59d","on-surface": "#261814","glass-surface": "rgba(255,255,255,0.7)",
+      "on-secondary-fixed-variant": "#6b00af","secondary-fixed-dim": "#e0b6ff",
+      "on-primary-container": "#5f1900","surface-container": "#ffe9e3","tertiary-container": "#00a7cb",
+      "inverse-primary": "#ffb59d","surface-container-high": "#fde3db","inverse-on-surface": "#ffede8",
+      "surface-dim": "#eed5cd","on-secondary-fixed": "#2e004e","on-primary-fixed-variant": "#832600",
+      "surface-variant": "#f7ddd5","on-tertiary": "#ffffff","primary-fixed": "#ffdbd0",
+      "on-primary-fixed": "#390c00","secondary-fixed": "#f2daff","outline-variant": "#e1bfb5",
+      "on-background": "#261814"
+    },
+    borderRadius: { DEFAULT:"0.25rem", lg:"0.5rem", xl:"0.75rem", full:"9999px" },
+    spacing: { "section-padding":"32px","unit":"4px","container-margin":"24px","bento-gap":"12px","gutter":"16px" },
+    fontFamily: {
+      "headline-md":["Lexend","sans-serif"],"display-lg":["Lexend","sans-serif"],
+      "label-caps":["Inter","sans-serif"],"body-sm":["Inter","sans-serif"],
+      "title-sm":["Lexend","sans-serif"],"body-md":["Inter","sans-serif"]
+    },
+    fontSize: {
+      "headline-md":["24px",{lineHeight:"32px",fontWeight:"600"}],
+      "display-lg":["48px",{lineHeight:"56px",letterSpacing:"-0.02em",fontWeight:"700"}],
+      "label-caps":["12px",{lineHeight:"16px",letterSpacing:"0.05em",fontWeight:"700"}],
+      "body-sm":["14px",{lineHeight:"20px",fontWeight:"400"}],
+      "title-sm":["18px",{lineHeight:"24px",fontWeight:"600"}],
+      "body-md":["16px",{lineHeight:"24px",fontWeight:"400"}]
+    }
+  }}
+}
+</script>
+<style>
+.material-symbols-outlined{font-variation-settings:'FILL' 0,'wght' 400,'GRAD' 0,'opsz' 24}
+.material-symbols-outlined[data-weight="fill"]{font-variation-settings:'FILL' 1,'wght' 400,'GRAD' 0,'opsz' 24}
+body{background-color:#fff8f6;background-image:radial-gradient(circle at 15% 50%, rgba(255,107,53,0.08), transparent 25%),radial-gradient(circle at 85% 30%, rgba(67,97,238,0.08), transparent 25%);background-attachment:fixed}
+.glass-card{background-color:rgba(255,255,255,0.7);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,0.4);box-shadow:0 4px 6px -1px rgba(251,139,36,0.15),0 2px 4px -1px rgba(251,139,36,0.1)}
+.blur-blob{position:absolute;border-radius:9999px;filter:blur(80px);z-index:0;pointer-events:none}
+.bento-hover{transition:transform 0.2s cubic-bezier(0.4,0,0.2,1),box-shadow 0.2s cubic-bezier(0.4,0,0.2,1)}
+.bento-hover:hover{transform:translateY(-2px);box-shadow:0 8px 32px -12px rgba(171,53,0,0.1)}
+</style>
+</head>
+<body data-role="teacher" class="text-on-background font-body-md min-h-screen flex antialiased">
+<!-- Mobile Top App Bar -->
+<header class="md:hidden glass-card fixed top-0 w-full z-50 flex justify-between items-center px-container-margin h-16 border-b border-outline-variant/30">
+  <div class="flex items-center gap-3">
+    <span class="material-symbols-outlined text-primary text-[28px]" data-weight="fill">school</span>
+    <span class="text-title-sm font-title-sm font-bold text-primary">LinguaLoop</span>
+    <span class="text-[10px] uppercase tracking-wider bg-primary-container/20 text-primary px-2 py-0.5 rounded-full font-bold">Teacher</span>
+  </div>
+  <span class="material-symbols-outlined text-on-surface-variant">menu</span>
+</header>
+<!-- SideNavBar (teacher-only) -->
+<nav class="hidden md:flex flex-col h-screen p-4 gap-1 bg-surface w-64 border-r border-outline-variant shadow-md shrink-0 sticky top-0 z-40 overflow-y-auto">
+  <div class="flex items-center gap-3 px-2 py-6 mb-2">
+    <div class="w-10 h-10 rounded-xl bg-primary-container/20 flex items-center justify-center border border-primary-container/30">
+      <span class="material-symbols-outlined text-primary text-2xl" data-weight="fill">school</span>
+    </div>
+    <div>
+      <h1 class="text-title-sm font-title-sm text-primary font-bold tracking-tight">LinguaLoop</h1>
+      <p class="text-label-caps font-label-caps text-on-surface-variant/80" data-ll-logosub>Teacher Portal</p>
+    </div>
+  </div>
+
+  <div class="flex flex-col gap-1 flex-grow">
+    <p class="text-label-caps font-label-caps text-on-surface-variant/60 px-4 pb-1">WORKSPACE</p>
+    <a class="text-on-surface-variant flex items-center gap-3 px-4 py-2.5 hover:bg-surface-container-high rounded-xl hover:text-primary transition-colors" href="01-teacher-dashboard.html"><span class="material-symbols-outlined">dashboard</span><span class="text-label-caps font-label-caps">Dashboard</span></a>
+    <a class="text-on-surface-variant flex items-center gap-3 px-4 py-2.5 hover:bg-surface-container-high rounded-xl hover:text-primary transition-colors" href="14-teacher-students.html"><span class="material-symbols-outlined">groups</span><span class="text-label-caps font-label-caps">Students</span></a>
+    <a class="text-on-surface-variant flex items-center gap-3 px-4 py-2.5 hover:bg-surface-container-high rounded-xl hover:text-primary transition-colors" href="18-teacher-assignments.html"><span class="material-symbols-outlined">assignment</span><span class="text-label-caps font-label-caps">Assignments</span></a>
+    <a class="text-on-surface-variant flex items-center gap-3 px-4 py-2.5 hover:bg-surface-container-high rounded-xl hover:text-primary transition-colors" href="19-teacher-reports.html"><span class="material-symbols-outlined">monitoring</span><span class="text-label-caps font-label-caps">Reports</span></a>
+
+    <p class="text-label-caps font-label-caps text-on-surface-variant/60 px-4 pb-1 pt-4">ENGAGE</p>
+    <a class="text-on-surface-variant flex items-center gap-3 px-4 py-2.5 hover:bg-surface-container-high rounded-xl hover:text-primary transition-colors" href="15-teacher-messages.html"><span class="material-symbols-outlined">forum</span><span class="text-label-caps font-label-caps">Messages</span><span class="ml-auto text-[10px] bg-error text-on-error px-1.5 py-0.5 rounded-full font-bold">3</span></a>
+    <a class="text-on-surface-variant flex items-center gap-3 px-4 py-2.5 hover:bg-surface-container-high rounded-xl hover:text-primary transition-colors" href="16-teacher-leaderboard.html"><span class="material-symbols-outlined">trophy</span><span class="text-label-caps font-label-caps">Leaderboard</span></a>
+    <a class="text-on-surface-variant flex items-center gap-3 px-4 py-2.5 hover:bg-surface-container-high rounded-xl hover:text-primary transition-colors" href="17-teacher-challenges.html"><span class="material-symbols-outlined">exercise</span><span class="text-label-caps font-label-caps">Challenges</span></a>
+
+    <p class="text-label-caps font-label-caps text-on-surface-variant/60 px-4 pb-1 pt-4">TOOLS</p>
+    <a class="text-on-surface-variant flex items-center gap-3 px-4 py-2.5 hover:bg-surface-container-high rounded-xl hover:text-primary transition-colors" href="02-teacher-add-notes.html"><span class="material-symbols-outlined">edit_note</span><span class="text-label-caps font-label-caps">Notes</span></a>
+    <a class="text-on-surface-variant flex items-center gap-3 px-4 py-2.5 hover:bg-surface-container-high rounded-xl hover:text-primary transition-colors" href="24-teacher-add-items.html"><span class="material-symbols-outlined">library_add</span><span class="text-label-caps font-label-caps">Add Items</span></a>
+    <a class="text-on-surface-variant flex items-center gap-3 px-4 py-2.5 hover:bg-surface-container-high rounded-xl hover:text-primary transition-colors" href="25-teacher-lesson-builder.html"><span class="material-symbols-outlined">auto_stories</span><span class="text-label-caps font-label-caps">Lessons</span></a>
+    <a class="bg-primary-container text-on-primary-container rounded-xl flex items-center gap-3 px-4 py-2.5 shadow-sm border border-primary-container/50 scale-[0.98]" href="26-teacher-test-builder.html"><span class="material-symbols-outlined" data-weight="fill">fact_check</span><span class="text-label-caps font-label-caps">Tests</span></a>
+    <a class="text-on-surface-variant flex items-center gap-3 px-4 py-2.5 hover:bg-surface-container-high rounded-xl hover:text-primary transition-colors" href="28-teacher-level-schemes.html"><span class="material-symbols-outlined">stairs</span><span class="text-label-caps font-label-caps">Levels</span></a>
+  </div>
+
+  <!-- Switch to learner view -->
+  <a href="03-learner-dashboard.html" class="flex items-center gap-2 px-4 py-2 mb-2 text-label-caps font-label-caps text-on-surface-variant hover:text-primary transition-colors">
+    <span class="material-symbols-outlined text-[18px]">sync_alt</span> Switch to Learner view
+  </a>
+  <div class="flex items-center gap-3 px-4 py-3 bg-surface-container-lowest/50 rounded-xl border border-outline-variant/30" data-ll-profile>
+    <div class="w-8 h-8 rounded-full bg-tertiary-container flex items-center justify-center text-on-primary text-label-caps font-bold" data-ll-avatar>N</div>
+    <div class="flex flex-col">
+      <span class="text-body-sm font-body-sm font-semibold text-on-surface" data-ll-name>Nancy Okafor</span>
+      <span class="text-[10px] uppercase tracking-wider text-on-surface-variant font-medium" data-ll-sub>Teacher · English</span>
+    </div>
+  </div>
+</nav>
+
+<!-- ===================== MAIN ===================== -->
+<main class="flex-1 w-full max-w-[1400px] mx-auto p-container-margin pt-24 md:pt-container-margin pb-40 md:pb-32 flex flex-col gap-bento-gap relative">
+  <div class="blur-blob w-72 h-72 bg-primary-container/20 -top-10 -right-10"></div>
+  <div class="blur-blob w-72 h-72 bg-skill-listening/10 top-1/2 -left-20"></div>
+
+  <!-- Header -->
+  <header class="relative z-10 flex flex-col gap-1">
+    <div class="flex items-center gap-3">
+      <span class="material-symbols-outlined text-primary text-3xl" data-weight="fill">fact_check</span>
+      <h1 class="text-headline-md font-headline-md text-on-surface">Test Builder</h1>
+      <span id="draftChip" class="inline-flex items-center gap-1 text-label-caps font-label-caps bg-surface-container-high text-on-surface-variant px-3 py-1 rounded-full border border-outline-variant/40"><span class="material-symbols-outlined text-[14px]">draft</span>Draft</span>
+    </div>
+    <p class="text-body-md text-on-surface-variant">Build a test — questions, answer keys and rubrics — then assign it or attach it to a lesson.</p>
+  </header>
+
+  <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-bento-gap items-start">
+    <!-- LEFT RAIL: steps -->
+    <aside class="lg:col-span-3 glass-card rounded-2xl p-4 flex flex-col gap-1 lg:sticky lg:top-6">
+      <p class="text-label-caps font-label-caps text-on-surface-variant/60 px-3 pb-2">TEST STEPS</p>
+      <button data-step="details" class="step-btn flex items-center gap-3 px-4 py-3 rounded-xl text-body-sm font-semibold transition-colors text-on-surface-variant hover:bg-surface-container-high">
+        <span class="step-ico w-7 h-7 rounded-lg bg-surface-container-high flex items-center justify-center"><span class="material-symbols-outlined text-[16px]">description</span></span>
+        <span class="flex-1 text-left">Details</span>
+      </button>
+      <button data-step="questions" class="step-btn flex items-center gap-3 px-4 py-3 rounded-xl text-body-sm font-semibold transition-colors text-on-surface-variant hover:bg-surface-container-high">
+        <span class="step-ico w-7 h-7 rounded-lg bg-surface-container-high flex items-center justify-center"><span class="material-symbols-outlined text-[16px]">quiz</span></span>
+        <span class="flex-1 text-left">Questions</span>
+        <span id="qCount" class="hidden text-[11px] font-bold bg-primary-container/20 text-primary px-2 py-0.5 rounded-full"></span>
+      </button>
+      <button data-step="delivery" class="step-btn flex items-center gap-3 px-4 py-3 rounded-xl text-body-sm font-semibold transition-colors text-on-surface-variant hover:bg-surface-container-high">
+        <span class="step-ico w-7 h-7 rounded-lg bg-surface-container-high flex items-center justify-center"><span class="material-symbols-outlined text-[16px]">send</span></span>
+        <span class="flex-1 text-left">Assign or attach</span>
+        <span id="deliveryCheck" class="hidden text-[11px] font-bold bg-primary-container/20 text-primary px-2 py-0.5 rounded-full"></span>
+      </button>
+      <button data-step="review" class="step-btn flex items-center gap-3 px-4 py-3 rounded-xl text-body-sm font-semibold transition-colors text-on-surface-variant hover:bg-surface-container-high">
+        <span class="step-ico w-7 h-7 rounded-lg bg-surface-container-high flex items-center justify-center"><span class="material-symbols-outlined text-[16px]">visibility</span></span>
+        <span class="flex-1 text-left">Review &amp; Publish</span>
+      </button>
+      <p class="text-label-caps font-label-caps text-on-surface-variant/60 px-3 pt-3">Scores auto-grade MCQ &amp; gap-fill; writing uses your rubric.</p>
+    </aside>
+
+    <!-- CENTER -->
+    <section class="lg:col-span-9 flex flex-col gap-bento-gap">
+
+      <!-- STEP: DETAILS -->
+      <div data-panel="details" class="step-panel glass-card rounded-2xl p-6 flex flex-col gap-5">
+        <div class="flex items-center gap-2">
+          <span class="material-symbols-outlined text-primary">description</span>
+          <h2 class="text-title-sm font-title-sm text-on-surface">Test details</h2>
+        </div>
+        <div>
+          <label class="text-label-caps font-label-caps text-on-surface-variant mb-1 block" for="testTitle">TEST TITLE</label>
+          <input id="testTitle" type="text" value="Vocabulary Quiz — The Cashless Future" class="w-full rounded-xl border-outline-variant bg-surface-container-lowest/60 text-body-md focus:border-primary focus:ring-primary"/>
+        </div>
+        <div>
+          <label class="text-label-caps font-label-caps text-on-surface-variant mb-1 block" for="testDesc">INSTRUCTION TO STUDENTS <span class="opacity-60">(shown before they start)</span></label>
+          <textarea id="testDesc" rows="2" class="w-full rounded-xl border-outline-variant bg-surface-container-lowest/60 text-body-md focus:border-primary focus:ring-primary">Read each question carefully. You can review answers before submitting — good luck!</textarea>
+        </div>
+        <div class="grid md:grid-cols-3 gap-4">
+          <div>
+            <p class="text-label-caps font-label-caps text-on-surface-variant mb-2">CEFR LEVEL</p>
+            <div id="cefrChips" class="flex flex-wrap gap-2">
+              <button data-cefr="A1" class="cefr-chip px-3 py-1.5 rounded-full border border-outline-variant text-body-sm font-semibold text-on-surface-variant transition-colors">A1</button>
+              <button data-cefr="A2" class="cefr-chip px-3 py-1.5 rounded-full border border-outline-variant text-body-sm font-semibold text-on-surface-variant transition-colors">A2</button>
+              <button data-cefr="B1" class="cefr-chip is-active px-3 py-1.5 rounded-full border border-primary bg-primary text-on-primary text-body-sm font-semibold transition-colors">B1</button>
+              <button data-cefr="B2" class="cefr-chip px-3 py-1.5 rounded-full border border-outline-variant text-body-sm font-semibold text-on-surface-variant transition-colors">B2</button>
+              <button data-cefr="C1" class="cefr-chip px-3 py-1.5 rounded-full border border-outline-variant text-body-sm font-semibold text-on-surface-variant transition-colors">C1</button>
+              <button data-cefr="C2" class="cefr-chip px-3 py-1.5 rounded-full border border-outline-variant text-body-sm font-semibold text-on-surface-variant transition-colors">C2</button>
+            </div>
+          </div>
+          <div>
+            <label class="text-label-caps font-label-caps text-on-surface-variant mb-1 block" for="timeLimit">TIME LIMIT</label>
+            <select id="timeLimit" class="w-full rounded-xl border-outline-variant bg-surface-container-lowest/60 text-body-md focus:border-primary focus:ring-primary">
+              <option>10 minutes</option>
+              <option>15 minutes</option>
+              <option>20 minutes</option>
+              <option>30 minutes</option>
+              <option>No limit</option>
+            </select>
+          </div>
+          <div>
+            <p class="text-label-caps font-label-caps text-on-surface-variant mb-2">SHUFFLE QUESTIONS</p>
+            <button id="shuffleToggle" class="toggle-switch on relative w-11 h-6 rounded-full bg-primary shrink-0" aria-pressed="true"><span class="toggle-knob absolute top-0.5 right-0.5 w-5 h-5 rounded-full bg-white shadow"></span></button>
+          </div>
+        </div>
+        <div class="flex items-center justify-between pt-2">
+          <span></span>
+          <button data-next class="flex items-center gap-2 bg-primary text-on-primary font-semibold px-5 py-2.5 rounded-xl shadow-[0_4px_0_0_#832600] active:translate-y-[4px] active:shadow-none transition-all">Next: Questions <span class="material-symbols-outlined text-[18px]">arrow_forward</span></button>
+        </div>
+      </div>
+
+      <!-- STEP: QUESTIONS -->
+      <div data-panel="questions" class="step-panel flex flex-col gap-bento-gap hidden">
+        <div class="glass-card rounded-2xl p-6 flex items-center justify-between gap-3">
+          <div class="flex items-center gap-2">
+            <span class="material-symbols-outlined text-primary">quiz</span>
+            <h2 class="text-title-sm font-title-sm text-on-surface">Questions</h2>
+            <span id="qTotal" class="text-body-sm text-on-surface-variant">· <span id="qTotalNum">2</span> added</span>
+          </div>
+          <button id="addQBtn" class="flex items-center gap-2 bg-primary text-on-primary font-semibold px-5 py-2.5 rounded-xl shadow-[0_4px_0_0_#832600] active:translate-y-[4px] active:shadow-none transition-all">
+            <span class="material-symbols-outlined text-[20px]">add</span>Add question
+          </button>
+        </div>
+        <div id="qList" class="flex flex-col gap-bento-gap"></div>
+        <div class="flex items-center justify-between">
+          <button data-prev class="text-on-surface-variant font-semibold px-4 py-2.5 rounded-xl hover:bg-surface-container-high transition-colors">Back</button>
+          <button data-next class="flex items-center gap-2 bg-primary text-on-primary font-semibold px-5 py-2.5 rounded-xl shadow-[0_4px_0_0_#832600] active:translate-y-[4px] active:shadow-none transition-all">Next: Assign <span class="material-symbols-outlined text-[18px]">arrow_forward</span></button>
+        </div>
+      </div>
+
+      <!-- STEP: ASSIGN OR ATTACH -->
+      <div data-panel="delivery" class="step-panel glass-card rounded-2xl p-6 flex flex-col gap-4 hidden">
+        <div class="flex items-center gap-2">
+          <span class="material-symbols-outlined text-primary">send</span>
+          <h2 class="text-title-sm font-title-sm text-on-surface">Assign or attach</h2>
+        </div>
+        <div id="deliveryTabs" class="flex flex-wrap gap-2 p-1 bg-surface-container-high/60 rounded-xl w-fit">
+          <button data-delivery="assign" class="delivery-pill px-4 py-2 rounded-lg text-body-sm font-semibold transition-colors bg-primary text-on-primary shadow-sm" aria-pressed="true">Assign to students</button>
+          <button data-delivery="attach" class="delivery-pill px-4 py-2 rounded-lg text-body-sm font-semibold transition-colors text-on-surface-variant">Attach to a lesson</button>
+        </div>
+
+        <!-- Assign mode -->
+        <div id="assignPanel" class="flex flex-col gap-4">
+          <div class="flex flex-wrap gap-2 p-1 bg-surface-container-high/60 rounded-xl w-fit" id="modePills">
+            <button data-mode="one" class="mode-pill px-4 py-2 rounded-lg text-body-sm font-semibold transition-colors text-on-surface-variant">One student</button>
+            <button data-mode="several" class="mode-pill px-4 py-2 rounded-lg text-body-sm font-semibold transition-colors bg-primary text-on-primary shadow-sm" aria-pressed="true">Several students</button>
+            <button data-mode="class" class="mode-pill px-4 py-2 rounded-lg text-body-sm font-semibold transition-colors text-on-surface-variant">Whole class</button>
+          </div>
+          <div id="studentChips" class="flex flex-wrap gap-2">
+            <button data-student="Elena Rodriguez" class="student-chip is-selected flex items-center gap-1.5 px-3 py-2 rounded-full border text-body-sm font-medium transition-colors bg-primary-container/30 border-primary-container text-on-primary-container"><span class="material-symbols-outlined check-icon text-[18px]">check_circle</span>Elena Rodriguez</button>
+            <button data-student="Marcus Smith" class="student-chip is-selected flex items-center gap-1.5 px-3 py-2 rounded-full border text-body-sm font-medium transition-colors bg-primary-container/30 border-primary-container text-on-primary-container"><span class="material-symbols-outlined check-icon text-[18px]">check_circle</span>Marcus Smith</button>
+            <button data-student="Kenji Tanaka" class="student-chip is-selected flex items-center gap-1.5 px-3 py-2 rounded-full border text-body-sm font-medium transition-colors bg-primary-container/30 border-primary-container text-on-primary-container"><span class="material-symbols-outlined check-icon text-[18px]">check_circle</span>Kenji Tanaka</button>
+            <button data-student="Sarah Johnson" class="student-chip flex items-center gap-1.5 px-3 py-2 rounded-full border text-body-sm font-medium transition-colors bg-surface-container-lowest/60 border-outline-variant text-on-surface-variant"><span class="material-symbols-outlined check-icon text-[18px] hidden">check_circle</span>Sarah Johnson</button>
+            <button data-student="Amir Khaled" class="student-chip flex items-center gap-1.5 px-3 py-2 rounded-full border text-body-sm font-medium transition-colors bg-surface-container-lowest/60 border-outline-variant text-on-surface-variant"><span class="material-symbols-outlined check-icon text-[18px] hidden">check_circle</span>Amir Khaled</button>
+            <button data-student="Priya Patel" class="student-chip flex items-center gap-1.5 px-3 py-2 rounded-full border text-body-sm font-medium transition-colors bg-surface-container-lowest/60 border-outline-variant text-on-surface-variant"><span class="material-symbols-outlined check-icon text-[18px] hidden">check_circle</span>Priya Patel</button>
+            <button data-student="Lina Nguyen" class="student-chip flex items-center gap-1.5 px-3 py-2 rounded-full border text-body-sm font-medium transition-colors bg-surface-container-lowest/60 border-outline-variant text-on-surface-variant"><span class="material-symbols-outlined check-icon text-[18px] hidden">check_circle</span>Lina Nguyen</button>
+          </div>
+          <div id="classChipWrap" class="hidden">
+            <button data-class="Morning Cohort" class="class-chip is-selected flex items-center gap-2 px-4 py-3 rounded-xl border text-body-sm font-semibold transition-colors bg-primary-container/30 border-primary-container text-on-primary-container">
+              <span class="material-symbols-outlined">groups</span>Morning Cohort · 24 students
+            </button>
+          </div>
+          <div class="grid md:grid-cols-2 gap-4">
+            <div>
+              <label class="text-label-caps font-label-caps text-on-surface-variant mb-1 block">DUE DATE</label>
+              <input type="date" value="2026-08-14" class="w-full rounded-xl border-outline-variant bg-surface-container-lowest/60 text-body-md focus:border-primary focus:ring-primary"/>
+            </div>
+            <div>
+              <label class="text-label-caps font-label-caps text-on-surface-variant mb-1 block">ATTEMPTS ALLOWED</label>
+              <select class="w-full rounded-xl border-outline-variant bg-surface-container-lowest/60 text-body-md focus:border-primary focus:ring-primary">
+                <option>1 attempt</option>
+                <option>2 attempts</option>
+                <option>Unlimited</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Attach mode -->
+        <div id="attachPanel" class="hidden flex-col gap-3">
+          <p class="text-label-caps font-label-caps text-on-surface-variant">ATTACH THIS TEST TO A LESSON</p>
+          <div id="lessonCards" class="grid sm:grid-cols-2 gap-3">
+            <button data-lesson="The Cashless Future" class="lesson-card flex items-start gap-3 p-4 rounded-xl border border-outline-variant text-left transition-all hover:border-primary bg-surface-container-lowest/60">
+              <span class="material-symbols-outlined text-primary mt-0.5">auto_stories</span>
+              <span class="flex-1"><span class="text-body-sm font-semibold text-on-surface block">The Cashless Future</span><span class="text-label-caps font-label-caps text-on-surface-variant">B1 · 12 items · 3 resources</span></span>
+              <span class="check-icon material-symbols-outlined text-tertiary hidden" data-weight="fill">check_circle</span>
+            </button>
+            <button data-lesson="Travel &amp; Transport" class="lesson-card flex items-start gap-3 p-4 rounded-xl border border-outline-variant text-left transition-all hover:border-primary bg-surface-container-lowest/60">
+              <span class="material-symbols-outlined text-primary mt-0.5">auto_stories</span>
+              <span class="flex-1"><span class="text-body-sm font-semibold text-on-surface block">Travel &amp; Transport</span><span class="text-label-caps font-label-caps text-on-surface-variant">B1 · 9 items · 1 resource</span></span>
+              <span class="check-icon material-symbols-outlined text-tertiary hidden" data-weight="fill">check_circle</span>
+            </button>
+          </div>
+          <a href="25-teacher-lesson-builder.html" class="flex items-center gap-2 text-primary font-semibold hover:underline w-fit"><span class="material-symbols-outlined text-[18px]">add_circle</span>Create a new lesson</a>
+        </div>
+
+        <div class="flex items-center justify-between pt-2">
+          <button data-prev class="text-on-surface-variant font-semibold px-4 py-2.5 rounded-xl hover:bg-surface-container-high transition-colors">Back</button>
+          <button data-next class="flex items-center gap-2 bg-primary text-on-primary font-semibold px-5 py-2.5 rounded-xl shadow-[0_4px_0_0_#832600] active:translate-y-[4px] active:shadow-none transition-all">Review test <span class="material-symbols-outlined text-[18px]">arrow_forward</span></button>
+        </div>
+      </div>
+
+      <!-- STEP: REVIEW -->
+      <div data-panel="review" class="step-panel glass-card rounded-2xl p-6 flex flex-col gap-5 hidden">
+        <div class="flex items-center gap-2">
+          <span class="material-symbols-outlined text-primary">visibility</span>
+          <h2 class="text-title-sm font-title-sm text-on-surface">Review &amp; publish</h2>
+        </div>
+        <div class="bg-surface-container-lowest/60 rounded-xl p-5 flex flex-col gap-3 border border-outline-variant/30">
+          <div class="flex flex-wrap items-center gap-2">
+            <h3 id="rvTitle" class="text-title-sm font-title-sm text-on-surface">—</h3>
+            <span id="rvCefr" class="inline-flex items-center gap-1 text-[11px] font-bold px-2 py-0.5 rounded-full bg-skill-reading/10 text-skill-reading">B1</span>
+            <span class="text-body-sm text-on-surface-variant">· <span id="rvQ">0 questions</span> · <span id="rvDelivery">—</span></span>
+          </div>
+          <p id="rvDesc" class="text-body-sm text-on-surface-variant">—</p>
+        </div>
+        <div class="rounded-xl p-5 flex flex-col gap-3 border-l-4 border-l-tertiary bg-tertiary/5">
+          <div class="flex items-center gap-2">
+            <span class="material-symbols-outlined text-tertiary">visibility</span>
+            <h3 class="text-title-sm font-title-sm text-on-surface">What students see</h3>
+          </div>
+          <div class="flex items-center gap-3 bg-surface-container-lowest/80 rounded-xl p-3 border border-outline-variant/40">
+            <div class="w-9 h-9 rounded-full bg-tertiary-container/50 flex items-center justify-center text-on-tertiary-container font-bold text-body-sm shrink-0">E</div>
+            <p class="text-body-sm text-on-surface-variant">
+              Elena will get: <span class="font-semibold text-on-surface">"Nancy assigned a test · <span id="rvWhat">—</span>"</span>
+              <span class="inline-flex items-center gap-1 mx-1 text-primary">→ takes it in-app</span>
+              <span class="inline-flex items-center gap-1 text-primary">→ scores feed your Reports.</span>
+            </p>
+          </div>
+        </div>
+        <div class="flex items-center justify-between pt-2">
+          <button data-prev class="text-on-surface-variant font-semibold px-4 py-2.5 rounded-xl hover:bg-surface-container-high transition-colors">Back</button>
+          <button id="previewBtn" class="flex items-center gap-2 text-primary font-semibold px-4 py-2.5 rounded-xl hover:bg-primary-container/15 transition-colors">
+            <span class="material-symbols-outlined text-[18px]">visibility</span>Preview
+          </button>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<!-- Sticky bottom action bar -->
+<div class="fixed bottom-0 left-0 md:left-64 right-0 z-40 glass-card border-t border-outline-variant/40 px-container-margin py-3 flex items-center justify-between gap-3 flex-wrap">
+  <p id="sendSummary" class="text-body-sm md:text-body-md font-semibold text-on-surface">Test draft · 2 questions</p>
+  <div class="flex items-center gap-2">
+    <button id="draftBtn" class="text-on-surface-variant font-semibold px-4 py-2.5 rounded-xl hover:bg-surface-container-high transition-colors">Save as draft</button>
+    <button id="publishBtn" class="flex items-center gap-2 bg-primary text-on-primary font-semibold px-5 py-2.5 rounded-xl shadow-[0_4px_0_0_#832600] active:translate-y-[4px] active:shadow-none transition-all">
+      <span class="material-symbols-outlined text-[20px]">send</span><span id="publishLabel">Publish test</span>
+    </button>
+  </div>
+</div>
+
+<!-- Preview modal (student side) -->
+<div id="previewModal" class="fixed inset-0 z-[100] hidden items-center justify-center bg-on-surface/40 backdrop-blur-sm p-container-margin">
+  <div class="glass-card rounded-2xl w-full max-w-lg p-6 flex flex-col gap-4 max-h-[90vh] overflow-y-auto">
+    <div class="flex items-start justify-between gap-3">
+      <div>
+        <h3 class="text-title-sm font-title-sm text-on-surface">Student preview</h3>
+        <p class="text-body-sm font-body-sm text-on-surface-variant mt-1">How the test opens for your students.</p>
+      </div>
+      <button id="pvClose" type="button" class="text-on-surface-variant hover:text-error transition-colors p-1"><span class="material-symbols-outlined">close</span></button>
+    </div>
+    <div class="rounded-xl border border-outline-variant/30 p-5 flex flex-col gap-3 bg-surface-container-lowest/80">
+      <div class="flex items-start justify-between gap-2">
+        <h4 id="pvTitle" class="text-title-sm font-title-sm text-on-surface">—</h4>
+        <span id="pvCefr" class="shrink-0 inline-flex items-center gap-1 text-[11px] font-bold px-2 py-0.5 rounded-full bg-skill-reading/10 text-skill-reading">B1</span>
+      </div>
+      <p id="pvQ" class="text-body-sm text-on-surface-variant">0 questions</p>
+      <div class="flex items-center gap-2 text-primary font-semibold text-body-sm"><span class="material-symbols-outlined text-[18px]">timer</span><span id="pvTime">10 minutes</span> · auto-graded</div>
+      <a href="27-student-test.html" class="inline-flex items-center justify-center gap-1.5 w-full px-4 py-2.5 rounded-xl bg-primary text-on-primary text-label-caps font-label-caps shadow-[0_4px_0_0_#832600] active:translate-y-[4px] active:shadow-none transition-all">
+        <span class="material-symbols-outlined text-[18px]">play_arrow</span>Start test
+      </a>
+    </div>
+    <div class="flex justify-end">
+      <button id="pvDone" type="button" class="bg-primary text-on-primary font-semibold px-5 py-2.5 rounded-xl shadow-[0_4px_0_0_#832600] active:translate-y-[4px] active:shadow-none transition-all">Looks good</button>
+    </div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div id="toast" class="fixed top-6 left-1/2 -translate-x-1/2 z-[110] hidden">
+  <div class="flex items-center gap-2 bg-on-surface text-inverse-on-surface px-5 py-3 rounded-xl shadow-lg">
+    <span class="material-symbols-outlined text-skill-listening" data-weight="fill">check_circle</span>
+    <span id="toastMsg" class="text-body-sm font-semibold">Done!</span>
+  </div>
+</div>
+
+<script>
+(function(){
+  var STEPS = ["details","questions","delivery","review"];
+  var stepIdx = 0;
+  var selectedCefr = "B1";
+  var questions = [];
+  var qSeq = 0;
+  var delivery = "assign";
+  var attachLesson = "";
+  var mode = "several";
+  var published = false;
+
+  var TYPE_LABELS = {
+    mcq: "Multiple-choice", gap: "Gap-fill", reading: "Reading comprehension",
+    writing: "Writing prompt", listening: "Listening"
+  };
+  var SKILL_COLORS = { Reading:"#4361EE", Listening:"#4CC9F0", Writing:"#FB8B24", Speaking:"#B5179E" };
+  var LEVELS = ["A1","A2","B1","B2","C1","C2"];
+
+  function $(id){ return document.getElementById(id); }
+  function showToast(msg){
+    $('toastMsg').textContent = msg;
+    $('toast').classList.remove('hidden');
+    setTimeout(function(){ $('toast').classList.add('hidden'); }, 3500);
+  }
+  function escapeHtml(s){
+    return String(s).replace(/[&<>"']/g, function(c){
+      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+    });
+  }
+
+  // ---- steps ----
+  function goTo(idx){
+    if(idx < 0 || idx >= STEPS.length) return;
+    stepIdx = idx;
+    document.querySelectorAll('.step-panel').forEach(function(p){ p.classList.add('hidden'); });
+    document.querySelector('[data-panel="'+STEPS[idx]+'"]').classList.remove('hidden');
+    document.querySelectorAll('.step-btn').forEach(function(b){
+      var active = b.getAttribute('data-step') === STEPS[idx];
+      if(active){ b.classList.add('bg-primary-container/15','text-primary'); }
+      else { b.classList.remove('bg-primary-container/15','text-primary'); }
+    });
+    if(STEPS[idx] === "review") refreshReview();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+  document.querySelectorAll('.step-btn').forEach(function(b){
+    b.addEventListener('click', function(){ goTo(STEPS.indexOf(b.getAttribute('data-step'))); });
+  });
+  document.querySelectorAll('[data-next]').forEach(function(b){
+    b.addEventListener('click', function(){ goTo(stepIdx + 1); });
+  });
+  document.querySelectorAll('[data-prev]').forEach(function(b){
+    b.addEventListener('click', function(){ goTo(stepIdx - 1); });
+  });
+
+  // ---- details ----
+  document.querySelectorAll('#cefrChips .cefr-chip').forEach(function(b){
+    b.addEventListener('click', function(){
+      document.querySelectorAll('#cefrChips .cefr-chip').forEach(function(x){
+        x.classList.remove('is-active','bg-primary','text-on-primary','border-primary');
+        x.classList.add('border-outline-variant','text-on-surface-variant');
+      });
+      b.classList.add('is-active','bg-primary','text-on-primary','border-primary');
+      b.classList.remove('border-outline-variant','text-on-surface-variant');
+      selectedCefr = b.getAttribute('data-cefr');
+    });
+  });
+  $('shuffleToggle').addEventListener('click', function(){
+    var on = this.classList.contains('on');
+    if(on){ this.classList.remove('on','bg-primary'); this.classList.add('bg-outline-variant'); this.querySelector('.toggle-knob').classList.remove('right-0.5'); this.querySelector('.toggle-knob').classList.add('left-0.5'); }
+    else { this.classList.add('on','bg-primary'); this.classList.remove('bg-outline-variant'); this.querySelector('.toggle-knob').classList.add('right-0.5'); this.querySelector('.toggle-knob').classList.remove('left-0.5'); }
+  });
+
+  // ---- questions ----
+  function buildQuestion(q){
+    var wrap = document.createElement('div');
+    wrap.className = "glass-card rounded-2xl p-6 flex flex-col gap-4";
+    wrap.setAttribute('data-qid', q.id);
+
+    var head = document.createElement('div');
+    head.className = "flex items-center justify-between gap-3";
+    head.innerHTML =
+      '<div class="flex items-center gap-2">' +
+        '<span class="w-8 h-8 rounded-lg bg-primary-container/20 text-primary flex items-center justify-center font-bold text-body-sm shrink-0">'+q.n+'</span>' +
+        '<select class="q-type rounded-xl border-outline-variant bg-surface-container-lowest/60 text-body-sm font-semibold focus:border-primary focus:ring-primary">' +
+          Object.keys(TYPE_LABELS).map(function(k){ return '<option value="'+k+'"'+(k===q.type?' selected':'')+'>'+TYPE_LABELS[k]+'</option>'; }).join('') +
+        '</select>' +
+        '<span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-surface-container-high text-on-surface-variant">'+(q.pts||1)+' pt'+(q.pts===1?'':'s')+'</span>' +
+      '</div>' +
+      '<div class="flex items-center gap-1">' +
+        '<button class="q-up material-symbols-outlined text-on-surface-variant hover:text-primary transition-colors" title="Move up">arrow_upward</button>' +
+        '<button class="q-down material-symbols-outlined text-on-surface-variant hover:text-primary transition-colors" title="Move down">arrow_downward</button>' +
+        '<button class="q-del material-symbols-outlined text-on-surface-variant hover:text-error transition-colors" title="Delete">delete</button>' +
+      '</div>';
+
+    var prompt = document.createElement('div');
+    prompt.className = "flex flex-col gap-2";
+    prompt.innerHTML =
+      '<label class="text-label-caps font-label-caps text-on-surface-variant">QUESTION <span class="opacity-60">(use ___ for blanks in gap-fill)</span></label>' +
+      '<textarea rows="2" class="q-prompt w-full rounded-xl border-outline-variant bg-surface-container-lowest/60 text-body-md focus:border-primary focus:ring-primary">'+escapeHtml(q.prompt)+'</textarea>';
+
+    var optsWrap = document.createElement('div');
+    optsWrap.className = "q-opts flex flex-col gap-2 " + (q.type === 'mcq' ? '' : 'hidden');
+    var optsHtml = '<p class="text-label-caps font-label-caps text-on-surface-variant">OPTIONS <span class="opacity-60">(mark the correct one)</span></p>';
+    (q.options || ['','','','']).forEach(function(o, i){
+      optsHtml += '<div class="flex items-center gap-2"><input type="text" value="'+escapeHtml(o)+'" placeholder="Option '+(i+1)+'" class="q-opt w-full rounded-xl border-outline-variant bg-surface-container-lowest/60 text-body-md focus:border-primary focus:ring-primary"/><label class="shrink-0 flex items-center gap-1 cursor-pointer"><input type="radio" name="opt-'+q.id+'" class="q-correct accent-[#ab3500]"'+(q.correct===i?' checked':'')+'/>Correct</label></div>';
+    });
+    optsWrap.innerHTML = optsHtml;
+
+    var passage = document.createElement('div');
+    passage.className = "q-passage flex flex-col gap-2 " + (q.type === 'reading' ? '' : 'hidden');
+    passage.innerHTML =
+      '<label class="text-label-caps font-label-caps text-on-surface-variant">PASSAGE</label>' +
+      '<textarea rows="3" class="w-full rounded-xl border-outline-variant bg-surface-container-lowest/60 text-body-sm focus:border-primary focus:ring-primary">'+escapeHtml(q.passage||'')+'</textarea>';
+
+    var answer = document.createElement('div');
+    answer.className = "q-answer flex flex-col gap-2 " + (q.type === 'mcq' ? 'hidden' : '');
+    var ansLabel = q.type === 'writing' ? 'RUBRIC <span class="opacity-60">(criteria for the AI marker)</span>' : 'CORRECT ANSWER';
+    answer.innerHTML =
+      '<label class="text-label-caps font-label-caps text-on-surface-variant">'+ansLabel+'</label>' +
+      (q.type === 'writing'
+        ? '<textarea rows="3" class="q-ans w-full rounded-xl border-outline-variant bg-surface-container-lowest/60 text-body-sm focus:border-primary focus:ring-primary">'+escapeHtml(q.answer||'Task response · Coherence · Lexical resource · Grammar')+'</textarea>'
+        : '<input type="text" value="'+escapeHtml(q.answer||'')+'" placeholder="e.g. contactless" class="q-ans w-full rounded-xl border-outline-variant bg-surface-container-lowest/60 text-body-md focus:border-primary focus:ring-primary"/>');
+
+    var meta = document.createElement('div');
+    meta.className = "flex flex-wrap items-center gap-3 pt-1";
+    meta.innerHTML =
+      '<span class="text-label-caps font-label-caps text-on-surface-variant">SKILL</span>' +
+      Object.keys(SKILL_COLORS).map(function(s){
+        var on = (q.skill || 'Reading') === s;
+        return '<button data-skill="'+s+'" class="q-skill px-3 py-1.5 rounded-full border text-body-sm font-semibold transition-all'+(on ? ' border-transparent text-white' : ' border-outline-variant text-on-surface-variant')+'"'+(on ? ' style="background:'+SKILL_COLORS[s]+'"' : '')+'><span class="w-2 h-2 rounded-full inline-block mr-1" style="background:'+SKILL_COLORS[s]+'"></span>'+s+'</button>';
+      }).join('') +
+      '<span class="text-label-caps font-label-caps text-on-surface-variant ml-2">CEFR</span>' +
+      LEVELS.map(function(l){
+        var on = (q.cefr || 'B1') === l;
+        return '<button data-lvl="'+l+'" class="q-cefr px-2.5 py-1.5 rounded-full border text-body-sm font-bold transition-all'+(on ? ' border-primary bg-primary text-on-primary' : ' border-outline-variant text-on-surface-variant')+'">'+l+'</button>';
+      }).join('') +
+      '<label class="ml-auto flex items-center gap-1 text-label-caps font-label-caps text-on-surface-variant">POINTS <input type="number" min="1" value="'+(q.pts||1)+'" class="q-pts w-16 rounded-xl border-outline-variant bg-surface-container-lowest/60 px-2 py-1 text-body-sm"/></label>';
+
+    wrap.appendChild(head);
+    wrap.appendChild(prompt);
+    wrap.appendChild(optsWrap);
+    wrap.appendChild(passage);
+    wrap.appendChild(answer);
+    wrap.appendChild(meta);
+    $('qList').appendChild(wrap);
+
+    // behaviors
+    var typeSel = wrap.querySelector('.q-type');
+    typeSel.addEventListener('change', function(){
+      q.type = typeSel.value;
+      wrap.querySelector('.q-opts').classList.toggle('hidden', q.type !== 'mcq');
+      wrap.querySelector('.q-passage').classList.toggle('hidden', q.type !== 'reading');
+      wrap.querySelector('.q-answer').classList.toggle('hidden', q.type === 'mcq');
+      wrap.querySelector('.q-answer label').innerHTML = q.type === 'writing' ? 'RUBRIC <span class="opacity-60">(criteria for the AI marker)</span>' : 'CORRECT ANSWER';
+    });
+    wrap.querySelector('.q-prompt').addEventListener('input', function(){ q.prompt = this.value; });
+    wrap.querySelectorAll('.q-opt').forEach(function(inp, i){
+      inp.addEventListener('input', function(){ q.options[i] = this.value; });
+    });
+    wrap.querySelectorAll('.q-correct').forEach(function(rad, i){
+      rad.addEventListener('change', function(){ if(rad.checked) q.correct = i; });
+    });
+    var ansInp = wrap.querySelector('.q-ans');
+    if(ansInp) ansInp.addEventListener('input', function(){ q.answer = this.value; });
+    wrap.querySelectorAll('.q-skill').forEach(function(b){
+      b.addEventListener('click', function(){
+        q.skill = b.getAttribute('data-skill');
+        wrap.querySelectorAll('.q-skill').forEach(function(x){ x.classList.add('border-outline-variant','text-on-surface-variant'); x.classList.remove('border-transparent','text-white'); x.style.background=''; });
+        b.classList.remove('border-outline-variant','text-on-surface-variant');
+        b.classList.add('border-transparent','text-white');
+        b.style.background = SKILL_COLORS[q.skill];
+      });
+    });
+    wrap.querySelectorAll('.q-cefr').forEach(function(b){
+      b.addEventListener('click', function(){
+        q.cefr = b.getAttribute('data-lvl');
+        wrap.querySelectorAll('.q-cefr').forEach(function(x){ x.classList.remove('border-primary','bg-primary','text-on-primary'); x.classList.add('border-outline-variant','text-on-surface-variant'); });
+        b.classList.add('border-primary','bg-primary','text-on-primary');
+        b.classList.remove('border-outline-variant','text-on-surface-variant');
+      });
+    });
+    wrap.querySelector('.q-pts').addEventListener('input', function(){ q.pts = Math.max(1, parseInt(this.value || "1", 10)); });
+    wrap.querySelector('.q-del').addEventListener('click', function(){
+      wrap.remove();
+      questions = questions.filter(function(x){ return x.id !== q.id; });
+      renumber();
+      refreshCounts();
+    });
+    wrap.querySelector('.q-up').addEventListener('click', function(){
+      var idx = questions.indexOf(q);
+      if(idx > 0){ questions.splice(idx, 1); questions.splice(idx-1, 0, q); rerender(); }
+    });
+    wrap.querySelector('.q-down').addEventListener('click', function(){
+      var idx = questions.indexOf(q);
+      if(idx < questions.length - 1){ questions.splice(idx, 1); questions.splice(idx+1, 0, q); rerender(); }
+    });
+  }
+
+  function renumber(){
+    questions.forEach(function(q, i){ q.n = i + 1; });
+    var cards = document.querySelectorAll('#qList > div[data-qid]');
+    cards.forEach(function(c, i){ c.querySelector('span.font-bold').textContent = i + 1; });
+  }
+  function rerender(){
+    $('qList').innerHTML = "";
+    questions.forEach(buildQuestion);
+    refreshCounts();
+  }
+  function addQuestion(type){
+    qSeq++;
+    var q = { id: "q" + qSeq, n: questions.length + 1, type: type || "mcq", skill: "Reading", cefr: selectedCefr, prompt: "", options: ["","","",""], correct: 0, answer: "", passage: "", pts: 1 };
+    questions.push(q);
+    buildQuestion(q);
+    refreshCounts();
+  }
+  $('addQBtn').addEventListener('click', function(){ addQuestion("mcq"); });
+
+  // seed questions (demo)
+  addQuestion("mcq");
+  var seed1 = questions[questions.length-1];
+  seed1.prompt = "Choose the word that best completes: 'Many shops have ___ out cash.'";
+  seed1.options = ["phased","phases","phasing","phasedly"];
+  seed1.correct = 0;
+  seed1.skill = "Reading";
+  seed1.answer = "phased";
+  seed1.pts = 1;
+  addQuestion("gap");
+  var seed2 = questions[questions.length-1];
+  seed2.prompt = "Complete: 'She pays by ___ wallet on her phone.'";
+  seed2.answer = "digital";
+  seed2.skill = "Listening";
+  seed2.cefr = "B1";
+  seed2.pts = 2;
+
+  // ---- delivery (assign vs attach) ----
+  document.querySelectorAll('#deliveryTabs .delivery-pill').forEach(function(pill){
+    pill.addEventListener('click', function(){
+      delivery = pill.getAttribute('data-delivery');
+      document.querySelectorAll('#deliveryTabs .delivery-pill').forEach(function(p){
+        p.classList.remove('bg-primary','text-on-primary','shadow-sm');
+        p.classList.add('text-on-surface-variant');
+        p.removeAttribute('aria-pressed');
+      });
+      pill.classList.add('bg-primary','text-on-primary','shadow-sm');
+      pill.classList.remove('text-on-surface-variant');
+      pill.setAttribute('aria-pressed','true');
+      $('assignPanel').classList.toggle('hidden', delivery !== 'assign');
+      $('attachPanel').classList.toggle('hidden', delivery !== 'attach');
+      $('attachPanel').classList.toggle('flex', delivery === 'attach');
+      refreshCounts();
+    });
+  });
+  document.querySelectorAll('#lessonCards .lesson-card').forEach(function(card){
+    card.addEventListener('click', function(){
+      attachLesson = card.getAttribute('data-lesson');
+      document.querySelectorAll('#lessonCards .lesson-card').forEach(function(c){
+        c.classList.remove('border-primary','bg-primary-container/10');
+        c.classList.add('border-outline-variant');
+        c.querySelector('.check-icon').classList.add('hidden');
+      });
+      card.classList.add('border-primary','bg-primary-container/10');
+      card.classList.remove('border-outline-variant');
+      card.querySelector('.check-icon').classList.remove('hidden');
+      refreshCounts();
+    });
+  });
+
+  // ---- recipients (same component as Add Items / Lesson Builder) ----
+  function countSelectedStudents(){
+    return document.querySelectorAll('#studentChips .student-chip.is-selected').length;
+  }
+  function selectStudent(chip){
+    chip.classList.add('is-selected','bg-primary-container/30','border-primary-container','text-on-primary-container');
+    chip.classList.remove('bg-surface-container-lowest/60','border-outline-variant','text-on-surface-variant');
+    chip.querySelector('.check-icon').classList.remove('hidden');
+  }
+  function deselectStudent(chip){
+    chip.classList.remove('is-selected','bg-primary-container/30','border-primary-container','text-on-primary-container');
+    chip.classList.add('bg-surface-container-lowest/60','border-outline-variant','text-on-surface-variant');
+    chip.querySelector('.check-icon').classList.add('hidden');
+  }
+  document.querySelectorAll('#modePills .mode-pill').forEach(function(pill){
+    pill.addEventListener('click', function(){
+      mode = pill.getAttribute('data-mode');
+      document.querySelectorAll('#modePills .mode-pill').forEach(function(p){
+        p.classList.remove('bg-primary','text-on-primary','shadow-sm');
+        p.classList.add('text-on-surface-variant');
+        p.removeAttribute('aria-pressed');
+      });
+      pill.classList.add('bg-primary','text-on-primary','shadow-sm');
+      pill.classList.remove('text-on-surface-variant');
+      pill.setAttribute('aria-pressed','true');
+      if(mode === "class"){
+        $('studentChips').classList.add('hidden');
+        $('classChipWrap').classList.remove('hidden');
+      } else {
+        $('studentChips').classList.remove('hidden');
+        $('classChipWrap').classList.add('hidden');
+        if(mode === "one"){
+          var sel = document.querySelectorAll('#studentChips .student-chip.is-selected');
+          for(var i=1;i<sel.length;i++){ deselectStudent(sel[i]); }
+        }
+      }
+      refreshCounts();
+    });
+  });
+  document.querySelectorAll('#studentChips .student-chip').forEach(function(chip){
+    chip.addEventListener('click', function(){
+      if(mode === "one"){
+        var already = chip.classList.contains('is-selected');
+        document.querySelectorAll('#studentChips .student-chip.is-selected').forEach(deselectStudent);
+        if(!already) selectStudent(chip);
+      } else if(mode === "several"){
+        if(chip.classList.contains('is-selected')) deselectStudent(chip); else selectStudent(chip);
+      }
+      refreshCounts();
+    });
+  });
+
+  // ---- counts & summary ----
+  function recipientLabel(){
+    if(mode === "class") return "whole class · 24 students";
+    var n = countSelectedStudents();
+    return n + (n === 1 ? " student" : " students");
+  }
+  function refreshCounts(){
+    $('qCount').textContent = questions.length;
+    $('qCount').classList.toggle('hidden', questions.length === 0);
+    $('qTotalNum').textContent = questions.length;
+    if(delivery === "attach"){
+      $('deliveryCheck').textContent = attachLesson ? "attached" : "choose";
+      $('deliveryCheck').classList.toggle('hidden', false);
+    } else {
+      $('deliveryCheck').textContent = recipientLabel().split(" ")[0];
+      $('deliveryCheck').classList.toggle('hidden', mode === "several" && countSelectedStudents() === 0);
+    }
+    $('sendSummary').textContent = "Test draft · " + questions.length + " question" + (questions.length === 1 ? "" : "s") + " · " + (delivery === "attach" ? "attached to " + (attachLesson || "a lesson") : "to " + recipientLabel());
+  }
+
+  // ---- review ----
+  function refreshReview(){
+    var title = $('testTitle').value.trim() || "Untitled test";
+    $('rvTitle').textContent = title;
+    $('rvCefr').textContent = selectedCefr;
+    $('rvQ').textContent = questions.length + " question" + (questions.length === 1 ? "" : "s");
+    $('rvDelivery').textContent = delivery === "attach" ? "attached to " + (attachLesson || "a lesson") : "assigned to " + recipientLabel();
+    $('rvDesc').textContent = $('testDesc').value.trim() || "No instructions.";
+    $('rvWhat').textContent = title;
+  }
+
+  // ---- draft / publish ----
+  $('draftBtn').addEventListener('click', function(){
+    $('draftChip').classList.remove('bg-surface-container-high','text-on-surface-variant','border-outline-variant/40');
+    $('draftChip').classList.add('bg-amber-100','text-amber-700','border-amber-300');
+    showToast("Draft saved — pick it up anytime.");
+  });
+  $('publishBtn').addEventListener('click', function(){
+    var title = $('testTitle').value.trim();
+    if(!title){ goTo(0); showToast("Give the test a title first."); return; }
+    if(questions.length === 0){ goTo(1); showToast("Add at least one question."); return; }
+    if(delivery === "attach" && !attachLesson){ goTo(2); showToast("Choose a lesson to attach the test to."); return; }
+    var target = delivery === "attach" ? "attached to " + attachLesson : (mode === "class" ? "24 students" : countSelectedStudents() + " student" + (countSelectedStudents() === 1 ? "" : "s"));
+    showToast("Published! Test " + target + " — students were notified.");
+    $('draftChip').textContent = "Published";
+    $('draftChip').classList.remove('bg-surface-container-high','text-on-surface-variant','border-outline-variant/40','bg-amber-100','text-amber-700','border-amber-300');
+    $('draftChip').classList.add('bg-tertiary-container/30','text-on-tertiary-container','border-tertiary/20');
+    published = true;
+    $('publishLabel').textContent = "Published ✓";
+    $('publishBtn').disabled = true;
+    $('publishBtn').classList.add('opacity-60','cursor-not-allowed');
+  });
+
+  // ---- preview ----
+  $('previewBtn').addEventListener('click', function(){
+    $('pvTitle').textContent = $('testTitle').value.trim() || "Untitled test";
+    $('pvCefr').textContent = selectedCefr;
+    $('pvQ').textContent = questions.length + " question" + (questions.length === 1 ? "" : "s") + " · " + $('timeLimit').value;
+    $('pvTime').textContent = $('timeLimit').value;
+    $('previewModal').classList.remove('hidden');
+    $('previewModal').classList.add('flex');
+  });
+  function closePreview(){
+    $('previewModal').classList.add('hidden');
+    $('previewModal').classList.remove('flex');
+  }
+  $('pvClose').addEventListener('click', closePreview);
+  $('pvDone').addEventListener('click', closePreview);
+  $('previewModal').addEventListener('click', function(e){ if(e.target === $('previewModal')) closePreview(); });
+
+  // init
+  refreshCounts();
+})();
+</script>
+<script src="lingualoop.js"></script>
+</body>
+</html>

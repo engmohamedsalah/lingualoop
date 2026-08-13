@@ -1,0 +1,2124 @@
+{
+  "screens": [
+    {
+      "htmlCode": {
+        "name": "projects/18030079416844861292/files/13680841401777851387",
+        "downloadUrl": "https://contribution.usercontent.google.com/download?c=CgthaWRhX2NvZGVmeBKOARIhYXBwX2NvbXBhbmlvbl91c2VyX3VwbG9hZGVkX2ZpbGVzGmkKM3VzZXJfdXBsb2FkZWRfaHRtbF8wMDA2NTUyZDA1YWQ1ZjU0MDIzYmNmMTRkMjI1ZTdkOBILEgcQwo23vbUbGAGSASQKCnByb2plY3RfaWQSFkIUMTgwMzAwNzk0MTY4NDQ4NjEyOTI&filename=&opi=89354086",
+        "mimeType": "text/markdown"
+      },
+      "id": "13680841401777850076",
+      "generatedBy": "UserUploadedDesignMd: ",
+      "width": "780",
+      "height": "1768",
+      "title": "lingualoop-build-plan.md",
+      "name": "projects/18030079416844861292/screens/13680841401777850076",
+      "theme": {},
+      "screenType": "DOCUMENT",
+      "isCreatedByClient": true,
+      "screenMetadata": {
+        "status": "COMPLETE",
+        "displayMode": "MARKDOWN"
+      }
+    },
+    {
+      "screenshot": {
+        "name": "projects/18030079416844861292/files/a93e6b509bfe433bb6af57487ba313dd",
+        "downloadUrl": "https://lh3.googleusercontent.com/aida/AP1WRLsfa-w3QSXw4XfgTnx8pfbgCeJtLjF6sSmQVoaAOE4g1oj95crg0qD0xEtQ7RfLPtTM855RfNpn96GBgxqIOBK3mSE7HGGajCrj9W69CaM0kmi3OGYadzEdTq0qqXyTO6ntX3IXyoCgxPOP-eNGrSlEJ5rfnximidrkuGr9Ol9NVL5FIH77tHRX5D1ToLIX3vUnFK2XhgCAaDazTaePrbiGmEYzBzZjQknQkBHtOHSCpX4y9cwp45jAEaU"
+      },
+      "htmlCode": {
+        "name": "projects/18030079416844861292/files/d2fe446eb59647ebb38f9cb4351e15ac",
+        "downloadUrl": "https://contribution.usercontent.google.com/download?c=CgthaWRhX2NvZGVmeBJ8Eh1hcHBfY29tcGFuaW9uX2dlbmVyYXRlZF9maWxlcxpbCiVodG1sX2M1M2EwOGI0MmY2NzQxYWFhODE0OTE1NjE1M2RkZTUxEgsSBxDCjbe9tRsYAZIBJAoKcHJvamVjdF9pZBIWQhQxODAzMDA3OTQxNjg0NDg2MTI5Mg&filename=&opi=89354086",
+        "mimeType": "text/html"
+      },
+      "id": "47fa99f0e9d74fb4877d767c5e23a2ee",
+      "generatedBy": "figaro_agent",
+      "width": "2560",
+      "height": "2048",
+      "title": "Writing Practice & Feedback",
+      "prompt": "Screen 3: Practice - Writing + Feedback.\nA focused writing interface with modern feedback panels.\n- Writing prompt: \"Should cash disappear?\" (A2 level).\n- Clean text editor with word count.\n- After submit view: Feedback panel with \"Estimated Band: 5.0\" and four criteria bars (Task, Coherence, Vocabulary, Grammar).\n- Inline corrections highlighting text changes (e.g., \"old people\" -\u003e \"older people\").\n- \"Retry\" and \"Save as note\" buttons.",
+      "name": "projects/18030079416844861292/screens/47fa99f0e9d74fb4877d767c5e23a2ee",
+      "theme": {
+        "colorMode": "LIGHT",
+        "font": "LEXEND",
+        "roundness": "ROUND_EIGHT",
+        "customColor": "#ff6b35",
+        "headlineFont": "LEXEND",
+        "bodyFont": "INTER",
+        "labelFont": "INTER",
+        "namedColors": {
+          "primary_fixed_dim": "#ffb59d",
+          "on_tertiary": "#ffffff",
+          "secondary_fixed_dim": "#e0b6ff",
+          "skill-reading": "#4361EE",
+          "on_tertiary_fixed": "#001f28",
+          "on_secondary": "#ffffff",
+          "inverse_surface": "#3c2d28",
+          "surface_variant": "#f7ddd5",
+          "skill-listening": "#4CC9F0",
+          "surface_bright": "#fff8f6",
+          "on_primary": "#ffffff",
+          "primary_container": "#ff6b35",
+          "on_primary_fixed": "#390c00",
+          "error_container": "#ffdad6",
+          "background-canvas": "#F8F9FA",
+          "tertiary_fixed": "#b5ebff",
+          "primary_fixed": "#ffdbd0",
+          "on_tertiary_fixed_variant": "#004e60",
+          "on_surface": "#261814",
+          "surface_tint": "#ab3500",
+          "surface_container_low": "#fff1ed",
+          "outline": "#8d7168",
+          "error": "#ba1a1a",
+          "on_primary_fixed_variant": "#832600",
+          "secondary_container": "#9e49e3",
+          "secondary": "#8429c8",
+          "inverse_primary": "#ffb59d",
+          "on_error_container": "#93000a",
+          "primary": "#ab3500",
+          "skill-speaking": "#B5179E",
+          "tertiary": "#00677e",
+          "surface_container_highest": "#f7ddd5",
+          "on_error": "#ffffff",
+          "on_surface_variant": "#594139",
+          "surface": "#fff8f6",
+          "tertiary_fixed_dim": "#59d5fb",
+          "skill-writing": "#FB8B24",
+          "inverse_on_surface": "#ffede8",
+          "surface_container_lowest": "#ffffff",
+          "secondary_fixed": "#f2daff",
+          "background": "#fff8f6",
+          "on_secondary_container": "#fffbff",
+          "on_secondary_fixed_variant": "#6b00af",
+          "on_tertiary_container": "#003744",
+          "surface_dim": "#eed5cd",
+          "on_primary_container": "#5f1900",
+          "on_background": "#261814",
+          "glass-surface": "rgba(255, 255, 255, 0.7)",
+          "surface_container_high": "#fde3db",
+          "tertiary_container": "#00a7cb",
+          "on_secondary_fixed": "#2e004e",
+          "surface_container": "#ffe9e3",
+          "outline_variant": "#e1bfb5"
+        },
+        "colorVariant": "FIDELITY",
+        "overridePrimaryColor": "#ff6b35",
+        "overrideSecondaryColor": "#7209b7",
+        "spacingScale": 2,
+        "typography": {
+          "body-sm": {
+            "fontFamily": "Inter",
+            "fontSize": "14px",
+            "fontWeight": "400",
+            "lineHeight": "20px"
+          },
+          "label-caps": {
+            "fontFamily": "Inter",
+            "fontSize": "12px",
+            "fontWeight": "700",
+            "lineHeight": "16px",
+            "letterSpacing": "0.05em"
+          },
+          "body-md": {
+            "fontFamily": "Inter",
+            "fontSize": "16px",
+            "fontWeight": "400",
+            "lineHeight": "24px"
+          },
+          "title-sm": {
+            "fontFamily": "Lexend",
+            "fontSize": "18px",
+            "fontWeight": "600",
+            "lineHeight": "24px"
+          },
+          "headline-md": {
+            "fontFamily": "Lexend",
+            "fontSize": "24px",
+            "fontWeight": "600",
+            "lineHeight": "32px"
+          },
+          "display-lg": {
+            "fontFamily": "Lexend",
+            "fontSize": "48px",
+            "fontWeight": "700",
+            "lineHeight": "56px",
+            "letterSpacing": "-0.02em"
+          },
+          "display-lg-mobile": {
+            "fontFamily": "Lexend",
+            "fontSize": "32px",
+            "fontWeight": "700",
+            "lineHeight": "40px",
+            "letterSpacing": "-0.01em"
+          }
+        },
+        "spacing": {
+          "bento-gap": "12px",
+          "section-padding": "32px",
+          "gutter": "16px",
+          "container-margin": "24px",
+          "unit": "4px"
+        },
+        "headlineFontFamily": "Lexend",
+        "bodyFontFamily": "Inter",
+        "labelFontFamily": "Inter"
+      },
+      "deviceType": "DESKTOP",
+      "screenType": "DESIGN",
+      "screenMetadata": {
+        "agentType": "PRO_AGENT",
+        "status": "COMPLETE"
+      },
+      "designSystem": {
+        "name": "assets/6091bec06c6b4711a575555e35513e34",
+        "designSystem": {
+          "displayName": "Vibrant Scholastic",
+          "styleGuidelines": "## Brand & Style\n\nThe design system is built on a \"delightful utility\" philosophy, blending the high-energy engagement of a premium consumer game with the structured reliability of an academic trainer. It targets ambitious English learners who require a professional edge but crave a frictionless, modern experience.\n\nThe visual style is a hybrid of **Glassmorphism** and **Bento-box** layouts. It utilizes translucent surfaces, vibrant background blurs, and a structured grid to organize complex learning data into digestible, \"snackable\" modules. The atmosphere is encouraging and airy, using depth and soft lighting to reduce the cognitive load of intensive study.\n\n**Key Principles:**\n- **Encouragement through Clarity:** High-contrast typography and clear progress indicators celebrate small wins.\n- **Adaptive Vibe:** The interface supports a \"Playful\" mode (heavy on blurs and motion) and a \"Focused\" mode (cleaner, static surfaces).\n- **Gamified Precision:** Use physical metaphors (rounded containers, tactile buttons) to make digital exercises feel tangible.\n\n## Layout & Spacing\n\nThe layout follows a **Fluid Bento-box** model. Elements are housed in distinct, modular containers that adapt to the screen size while maintaining a consistent gap.\n\n- **Web/Desktop:** A 12-column grid with a maximum container width of 1280px. Content is organized into modular cards of varying widths (e.g., a 2/3 width card for the \"Today's Lesson\" and a 1/3 width card for \"Current Streak\").\n- **Mobile:** A single-column flow with 24px side margins. Bento cards stack vertically, but progress chips and small metrics may sit side-by-side.\n- **Rhythm:** All spacing (padding, margins, gaps) must be a multiple of 4px. Use `bento-gap` (12px) for internal spacing between modules to keep the interface tight and energetic.\n\n## Elevation & Depth\n\nDepth is achieved through a \"Glass-Layer\" hierarchy rather than traditional heavy shadows.\n\n1.  **Level 0 (Canvas):** The base background with subtle colorful blurs.\n2.  **Level 1 (Bento Cards):** Semi-transparent white surfaces (`glass-surface`) with a 1px white inner stroke and a soft, highly-diffused ambient shadow (15% opacity of the skill color).\n3.  **Level 2 (Active/Floating):** Streak chips and hover states. These use a slightly higher opacity and a subtle backdrop blur (12px to 20px) to appear lifted above the bento grid.\n4.  **Level 3 (Overlays):** Modal feedback and Level-up cards. These use a darker backdrop blur on the canvas behind them to focus all attention on the achievement.\n\n## Components\n\n### Buttons\n- **Primary:** High-contrast Sunset Orange with a subtle bottom-heavy shadow to make it feel clickable. White text.\n- **Skill Buttons:** Use the designated skill color as the background.\n\n### Glass Cards\n- All bento modules must use the glass effect: `backdrop-filter: blur(16px)`. Include a very fine 1px border (`rgba(255,255,255,0.4)`) to define the edges against the colorful background blurs.\n\n### Progress Rings\n- Concentric rings for multi-skill tracking. Use the skill colors for the filled portion and a very light version of the same hue (10% opacity) for the track.\n\n### Streak Chips\n- Floating pill-shaped elements with a flame icon (`🔥`). These should have a slight \"pulse\" animation in Playful mode and use a vibrant gradient from Sunset Orange to Brand Red.\n\n### Input Fields\n- Soft, off-white backgrounds that turn into a 2px colored border matching the current skill category when focused.\n\n### Lists & Exercises\n- Exercise items should use a \"Pressed\" state instead of a hover state on mobile, providing haptic-like visual feedback through scale (shrinking slightly by 2%).",
+          "theme": {
+            "colorMode": "LIGHT",
+            "font": "LEXEND",
+            "roundness": "ROUND_EIGHT",
+            "customColor": "#ff6b35",
+            "headlineFont": "LEXEND",
+            "bodyFont": "INTER",
+            "labelFont": "INTER",
+            "namedColors": {
+              "error": "#ba1a1a",
+              "inverse_primary": "#ffb59d",
+              "secondary_container": "#9e49e3",
+              "secondary": "#8429c8",
+              "on_primary_fixed_variant": "#832600",
+              "tertiary_fixed": "#b5ebff",
+              "error_container": "#ffdad6",
+              "background-canvas": "#F8F9FA",
+              "on_tertiary_fixed_variant": "#004e60",
+              "primary_fixed": "#ffdbd0",
+              "on_primary_fixed": "#390c00",
+              "surface_tint": "#ab3500",
+              "outline": "#8d7168",
+              "surface_container_low": "#fff1ed",
+              "on_surface": "#261814",
+              "skill-listening": "#4CC9F0",
+              "surface_variant": "#f7ddd5",
+              "on_primary": "#ffffff",
+              "primary_container": "#ff6b35",
+              "surface_bright": "#fff8f6",
+              "on_tertiary": "#ffffff",
+              "secondary_fixed_dim": "#e0b6ff",
+              "primary_fixed_dim": "#ffb59d",
+              "inverse_surface": "#3c2d28",
+              "skill-reading": "#4361EE",
+              "on_tertiary_fixed": "#001f28",
+              "on_secondary": "#ffffff",
+              "tertiary_container": "#00a7cb",
+              "surface_container_high": "#fde3db",
+              "outline_variant": "#e1bfb5",
+              "on_secondary_fixed": "#2e004e",
+              "surface_container": "#ffe9e3",
+              "on_primary_container": "#5f1900",
+              "surface_dim": "#eed5cd",
+              "on_tertiary_container": "#003744",
+              "glass-surface": "rgba(255, 255, 255, 0.7)",
+              "on_background": "#261814",
+              "surface_container_lowest": "#ffffff",
+              "inverse_on_surface": "#ffede8",
+              "skill-writing": "#FB8B24",
+              "on_secondary_container": "#fffbff",
+              "on_secondary_fixed_variant": "#6b00af",
+              "secondary_fixed": "#f2daff",
+              "background": "#fff8f6",
+              "primary": "#ab3500",
+              "skill-speaking": "#B5179E",
+              "on_error_container": "#93000a",
+              "tertiary_fixed_dim": "#59d5fb",
+              "surface_container_highest": "#f7ddd5",
+              "tertiary": "#00677e",
+              "surface": "#fff8f6",
+              "on_error": "#ffffff",
+              "on_surface_variant": "#594139"
+            },
+            "designMd": "---\nname: Vibrant Scholastic\ncolors:\n  surface: '#fff8f6'\n  surface-dim: '#eed5cd'\n  surface-bright: '#fff8f6'\n  surface-container-lowest: '#ffffff'\n  surface-container-low: '#fff1ed'\n  surface-container: '#ffe9e3'\n  surface-container-high: '#fde3db'\n  surface-container-highest: '#f7ddd5'\n  on-surface: '#261814'\n  on-surface-variant: '#594139'\n  inverse-surface: '#3c2d28'\n  inverse-on-surface: '#ffede8'\n  outline: '#8d7168'\n  outline-variant: '#e1bfb5'\n  surface-tint: '#ab3500'\n  primary: '#ab3500'\n  on-primary: '#ffffff'\n  primary-container: '#ff6b35'\n  on-primary-container: '#5f1900'\n  inverse-primary: '#ffb59d'\n  secondary: '#8429c8'\n  on-secondary: '#ffffff'\n  secondary-container: '#9e49e3'\n  on-secondary-container: '#fffbff'\n  tertiary: '#00677e'\n  on-tertiary: '#ffffff'\n  tertiary-container: '#00a7cb'\n  on-tertiary-container: '#003744'\n  error: '#ba1a1a'\n  on-error: '#ffffff'\n  error-container: '#ffdad6'\n  on-error-container: '#93000a'\n  primary-fixed: '#ffdbd0'\n  primary-fixed-dim: '#ffb59d'\n  on-primary-fixed: '#390c00'\n  on-primary-fixed-variant: '#832600'\n  secondary-fixed: '#f2daff'\n  secondary-fixed-dim: '#e0b6ff'\n  on-secondary-fixed: '#2e004e'\n  on-secondary-fixed-variant: '#6b00af'\n  tertiary-fixed: '#b5ebff'\n  tertiary-fixed-dim: '#59d5fb'\n  on-tertiary-fixed: '#001f28'\n  on-tertiary-fixed-variant: '#004e60'\n  background: '#fff8f6'\n  on-background: '#261814'\n  surface-variant: '#f7ddd5'\n  skill-reading: '#4361EE'\n  skill-listening: '#4CC9F0'\n  skill-writing: '#FB8B24'\n  skill-speaking: '#B5179E'\n  background-canvas: '#F8F9FA'\n  glass-surface: rgba(255, 255, 255, 0.7)\ntypography:\n  display-lg:\n    fontFamily: Lexend\n    fontSize: 48px\n    fontWeight: '700'\n    lineHeight: 56px\n    letterSpacing: -0.02em\n  display-lg-mobile:\n    fontFamily: Lexend\n    fontSize: 32px\n    fontWeight: '700'\n    lineHeight: 40px\n    letterSpacing: -0.01em\n  headline-md:\n    fontFamily: Lexend\n    fontSize: 24px\n    fontWeight: '600'\n    lineHeight: 32px\n  title-sm:\n    fontFamily: Lexend\n    fontSize: 18px\n    fontWeight: '600'\n    lineHeight: 24px\n  body-md:\n    fontFamily: Inter\n    fontSize: 16px\n    fontWeight: '400'\n    lineHeight: 24px\n  body-sm:\n    fontFamily: Inter\n    fontSize: 14px\n    fontWeight: '400'\n    lineHeight: 20px\n  label-caps:\n    fontFamily: Inter\n    fontSize: 12px\n    fontWeight: '700'\n    lineHeight: 16px\n    letterSpacing: 0.05em\nrounded:\n  sm: 0.25rem\n  DEFAULT: 0.5rem\n  md: 0.75rem\n  lg: 1rem\n  xl: 1.5rem\n  full: 9999px\nspacing:\n  unit: 4px\n  container-margin: 24px\n  gutter: 16px\n  bento-gap: 12px\n  section-padding: 32px\n---\n\n## Brand & Style\n\nThe design system is built on a \"delightful utility\" philosophy, blending the high-energy engagement of a premium consumer game with the structured reliability of an academic trainer. It targets ambitious English learners who require a professional edge but crave a frictionless, modern experience.\n\nThe visual style is a hybrid of **Glassmorphism** and **Bento-box** layouts. It utilizes translucent surfaces, vibrant background blurs, and a structured grid to organize complex learning data into digestible, \"snackable\" modules. The atmosphere is encouraging and airy, using depth and soft lighting to reduce the cognitive load of intensive study.\n\n**Key Principles:**\n- **Encouragement through Clarity:** High-contrast typography and clear progress indicators celebrate small wins.\n- **Adaptive Vibe:** The interface supports a \"Playful\" mode (heavy on blurs and motion) and a \"Focused\" mode (cleaner, static surfaces).\n- **Gamified Precision:** Use physical metaphors (rounded containers, tactile buttons) to make digital exercises feel tangible.\n\n## Colors\n\nThe palette is anchored by a warm, high-energy **Sunset Orange** as the primary action color. This is balanced by a deep **Electric Violet** for secondary branding elements. \n\nA functional \"Skill Spectrum\" is used for categorization:\n- **Reading (Blue):** Trusted and calm.\n- **Listening (Teal):** Fresh and clear.\n- **Writing (Amber):** Focused and warm.\n- **Speaking (Purple):** Expressive and bold.\n\nThe background should remain a clean, off-white (`#F8F9FA`) to allow these vibrant colors and glass effects to pop. In \"Playful\" mode, subtle, low-opacity radial gradients of the skill colors should be used as background blurs behind the main content area to create depth.\n\n## Typography\n\nThe system uses **Lexend** for all headings and display text to leverage its friendly, accessible character and rhythmic spacing, which aids readability for language learners. **Inter** is used for body text and labels to ensure maximum legibility during long-form reading and exercises.\n\n- **Headlines:** Use Bold (700) or Semi-Bold (600) weights to create a strong personality.\n- **Micro-copy:** Labels for streaks or metadata should use the `label-caps` style for clear distinction from instructional content.\n- **Instructional Text:** Grammar rules or AI explanations should always be set in `body-md` with generous line-height to prevent eye fatigue.\n\n## Layout & Spacing\n\nThe layout follows a **Fluid Bento-box** model. Elements are housed in distinct, modular containers that adapt to the screen size while maintaining a consistent gap.\n\n- **Web/Desktop:** A 12-column grid with a maximum container width of 1280px. Content is organized into modular cards of varying widths (e.g., a 2/3 width card for the \"Today's Lesson\" and a 1/3 width card for \"Current Streak\").\n- **Mobile:** A single-column flow with 24px side margins. Bento cards stack vertically, but progress chips and small metrics may sit side-by-side.\n- **Rhythm:** All spacing (padding, margins, gaps) must be a multiple of 4px. Use `bento-gap` (12px) for internal spacing between modules to keep the interface tight and energetic.\n\n## Elevation & Depth\n\nDepth is achieved through a \"Glass-Layer\" hierarchy rather than traditional heavy shadows.\n\n1.  **Level 0 (Canvas):** The base background with subtle colorful blurs.\n2.  **Level 1 (Bento Cards):** Semi-transparent white surfaces (`glass-surface`) with a 1px white inner stroke and a soft, highly-diffused ambient shadow (15% opacity of the skill color).\n3.  **Level 2 (Active/Floating):** Streak chips and hover states. These use a slightly higher opacity and a subtle backdrop blur (12px to 20px) to appear lifted above the bento grid.\n4.  **Level 3 (Overlays):** Modal feedback and Level-up cards. These use a darker backdrop blur on the canvas behind them to focus all attention on the achievement.\n\n## Shapes\n\nThe shape language is ultra-soft and approachable. \n- **Bento Cards:** Use `rounded-xl` (1.5rem) to create a friendly, modern container feel.\n- **Input Fields & Buttons:** Use `rounded-lg` (1rem) for a tactile, \"squishy\" appearance.\n- **Chips & Tags:** Always use pill-shaped (fully rounded) ends to distinguish them from structural elements.\n- **Progress Rings:** Use heavy stroke weights (8px-12px) with rounded caps to emphasize the fluid, game-like nature of the progress.\n\n## Components\n\n### Buttons\n- **Primary:** High-contrast Sunset Orange with a subtle bottom-heavy shadow to make it feel clickable. White text.\n- **Skill Buttons:** Use the designated skill color as the background.\n\n### Glass Cards\n- All bento modules must use the glass effect: `backdrop-filter: blur(16px)`. Include a very fine 1px border (`rgba(255,255,255,0.4)`) to define the edges against the colorful background blurs.\n\n### Progress Rings\n- Concentric rings for multi-skill tracking. Use the skill colors for the filled portion and a very light version of the same hue (10% opacity) for the track.\n\n### Streak Chips\n- Floating pill-shaped elements with a flame icon (`🔥`). These should have a slight \"pulse\" animation in Playful mode and use a vibrant gradient from Sunset Orange to Brand Red.\n\n### Input Fields\n- Soft, off-white backgrounds that turn into a 2px colored border matching the current skill category when focused.\n\n### Lists & Exercises\n- Exercise items should use a \"Pressed\" state instead of a hover state on mobile, providing haptic-like visual feedback through scale (shrinking slightly by 2%).",
+            "colorVariant": "FIDELITY",
+            "overridePrimaryColor": "#ff6b35",
+            "overrideSecondaryColor": "#7209b7",
+            "spacingScale": 2,
+            "typography": {
+              "display-lg": {
+                "fontFamily": "Lexend",
+                "fontSize": "48px",
+                "fontWeight": "700",
+                "lineHeight": "56px",
+                "letterSpacing": "-0.02em"
+              },
+              "display-lg-mobile": {
+                "fontFamily": "Lexend",
+                "fontSize": "32px",
+                "fontWeight": "700",
+                "lineHeight": "40px",
+                "letterSpacing": "-0.01em"
+              },
+              "headline-md": {
+                "fontFamily": "Lexend",
+                "fontSize": "24px",
+                "fontWeight": "600",
+                "lineHeight": "32px"
+              },
+              "title-sm": {
+                "fontFamily": "Lexend",
+                "fontSize": "18px",
+                "fontWeight": "600",
+                "lineHeight": "24px"
+              },
+              "body-sm": {
+                "fontFamily": "Inter",
+                "fontSize": "14px",
+                "fontWeight": "400",
+                "lineHeight": "20px"
+              },
+              "label-caps": {
+                "fontFamily": "Inter",
+                "fontSize": "12px",
+                "fontWeight": "700",
+                "lineHeight": "16px",
+                "letterSpacing": "0.05em"
+              },
+              "body-md": {
+                "fontFamily": "Inter",
+                "fontSize": "16px",
+                "fontWeight": "400",
+                "lineHeight": "24px"
+              }
+            },
+            "spacing": {
+              "bento-gap": "12px",
+              "container-margin": "24px",
+              "unit": "4px",
+              "section-padding": "32px",
+              "gutter": "16px"
+            },
+            "headlineFontFamily": "Lexend",
+            "bodyFontFamily": "Inter",
+            "labelFontFamily": "Inter"
+          }
+        },
+        "version": "1"
+      }
+    },
+    {
+      "screenshot": {
+        "name": "projects/18030079416844861292/files/eaf4865d705c432e8b66435ae9121896",
+        "downloadUrl": "https://lh3.googleusercontent.com/aida/AP1WRLuo8kKwqwqCo4BSR8_ZBUq9nLWz-t2pezEjEebK-XsLoIun_eQhET3BTnx-gLMWsyDUU8_w_qRi-Wrbd4iiAqmP0fd46RJWZc5XJ1Q4rWtzUfMZ8k-afaJ8mbsNhyBIXp6fT_Vhy4yZo4qaxl_XwX3H5UNXKIyPCC3Dcoxn83oE4c0O6YZRpG0mQ7U_sEqrTVe0f31iYLtg4ns-swt40ftjZRzZ5ySSg7_j7Z2_0XcAylm61AQ0Nd_n-YRo"
+      },
+      "htmlCode": {
+        "name": "projects/18030079416844861292/files/669372c3ccf64645910814f09ab4cb39",
+        "downloadUrl": "https://contribution.usercontent.google.com/download?c=CgthaWRhX2NvZGVmeBJ8Eh1hcHBfY29tcGFuaW9uX2dlbmVyYXRlZF9maWxlcxpbCiVodG1sXzMyODc1ZjQ1ZTU3ODQxY2ZhMWM1MTY1OWEyNzYyYmE3EgsSBxDCjbe9tRsYAZIBJAoKcHJvamVjdF9pZBIWQhQxODAzMDA3OTQxNjg0NDg2MTI5Mg&filename=&opi=89354086",
+        "mimeType": "text/html"
+      },
+      "id": "24b9fd9ae5a64b3fa0f6e76c41618fa9",
+      "generatedBy": "figaro_agent",
+      "width": "2560",
+      "height": "2048",
+      "title": "Onboarding: Personalized Learning Style",
+      "prompt": "Screen 0: Onboarding - \"How do you like to learn?\".\nA fancy, fun onboarding screen. \n- Headline: \"Let's set up how LinguaLoop feels for you 🎈\"\n- Interactive cards for learning styles: Seeing (Visual), Reading (Reading), Hearing (Auditory), Doing (Interactive). Each card should have a fun icon and vibrant hover state.\n- Vibe toggle: Playful (selected), Calm, Focused.\n- Mascot switch: \"Mascot on/off\".\n- A \"Continue to placement\" primary button.\n- Use a soft glassmorphism background with subtle colorful blurs.",
+      "name": "projects/18030079416844861292/screens/24b9fd9ae5a64b3fa0f6e76c41618fa9",
+      "theme": {
+        "colorMode": "LIGHT",
+        "font": "LEXEND",
+        "roundness": "ROUND_EIGHT",
+        "customColor": "#ff6b35",
+        "headlineFont": "LEXEND",
+        "bodyFont": "INTER",
+        "labelFont": "INTER",
+        "namedColors": {
+          "secondary_fixed": "#f2daff",
+          "background": "#fff8f6",
+          "on_secondary_fixed_variant": "#6b00af",
+          "on_secondary_container": "#fffbff",
+          "skill-writing": "#FB8B24",
+          "inverse_on_surface": "#ffede8",
+          "surface_container_lowest": "#ffffff",
+          "tertiary": "#00677e",
+          "surface_container_highest": "#f7ddd5",
+          "on_surface_variant": "#594139",
+          "on_error": "#ffffff",
+          "surface": "#fff8f6",
+          "tertiary_fixed_dim": "#59d5fb",
+          "on_error_container": "#93000a",
+          "primary": "#ab3500",
+          "skill-speaking": "#B5179E",
+          "on_secondary_fixed": "#2e004e",
+          "surface_container": "#ffe9e3",
+          "outline_variant": "#e1bfb5",
+          "surface_container_high": "#fde3db",
+          "tertiary_container": "#00a7cb",
+          "on_background": "#261814",
+          "glass-surface": "rgba(255, 255, 255, 0.7)",
+          "on_tertiary_container": "#003744",
+          "surface_dim": "#eed5cd",
+          "on_primary_container": "#5f1900",
+          "surface_bright": "#fff8f6",
+          "primary_container": "#ff6b35",
+          "on_primary": "#ffffff",
+          "surface_variant": "#f7ddd5",
+          "skill-listening": "#4CC9F0",
+          "on_secondary": "#ffffff",
+          "on_tertiary_fixed": "#001f28",
+          "skill-reading": "#4361EE",
+          "inverse_surface": "#3c2d28",
+          "primary_fixed_dim": "#ffb59d",
+          "on_tertiary": "#ffffff",
+          "secondary_fixed_dim": "#e0b6ff",
+          "on_primary_fixed_variant": "#832600",
+          "secondary": "#8429c8",
+          "secondary_container": "#9e49e3",
+          "inverse_primary": "#ffb59d",
+          "error": "#ba1a1a",
+          "on_surface": "#261814",
+          "surface_tint": "#ab3500",
+          "surface_container_low": "#fff1ed",
+          "outline": "#8d7168",
+          "on_primary_fixed": "#390c00",
+          "error_container": "#ffdad6",
+          "background-canvas": "#F8F9FA",
+          "tertiary_fixed": "#b5ebff",
+          "primary_fixed": "#ffdbd0",
+          "on_tertiary_fixed_variant": "#004e60"
+        },
+        "colorVariant": "FIDELITY",
+        "overridePrimaryColor": "#ff6b35",
+        "overrideSecondaryColor": "#7209b7",
+        "spacingScale": 2,
+        "typography": {
+          "body-md": {
+            "fontFamily": "Inter",
+            "fontSize": "16px",
+            "fontWeight": "400",
+            "lineHeight": "24px"
+          },
+          "body-sm": {
+            "fontFamily": "Inter",
+            "fontSize": "14px",
+            "fontWeight": "400",
+            "lineHeight": "20px"
+          },
+          "label-caps": {
+            "fontFamily": "Inter",
+            "fontSize": "12px",
+            "fontWeight": "700",
+            "lineHeight": "16px",
+            "letterSpacing": "0.05em"
+          },
+          "title-sm": {
+            "fontFamily": "Lexend",
+            "fontSize": "18px",
+            "fontWeight": "600",
+            "lineHeight": "24px"
+          },
+          "headline-md": {
+            "fontFamily": "Lexend",
+            "fontSize": "24px",
+            "fontWeight": "600",
+            "lineHeight": "32px"
+          },
+          "display-lg": {
+            "fontFamily": "Lexend",
+            "fontSize": "48px",
+            "fontWeight": "700",
+            "lineHeight": "56px",
+            "letterSpacing": "-0.02em"
+          },
+          "display-lg-mobile": {
+            "fontFamily": "Lexend",
+            "fontSize": "32px",
+            "fontWeight": "700",
+            "lineHeight": "40px",
+            "letterSpacing": "-0.01em"
+          }
+        },
+        "spacing": {
+          "bento-gap": "12px",
+          "section-padding": "32px",
+          "gutter": "16px",
+          "container-margin": "24px",
+          "unit": "4px"
+        },
+        "headlineFontFamily": "Lexend",
+        "bodyFontFamily": "Inter",
+        "labelFontFamily": "Inter"
+      },
+      "deviceType": "DESKTOP",
+      "screenType": "DESIGN",
+      "screenMetadata": {
+        "agentType": "PRO_AGENT",
+        "status": "COMPLETE"
+      },
+      "designSystem": {
+        "name": "assets/6091bec06c6b4711a575555e35513e34",
+        "designSystem": {
+          "displayName": "Vibrant Scholastic",
+          "styleGuidelines": "## Brand & Style\n\nThe design system is built on a \"delightful utility\" philosophy, blending the high-energy engagement of a premium consumer game with the structured reliability of an academic trainer. It targets ambitious English learners who require a professional edge but crave a frictionless, modern experience.\n\nThe visual style is a hybrid of **Glassmorphism** and **Bento-box** layouts. It utilizes translucent surfaces, vibrant background blurs, and a structured grid to organize complex learning data into digestible, \"snackable\" modules. The atmosphere is encouraging and airy, using depth and soft lighting to reduce the cognitive load of intensive study.\n\n**Key Principles:**\n- **Encouragement through Clarity:** High-contrast typography and clear progress indicators celebrate small wins.\n- **Adaptive Vibe:** The interface supports a \"Playful\" mode (heavy on blurs and motion) and a \"Focused\" mode (cleaner, static surfaces).\n- **Gamified Precision:** Use physical metaphors (rounded containers, tactile buttons) to make digital exercises feel tangible.\n\n## Layout & Spacing\n\nThe layout follows a **Fluid Bento-box** model. Elements are housed in distinct, modular containers that adapt to the screen size while maintaining a consistent gap.\n\n- **Web/Desktop:** A 12-column grid with a maximum container width of 1280px. Content is organized into modular cards of varying widths (e.g., a 2/3 width card for the \"Today's Lesson\" and a 1/3 width card for \"Current Streak\").\n- **Mobile:** A single-column flow with 24px side margins. Bento cards stack vertically, but progress chips and small metrics may sit side-by-side.\n- **Rhythm:** All spacing (padding, margins, gaps) must be a multiple of 4px. Use `bento-gap` (12px) for internal spacing between modules to keep the interface tight and energetic.\n\n## Elevation & Depth\n\nDepth is achieved through a \"Glass-Layer\" hierarchy rather than traditional heavy shadows.\n\n1.  **Level 0 (Canvas):** The base background with subtle colorful blurs.\n2.  **Level 1 (Bento Cards):** Semi-transparent white surfaces (`glass-surface`) with a 1px white inner stroke and a soft, highly-diffused ambient shadow (15% opacity of the skill color).\n3.  **Level 2 (Active/Floating):** Streak chips and hover states. These use a slightly higher opacity and a subtle backdrop blur (12px to 20px) to appear lifted above the bento grid.\n4.  **Level 3 (Overlays):** Modal feedback and Level-up cards. These use a darker backdrop blur on the canvas behind them to focus all attention on the achievement.\n\n## Components\n\n### Buttons\n- **Primary:** High-contrast Sunset Orange with a subtle bottom-heavy shadow to make it feel clickable. White text.\n- **Skill Buttons:** Use the designated skill color as the background.\n\n### Glass Cards\n- All bento modules must use the glass effect: `backdrop-filter: blur(16px)`. Include a very fine 1px border (`rgba(255,255,255,0.4)`) to define the edges against the colorful background blurs.\n\n### Progress Rings\n- Concentric rings for multi-skill tracking. Use the skill colors for the filled portion and a very light version of the same hue (10% opacity) for the track.\n\n### Streak Chips\n- Floating pill-shaped elements with a flame icon (`🔥`). These should have a slight \"pulse\" animation in Playful mode and use a vibrant gradient from Sunset Orange to Brand Red.\n\n### Input Fields\n- Soft, off-white backgrounds that turn into a 2px colored border matching the current skill category when focused.\n\n### Lists & Exercises\n- Exercise items should use a \"Pressed\" state instead of a hover state on mobile, providing haptic-like visual feedback through scale (shrinking slightly by 2%).",
+          "theme": {
+            "colorMode": "LIGHT",
+            "font": "LEXEND",
+            "roundness": "ROUND_EIGHT",
+            "customColor": "#ff6b35",
+            "headlineFont": "LEXEND",
+            "bodyFont": "INTER",
+            "labelFont": "INTER",
+            "namedColors": {
+              "secondary_container": "#9e49e3",
+              "secondary": "#8429c8",
+              "inverse_primary": "#ffb59d",
+              "on_primary_fixed_variant": "#832600",
+              "error": "#ba1a1a",
+              "surface_tint": "#ab3500",
+              "surface_container_low": "#fff1ed",
+              "outline": "#8d7168",
+              "on_surface": "#261814",
+              "error_container": "#ffdad6",
+              "background-canvas": "#F8F9FA",
+              "tertiary_fixed": "#b5ebff",
+              "primary_fixed": "#ffdbd0",
+              "on_tertiary_fixed_variant": "#004e60",
+              "on_primary_fixed": "#390c00",
+              "on_primary": "#ffffff",
+              "primary_container": "#ff6b35",
+              "surface_bright": "#fff8f6",
+              "skill-listening": "#4CC9F0",
+              "surface_variant": "#f7ddd5",
+              "inverse_surface": "#3c2d28",
+              "skill-reading": "#4361EE",
+              "on_tertiary_fixed": "#001f28",
+              "on_secondary": "#ffffff",
+              "on_tertiary": "#ffffff",
+              "secondary_fixed_dim": "#e0b6ff",
+              "primary_fixed_dim": "#ffb59d",
+              "outline_variant": "#e1bfb5",
+              "on_secondary_fixed": "#2e004e",
+              "surface_container": "#ffe9e3",
+              "tertiary_container": "#00a7cb",
+              "surface_container_high": "#fde3db",
+              "glass-surface": "rgba(255, 255, 255, 0.7)",
+              "on_background": "#261814",
+              "surface_dim": "#eed5cd",
+              "on_primary_container": "#5f1900",
+              "on_tertiary_container": "#003744",
+              "on_secondary_container": "#fffbff",
+              "on_secondary_fixed_variant": "#6b00af",
+              "background": "#fff8f6",
+              "secondary_fixed": "#f2daff",
+              "surface_container_lowest": "#ffffff",
+              "skill-writing": "#FB8B24",
+              "inverse_on_surface": "#ffede8",
+              "tertiary_fixed_dim": "#59d5fb",
+              "tertiary": "#00677e",
+              "surface_container_highest": "#f7ddd5",
+              "on_error": "#ffffff",
+              "on_surface_variant": "#594139",
+              "surface": "#fff8f6",
+              "primary": "#ab3500",
+              "skill-speaking": "#B5179E",
+              "on_error_container": "#93000a"
+            },
+            "designMd": "---\nname: Vibrant Scholastic\ncolors:\n  surface: '#fff8f6'\n  surface-dim: '#eed5cd'\n  surface-bright: '#fff8f6'\n  surface-container-lowest: '#ffffff'\n  surface-container-low: '#fff1ed'\n  surface-container: '#ffe9e3'\n  surface-container-high: '#fde3db'\n  surface-container-highest: '#f7ddd5'\n  on-surface: '#261814'\n  on-surface-variant: '#594139'\n  inverse-surface: '#3c2d28'\n  inverse-on-surface: '#ffede8'\n  outline: '#8d7168'\n  outline-variant: '#e1bfb5'\n  surface-tint: '#ab3500'\n  primary: '#ab3500'\n  on-primary: '#ffffff'\n  primary-container: '#ff6b35'\n  on-primary-container: '#5f1900'\n  inverse-primary: '#ffb59d'\n  secondary: '#8429c8'\n  on-secondary: '#ffffff'\n  secondary-container: '#9e49e3'\n  on-secondary-container: '#fffbff'\n  tertiary: '#00677e'\n  on-tertiary: '#ffffff'\n  tertiary-container: '#00a7cb'\n  on-tertiary-container: '#003744'\n  error: '#ba1a1a'\n  on-error: '#ffffff'\n  error-container: '#ffdad6'\n  on-error-container: '#93000a'\n  primary-fixed: '#ffdbd0'\n  primary-fixed-dim: '#ffb59d'\n  on-primary-fixed: '#390c00'\n  on-primary-fixed-variant: '#832600'\n  secondary-fixed: '#f2daff'\n  secondary-fixed-dim: '#e0b6ff'\n  on-secondary-fixed: '#2e004e'\n  on-secondary-fixed-variant: '#6b00af'\n  tertiary-fixed: '#b5ebff'\n  tertiary-fixed-dim: '#59d5fb'\n  on-tertiary-fixed: '#001f28'\n  on-tertiary-fixed-variant: '#004e60'\n  background: '#fff8f6'\n  on-background: '#261814'\n  surface-variant: '#f7ddd5'\n  skill-reading: '#4361EE'\n  skill-listening: '#4CC9F0'\n  skill-writing: '#FB8B24'\n  skill-speaking: '#B5179E'\n  background-canvas: '#F8F9FA'\n  glass-surface: rgba(255, 255, 255, 0.7)\ntypography:\n  display-lg:\n    fontFamily: Lexend\n    fontSize: 48px\n    fontWeight: '700'\n    lineHeight: 56px\n    letterSpacing: -0.02em\n  display-lg-mobile:\n    fontFamily: Lexend\n    fontSize: 32px\n    fontWeight: '700'\n    lineHeight: 40px\n    letterSpacing: -0.01em\n  headline-md:\n    fontFamily: Lexend\n    fontSize: 24px\n    fontWeight: '600'\n    lineHeight: 32px\n  title-sm:\n    fontFamily: Lexend\n    fontSize: 18px\n    fontWeight: '600'\n    lineHeight: 24px\n  body-md:\n    fontFamily: Inter\n    fontSize: 16px\n    fontWeight: '400'\n    lineHeight: 24px\n  body-sm:\n    fontFamily: Inter\n    fontSize: 14px\n    fontWeight: '400'\n    lineHeight: 20px\n  label-caps:\n    fontFamily: Inter\n    fontSize: 12px\n    fontWeight: '700'\n    lineHeight: 16px\n    letterSpacing: 0.05em\nrounded:\n  sm: 0.25rem\n  DEFAULT: 0.5rem\n  md: 0.75rem\n  lg: 1rem\n  xl: 1.5rem\n  full: 9999px\nspacing:\n  unit: 4px\n  container-margin: 24px\n  gutter: 16px\n  bento-gap: 12px\n  section-padding: 32px\n---\n\n## Brand & Style\n\nThe design system is built on a \"delightful utility\" philosophy, blending the high-energy engagement of a premium consumer game with the structured reliability of an academic trainer. It targets ambitious English learners who require a professional edge but crave a frictionless, modern experience.\n\nThe visual style is a hybrid of **Glassmorphism** and **Bento-box** layouts. It utilizes translucent surfaces, vibrant background blurs, and a structured grid to organize complex learning data into digestible, \"snackable\" modules. The atmosphere is encouraging and airy, using depth and soft lighting to reduce the cognitive load of intensive study.\n\n**Key Principles:**\n- **Encouragement through Clarity:** High-contrast typography and clear progress indicators celebrate small wins.\n- **Adaptive Vibe:** The interface supports a \"Playful\" mode (heavy on blurs and motion) and a \"Focused\" mode (cleaner, static surfaces).\n- **Gamified Precision:** Use physical metaphors (rounded containers, tactile buttons) to make digital exercises feel tangible.\n\n## Colors\n\nThe palette is anchored by a warm, high-energy **Sunset Orange** as the primary action color. This is balanced by a deep **Electric Violet** for secondary branding elements. \n\nA functional \"Skill Spectrum\" is used for categorization:\n- **Reading (Blue):** Trusted and calm.\n- **Listening (Teal):** Fresh and clear.\n- **Writing (Amber):** Focused and warm.\n- **Speaking (Purple):** Expressive and bold.\n\nThe background should remain a clean, off-white (`#F8F9FA`) to allow these vibrant colors and glass effects to pop. In \"Playful\" mode, subtle, low-opacity radial gradients of the skill colors should be used as background blurs behind the main content area to create depth.\n\n## Typography\n\nThe system uses **Lexend** for all headings and display text to leverage its friendly, accessible character and rhythmic spacing, which aids readability for language learners. **Inter** is used for body text and labels to ensure maximum legibility during long-form reading and exercises.\n\n- **Headlines:** Use Bold (700) or Semi-Bold (600) weights to create a strong personality.\n- **Micro-copy:** Labels for streaks or metadata should use the `label-caps` style for clear distinction from instructional content.\n- **Instructional Text:** Grammar rules or AI explanations should always be set in `body-md` with generous line-height to prevent eye fatigue.\n\n## Layout & Spacing\n\nThe layout follows a **Fluid Bento-box** model. Elements are housed in distinct, modular containers that adapt to the screen size while maintaining a consistent gap.\n\n- **Web/Desktop:** A 12-column grid with a maximum container width of 1280px. Content is organized into modular cards of varying widths (e.g., a 2/3 width card for the \"Today's Lesson\" and a 1/3 width card for \"Current Streak\").\n- **Mobile:** A single-column flow with 24px side margins. Bento cards stack vertically, but progress chips and small metrics may sit side-by-side.\n- **Rhythm:** All spacing (padding, margins, gaps) must be a multiple of 4px. Use `bento-gap` (12px) for internal spacing between modules to keep the interface tight and energetic.\n\n## Elevation & Depth\n\nDepth is achieved through a \"Glass-Layer\" hierarchy rather than traditional heavy shadows.\n\n1.  **Level 0 (Canvas):** The base background with subtle colorful blurs.\n2.  **Level 1 (Bento Cards):** Semi-transparent white surfaces (`glass-surface`) with a 1px white inner stroke and a soft, highly-diffused ambient shadow (15% opacity of the skill color).\n3.  **Level 2 (Active/Floating):** Streak chips and hover states. These use a slightly higher opacity and a subtle backdrop blur (12px to 20px) to appear lifted above the bento grid.\n4.  **Level 3 (Overlays):** Modal feedback and Level-up cards. These use a darker backdrop blur on the canvas behind them to focus all attention on the achievement.\n\n## Shapes\n\nThe shape language is ultra-soft and approachable. \n- **Bento Cards:** Use `rounded-xl` (1.5rem) to create a friendly, modern container feel.\n- **Input Fields & Buttons:** Use `rounded-lg` (1rem) for a tactile, \"squishy\" appearance.\n- **Chips & Tags:** Always use pill-shaped (fully rounded) ends to distinguish them from structural elements.\n- **Progress Rings:** Use heavy stroke weights (8px-12px) with rounded caps to emphasize the fluid, game-like nature of the progress.\n\n## Components\n\n### Buttons\n- **Primary:** High-contrast Sunset Orange with a subtle bottom-heavy shadow to make it feel clickable. White text.\n- **Skill Buttons:** Use the designated skill color as the background.\n\n### Glass Cards\n- All bento modules must use the glass effect: `backdrop-filter: blur(16px)`. Include a very fine 1px border (`rgba(255,255,255,0.4)`) to define the edges against the colorful background blurs.\n\n### Progress Rings\n- Concentric rings for multi-skill tracking. Use the skill colors for the filled portion and a very light version of the same hue (10% opacity) for the track.\n\n### Streak Chips\n- Floating pill-shaped elements with a flame icon (`🔥`). These should have a slight \"pulse\" animation in Playful mode and use a vibrant gradient from Sunset Orange to Brand Red.\n\n### Input Fields\n- Soft, off-white backgrounds that turn into a 2px colored border matching the current skill category when focused.\n\n### Lists & Exercises\n- Exercise items should use a \"Pressed\" state instead of a hover state on mobile, providing haptic-like visual feedback through scale (shrinking slightly by 2%).",
+            "colorVariant": "FIDELITY",
+            "overridePrimaryColor": "#ff6b35",
+            "overrideSecondaryColor": "#7209b7",
+            "spacingScale": 2,
+            "typography": {
+              "display-lg-mobile": {
+                "fontFamily": "Lexend",
+                "fontSize": "32px",
+                "fontWeight": "700",
+                "lineHeight": "40px",
+                "letterSpacing": "-0.01em"
+              },
+              "display-lg": {
+                "fontFamily": "Lexend",
+                "fontSize": "48px",
+                "fontWeight": "700",
+                "lineHeight": "56px",
+                "letterSpacing": "-0.02em"
+              },
+              "headline-md": {
+                "fontFamily": "Lexend",
+                "fontSize": "24px",
+                "fontWeight": "600",
+                "lineHeight": "32px"
+              },
+              "title-sm": {
+                "fontFamily": "Lexend",
+                "fontSize": "18px",
+                "fontWeight": "600",
+                "lineHeight": "24px"
+              },
+              "body-md": {
+                "fontFamily": "Inter",
+                "fontSize": "16px",
+                "fontWeight": "400",
+                "lineHeight": "24px"
+              },
+              "body-sm": {
+                "fontFamily": "Inter",
+                "fontSize": "14px",
+                "fontWeight": "400",
+                "lineHeight": "20px"
+              },
+              "label-caps": {
+                "fontFamily": "Inter",
+                "fontSize": "12px",
+                "fontWeight": "700",
+                "lineHeight": "16px",
+                "letterSpacing": "0.05em"
+              }
+            },
+            "spacing": {
+              "bento-gap": "12px",
+              "unit": "4px",
+              "container-margin": "24px",
+              "gutter": "16px",
+              "section-padding": "32px"
+            },
+            "headlineFontFamily": "Lexend",
+            "bodyFontFamily": "Inter",
+            "labelFontFamily": "Inter"
+          }
+        },
+        "version": "1"
+      }
+    },
+    {
+      "screenshot": {
+        "name": "projects/18030079416844861292/files/524c19c099a641b8b3d97737dde154b8",
+        "downloadUrl": "https://lh3.googleusercontent.com/aida/AP1WRLsFa9ookRLTuBRQMLFxfnpOLJz62ZWRa3Q4xLHOXaVBQdVViAq9mbuOxgX3LmJI7DvcyiMdoeoWi-jdFI00oWNc1pbeBApe3LZPFd9SYDCSn8-kMUoRqz6_ErWapUZ7c7DYQPBWzpC-6HyJIaqHH48oxJ-e8aBWVyrKO4V-25a0hy1ZOxirgNh3A0gAorGLrMfCK4U5rW19Kum1oAodchHcowvNGAeCIDLWEvbhK9J1WA3e4NTqwaf4ZVKN"
+      },
+      "htmlCode": {
+        "name": "projects/18030079416844861292/files/528809de0d494070890bae74a2c3d469",
+        "downloadUrl": "https://contribution.usercontent.google.com/download?c=CgthaWRhX2NvZGVmeBJ8Eh1hcHBfY29tcGFuaW9uX2dlbmVyYXRlZF9maWxlcxpbCiVodG1sXzQyYjA0NjdmMWIyNzQxOWE5OTQwZTcxNTEyNzRhNWYyEgsSBxDCjbe9tRsYAZIBJAoKcHJvamVjdF9pZBIWQhQxODAzMDA3OTQxNjg0NDg2MTI5Mg&filename=&opi=89354086",
+        "mimeType": "image/svg+xml"
+      },
+      "id": "6f4912230a364f148c1afbaa5736ccb3",
+      "generatedBy": "interactive_ui_controller",
+      "width": "512",
+      "height": "512",
+      "title": "LinguaLoop Logo",
+      "prompt": "A modern, playful logo for LinguaLoop. The design features a stylized 'L' that forms a continuous loop (representing the 'Loop' and constant learning). It uses the vibrant orange from the design system (#ff6b35) and a soft teal accent. The style is geometric and clean.. Brand logo. - Primary color: #ff6b35\n- Font: lexend\n- Mode: light\n- Roundness: rounded-md\n",
+      "name": "projects/18030079416844861292/screens/6f4912230a364f148c1afbaa5736ccb3",
+      "theme": {},
+      "screenType": "IMAGE",
+      "screenMetadata": {
+        "agentType": "PRO_AGENT",
+        "status": "COMPLETE",
+        "displayMode": "SVG"
+      }
+    },
+    {
+      "screenshot": {
+        "name": "projects/18030079416844861292/files/6d6c6c8d36d440b48e435decbeca17b0",
+        "downloadUrl": "https://lh3.googleusercontent.com/aida/AP1WRLvK0dpC8JZdT_bvIdnmqoicEBpI-G1M96SZzHMoSrMgA6MgwvkEf_hw1cKWZiZUloieOZa9AOmPS65t1h7j_oonmxZXvzKFM0NceOg9LAsvCN7K-vvS0K1tlgeTGWMj3R1us05u3816rE-H3Fx_5YrgnA3mg6L2VP7ERpDI8N1hQGZBlpPP9Dy04sTNIrb8-Q3kv2iY8gFSCDffQdjbGbWhpiUrj-bdSW8U5PTbB48CFimRASsgW6Dg0lw"
+      },
+      "htmlCode": {
+        "name": "projects/18030079416844861292/files/8ae8b20eee0b451b829cb3fd8d9507d7",
+        "downloadUrl": "https://contribution.usercontent.google.com/download?c=CgthaWRhX2NvZGVmeBJ8Eh1hcHBfY29tcGFuaW9uX2dlbmVyYXRlZF9maWxlcxpbCiVodG1sXzJhMDZiY2JkZGRhZjQ4ZTFiMjBiN2EwY2FjOGIwM2JjEgsSBxDCjbe9tRsYAZIBJAoKcHJvamVjdF9pZBIWQhQxODAzMDA3OTQxNjg0NDg2MTI5Mg&filename=&opi=89354086",
+        "mimeType": "text/html"
+      },
+      "id": "29276aa1f226435d84bf5bb14f2a5053",
+      "generatedBy": "figaro_agent",
+      "width": "2560",
+      "height": "3112",
+      "title": "Progress & Mock Test Dashboard",
+      "prompt": "Progress & Assessment screen for LinguaLoop. Title: 'Your Progress'. Shows CEFR level sliders for all four skills (Reading, Listening, Writing, Speaking) with current estimates vs targets (IELTS 6.5). Weekly practice minutes bar chart. A 'Mock Test' section with a call-to-action 'Take a mock IELTS'. Highlights recent achievements or badges earned. Clean, data-rich 'Bento' style layout. Content is in English. Maintain the 'Vibrant Scholastic' theme.",
+      "name": "projects/18030079416844861292/screens/29276aa1f226435d84bf5bb14f2a5053",
+      "theme": {
+        "colorMode": "LIGHT",
+        "font": "LEXEND",
+        "roundness": "ROUND_EIGHT",
+        "customColor": "#ff6b35",
+        "headlineFont": "LEXEND",
+        "bodyFont": "INTER",
+        "labelFont": "INTER",
+        "namedColors": {
+          "on_primary": "#ffffff",
+          "primary_container": "#ff6b35",
+          "surface_bright": "#fff8f6",
+          "skill-listening": "#4CC9F0",
+          "surface_variant": "#f7ddd5",
+          "inverse_surface": "#3c2d28",
+          "skill-reading": "#4361EE",
+          "on_tertiary_fixed": "#001f28",
+          "on_secondary": "#ffffff",
+          "on_tertiary": "#ffffff",
+          "secondary_fixed_dim": "#e0b6ff",
+          "primary_fixed_dim": "#ffb59d",
+          "secondary": "#8429c8",
+          "secondary_container": "#9e49e3",
+          "inverse_primary": "#ffb59d",
+          "on_primary_fixed_variant": "#832600",
+          "error": "#ba1a1a",
+          "surface_tint": "#ab3500",
+          "surface_container_low": "#fff1ed",
+          "outline": "#8d7168",
+          "on_surface": "#261814",
+          "background-canvas": "#F8F9FA",
+          "error_container": "#ffdad6",
+          "tertiary_fixed": "#b5ebff",
+          "primary_fixed": "#ffdbd0",
+          "on_tertiary_fixed_variant": "#004e60",
+          "on_primary_fixed": "#390c00",
+          "on_secondary_fixed_variant": "#6b00af",
+          "on_secondary_container": "#fffbff",
+          "secondary_fixed": "#f2daff",
+          "background": "#fff8f6",
+          "surface_container_lowest": "#ffffff",
+          "skill-writing": "#FB8B24",
+          "inverse_on_surface": "#ffede8",
+          "tertiary_fixed_dim": "#59d5fb",
+          "tertiary": "#00677e",
+          "surface_container_highest": "#f7ddd5",
+          "on_surface_variant": "#594139",
+          "on_error": "#ffffff",
+          "surface": "#fff8f6",
+          "primary": "#ab3500",
+          "skill-speaking": "#B5179E",
+          "on_error_container": "#93000a",
+          "outline_variant": "#e1bfb5",
+          "on_secondary_fixed": "#2e004e",
+          "surface_container": "#ffe9e3",
+          "tertiary_container": "#00a7cb",
+          "surface_container_high": "#fde3db",
+          "glass-surface": "rgba(255, 255, 255, 0.7)",
+          "on_background": "#261814",
+          "surface_dim": "#eed5cd",
+          "on_primary_container": "#5f1900",
+          "on_tertiary_container": "#003744"
+        },
+        "colorVariant": "FIDELITY",
+        "overridePrimaryColor": "#ff6b35",
+        "overrideSecondaryColor": "#7209b7",
+        "spacingScale": 2,
+        "typography": {
+          "body-sm": {
+            "fontFamily": "Inter",
+            "fontSize": "14px",
+            "fontWeight": "400",
+            "lineHeight": "20px"
+          },
+          "label-caps": {
+            "fontFamily": "Inter",
+            "fontSize": "12px",
+            "fontWeight": "700",
+            "lineHeight": "16px",
+            "letterSpacing": "0.05em"
+          },
+          "body-md": {
+            "fontFamily": "Inter",
+            "fontSize": "16px",
+            "fontWeight": "400",
+            "lineHeight": "24px"
+          },
+          "title-sm": {
+            "fontFamily": "Lexend",
+            "fontSize": "18px",
+            "fontWeight": "600",
+            "lineHeight": "24px"
+          },
+          "headline-md": {
+            "fontFamily": "Lexend",
+            "fontSize": "24px",
+            "fontWeight": "600",
+            "lineHeight": "32px"
+          },
+          "display-lg": {
+            "fontFamily": "Lexend",
+            "fontSize": "48px",
+            "fontWeight": "700",
+            "lineHeight": "56px",
+            "letterSpacing": "-0.02em"
+          },
+          "display-lg-mobile": {
+            "fontFamily": "Lexend",
+            "fontSize": "32px",
+            "fontWeight": "700",
+            "lineHeight": "40px",
+            "letterSpacing": "-0.01em"
+          }
+        },
+        "spacing": {
+          "section-padding": "32px",
+          "gutter": "16px",
+          "container-margin": "24px",
+          "unit": "4px",
+          "bento-gap": "12px"
+        },
+        "headlineFontFamily": "Lexend",
+        "bodyFontFamily": "Inter",
+        "labelFontFamily": "Inter"
+      },
+      "deviceType": "DESKTOP",
+      "screenType": "DESIGN",
+      "screenMetadata": {
+        "agentType": "PRO_AGENT",
+        "status": "COMPLETE"
+      },
+      "designSystem": {
+        "name": "assets/6091bec06c6b4711a575555e35513e34",
+        "designSystem": {
+          "displayName": "Vibrant Scholastic",
+          "styleGuidelines": "## Brand & Style\n\nThe design system is built on a \"delightful utility\" philosophy, blending the high-energy engagement of a premium consumer game with the structured reliability of an academic trainer. It targets ambitious English learners who require a professional edge but crave a frictionless, modern experience.\n\nThe visual style is a hybrid of **Glassmorphism** and **Bento-box** layouts. It utilizes translucent surfaces, vibrant background blurs, and a structured grid to organize complex learning data into digestible, \"snackable\" modules. The atmosphere is encouraging and airy, using depth and soft lighting to reduce the cognitive load of intensive study.\n\n**Key Principles:**\n- **Encouragement through Clarity:** High-contrast typography and clear progress indicators celebrate small wins.\n- **Adaptive Vibe:** The interface supports a \"Playful\" mode (heavy on blurs and motion) and a \"Focused\" mode (cleaner, static surfaces).\n- **Gamified Precision:** Use physical metaphors (rounded containers, tactile buttons) to make digital exercises feel tangible.\n\n## Layout & Spacing\n\nThe layout follows a **Fluid Bento-box** model. Elements are housed in distinct, modular containers that adapt to the screen size while maintaining a consistent gap.\n\n- **Web/Desktop:** A 12-column grid with a maximum container width of 1280px. Content is organized into modular cards of varying widths (e.g., a 2/3 width card for the \"Today's Lesson\" and a 1/3 width card for \"Current Streak\").\n- **Mobile:** A single-column flow with 24px side margins. Bento cards stack vertically, but progress chips and small metrics may sit side-by-side.\n- **Rhythm:** All spacing (padding, margins, gaps) must be a multiple of 4px. Use `bento-gap` (12px) for internal spacing between modules to keep the interface tight and energetic.\n\n## Elevation & Depth\n\nDepth is achieved through a \"Glass-Layer\" hierarchy rather than traditional heavy shadows.\n\n1.  **Level 0 (Canvas):** The base background with subtle colorful blurs.\n2.  **Level 1 (Bento Cards):** Semi-transparent white surfaces (`glass-surface`) with a 1px white inner stroke and a soft, highly-diffused ambient shadow (15% opacity of the skill color).\n3.  **Level 2 (Active/Floating):** Streak chips and hover states. These use a slightly higher opacity and a subtle backdrop blur (12px to 20px) to appear lifted above the bento grid.\n4.  **Level 3 (Overlays):** Modal feedback and Level-up cards. These use a darker backdrop blur on the canvas behind them to focus all attention on the achievement.\n\n## Components\n\n### Buttons\n- **Primary:** High-contrast Sunset Orange with a subtle bottom-heavy shadow to make it feel clickable. White text.\n- **Skill Buttons:** Use the designated skill color as the background.\n\n### Glass Cards\n- All bento modules must use the glass effect: `backdrop-filter: blur(16px)`. Include a very fine 1px border (`rgba(255,255,255,0.4)`) to define the edges against the colorful background blurs.\n\n### Progress Rings\n- Concentric rings for multi-skill tracking. Use the skill colors for the filled portion and a very light version of the same hue (10% opacity) for the track.\n\n### Streak Chips\n- Floating pill-shaped elements with a flame icon (`🔥`). These should have a slight \"pulse\" animation in Playful mode and use a vibrant gradient from Sunset Orange to Brand Red.\n\n### Input Fields\n- Soft, off-white backgrounds that turn into a 2px colored border matching the current skill category when focused.\n\n### Lists & Exercises\n- Exercise items should use a \"Pressed\" state instead of a hover state on mobile, providing haptic-like visual feedback through scale (shrinking slightly by 2%).",
+          "theme": {
+            "colorMode": "LIGHT",
+            "font": "LEXEND",
+            "roundness": "ROUND_EIGHT",
+            "customColor": "#ff6b35",
+            "headlineFont": "LEXEND",
+            "bodyFont": "INTER",
+            "labelFont": "INTER",
+            "namedColors": {
+              "skill-listening": "#4CC9F0",
+              "surface_variant": "#f7ddd5",
+              "primary_container": "#ff6b35",
+              "on_primary": "#ffffff",
+              "surface_bright": "#fff8f6",
+              "on_tertiary": "#ffffff",
+              "secondary_fixed_dim": "#e0b6ff",
+              "primary_fixed_dim": "#ffb59d",
+              "inverse_surface": "#3c2d28",
+              "skill-reading": "#4361EE",
+              "on_tertiary_fixed": "#001f28",
+              "on_secondary": "#ffffff",
+              "error": "#ba1a1a",
+              "secondary": "#8429c8",
+              "secondary_container": "#9e49e3",
+              "inverse_primary": "#ffb59d",
+              "on_primary_fixed_variant": "#832600",
+              "background-canvas": "#F8F9FA",
+              "error_container": "#ffdad6",
+              "tertiary_fixed": "#b5ebff",
+              "primary_fixed": "#ffdbd0",
+              "on_tertiary_fixed_variant": "#004e60",
+              "on_primary_fixed": "#390c00",
+              "surface_tint": "#ab3500",
+              "surface_container_low": "#fff1ed",
+              "outline": "#8d7168",
+              "on_surface": "#261814",
+              "surface_container_lowest": "#ffffff",
+              "skill-writing": "#FB8B24",
+              "inverse_on_surface": "#ffede8",
+              "on_secondary_fixed_variant": "#6b00af",
+              "on_secondary_container": "#fffbff",
+              "secondary_fixed": "#f2daff",
+              "background": "#fff8f6",
+              "primary": "#ab3500",
+              "skill-speaking": "#B5179E",
+              "on_error_container": "#93000a",
+              "tertiary_fixed_dim": "#59d5fb",
+              "tertiary": "#00677e",
+              "surface_container_highest": "#f7ddd5",
+              "on_surface_variant": "#594139",
+              "on_error": "#ffffff",
+              "surface": "#fff8f6",
+              "tertiary_container": "#00a7cb",
+              "surface_container_high": "#fde3db",
+              "outline_variant": "#e1bfb5",
+              "on_secondary_fixed": "#2e004e",
+              "surface_container": "#ffe9e3",
+              "surface_dim": "#eed5cd",
+              "on_primary_container": "#5f1900",
+              "on_tertiary_container": "#003744",
+              "glass-surface": "rgba(255, 255, 255, 0.7)",
+              "on_background": "#261814"
+            },
+            "designMd": "---\nname: Vibrant Scholastic\ncolors:\n  surface: '#fff8f6'\n  surface-dim: '#eed5cd'\n  surface-bright: '#fff8f6'\n  surface-container-lowest: '#ffffff'\n  surface-container-low: '#fff1ed'\n  surface-container: '#ffe9e3'\n  surface-container-high: '#fde3db'\n  surface-container-highest: '#f7ddd5'\n  on-surface: '#261814'\n  on-surface-variant: '#594139'\n  inverse-surface: '#3c2d28'\n  inverse-on-surface: '#ffede8'\n  outline: '#8d7168'\n  outline-variant: '#e1bfb5'\n  surface-tint: '#ab3500'\n  primary: '#ab3500'\n  on-primary: '#ffffff'\n  primary-container: '#ff6b35'\n  on-primary-container: '#5f1900'\n  inverse-primary: '#ffb59d'\n  secondary: '#8429c8'\n  on-secondary: '#ffffff'\n  secondary-container: '#9e49e3'\n  on-secondary-container: '#fffbff'\n  tertiary: '#00677e'\n  on-tertiary: '#ffffff'\n  tertiary-container: '#00a7cb'\n  on-tertiary-container: '#003744'\n  error: '#ba1a1a'\n  on-error: '#ffffff'\n  error-container: '#ffdad6'\n  on-error-container: '#93000a'\n  primary-fixed: '#ffdbd0'\n  primary-fixed-dim: '#ffb59d'\n  on-primary-fixed: '#390c00'\n  on-primary-fixed-variant: '#832600'\n  secondary-fixed: '#f2daff'\n  secondary-fixed-dim: '#e0b6ff'\n  on-secondary-fixed: '#2e004e'\n  on-secondary-fixed-variant: '#6b00af'\n  tertiary-fixed: '#b5ebff'\n  tertiary-fixed-dim: '#59d5fb'\n  on-tertiary-fixed: '#001f28'\n  on-tertiary-fixed-variant: '#004e60'\n  background: '#fff8f6'\n  on-background: '#261814'\n  surface-variant: '#f7ddd5'\n  skill-reading: '#4361EE'\n  skill-listening: '#4CC9F0'\n  skill-writing: '#FB8B24'\n  skill-speaking: '#B5179E'\n  background-canvas: '#F8F9FA'\n  glass-surface: rgba(255, 255, 255, 0.7)\ntypography:\n  display-lg:\n    fontFamily: Lexend\n    fontSize: 48px\n    fontWeight: '700'\n    lineHeight: 56px\n    letterSpacing: -0.02em\n  display-lg-mobile:\n    fontFamily: Lexend\n    fontSize: 32px\n    fontWeight: '700'\n    lineHeight: 40px\n    letterSpacing: -0.01em\n  headline-md:\n    fontFamily: Lexend\n    fontSize: 24px\n    fontWeight: '600'\n    lineHeight: 32px\n  title-sm:\n    fontFamily: Lexend\n    fontSize: 18px\n    fontWeight: '600'\n    lineHeight: 24px\n  body-md:\n    fontFamily: Inter\n    fontSize: 16px\n    fontWeight: '400'\n    lineHeight: 24px\n  body-sm:\n    fontFamily: Inter\n    fontSize: 14px\n    fontWeight: '400'\n    lineHeight: 20px\n  label-caps:\n    fontFamily: Inter\n    fontSize: 12px\n    fontWeight: '700'\n    lineHeight: 16px\n    letterSpacing: 0.05em\nrounded:\n  sm: 0.25rem\n  DEFAULT: 0.5rem\n  md: 0.75rem\n  lg: 1rem\n  xl: 1.5rem\n  full: 9999px\nspacing:\n  unit: 4px\n  container-margin: 24px\n  gutter: 16px\n  bento-gap: 12px\n  section-padding: 32px\n---\n\n## Brand & Style\n\nThe design system is built on a \"delightful utility\" philosophy, blending the high-energy engagement of a premium consumer game with the structured reliability of an academic trainer. It targets ambitious English learners who require a professional edge but crave a frictionless, modern experience.\n\nThe visual style is a hybrid of **Glassmorphism** and **Bento-box** layouts. It utilizes translucent surfaces, vibrant background blurs, and a structured grid to organize complex learning data into digestible, \"snackable\" modules. The atmosphere is encouraging and airy, using depth and soft lighting to reduce the cognitive load of intensive study.\n\n**Key Principles:**\n- **Encouragement through Clarity:** High-contrast typography and clear progress indicators celebrate small wins.\n- **Adaptive Vibe:** The interface supports a \"Playful\" mode (heavy on blurs and motion) and a \"Focused\" mode (cleaner, static surfaces).\n- **Gamified Precision:** Use physical metaphors (rounded containers, tactile buttons) to make digital exercises feel tangible.\n\n## Colors\n\nThe palette is anchored by a warm, high-energy **Sunset Orange** as the primary action color. This is balanced by a deep **Electric Violet** for secondary branding elements. \n\nA functional \"Skill Spectrum\" is used for categorization:\n- **Reading (Blue):** Trusted and calm.\n- **Listening (Teal):** Fresh and clear.\n- **Writing (Amber):** Focused and warm.\n- **Speaking (Purple):** Expressive and bold.\n\nThe background should remain a clean, off-white (`#F8F9FA`) to allow these vibrant colors and glass effects to pop. In \"Playful\" mode, subtle, low-opacity radial gradients of the skill colors should be used as background blurs behind the main content area to create depth.\n\n## Typography\n\nThe system uses **Lexend** for all headings and display text to leverage its friendly, accessible character and rhythmic spacing, which aids readability for language learners. **Inter** is used for body text and labels to ensure maximum legibility during long-form reading and exercises.\n\n- **Headlines:** Use Bold (700) or Semi-Bold (600) weights to create a strong personality.\n- **Micro-copy:** Labels for streaks or metadata should use the `label-caps` style for clear distinction from instructional content.\n- **Instructional Text:** Grammar rules or AI explanations should always be set in `body-md` with generous line-height to prevent eye fatigue.\n\n## Layout & Spacing\n\nThe layout follows a **Fluid Bento-box** model. Elements are housed in distinct, modular containers that adapt to the screen size while maintaining a consistent gap.\n\n- **Web/Desktop:** A 12-column grid with a maximum container width of 1280px. Content is organized into modular cards of varying widths (e.g., a 2/3 width card for the \"Today's Lesson\" and a 1/3 width card for \"Current Streak\").\n- **Mobile:** A single-column flow with 24px side margins. Bento cards stack vertically, but progress chips and small metrics may sit side-by-side.\n- **Rhythm:** All spacing (padding, margins, gaps) must be a multiple of 4px. Use `bento-gap` (12px) for internal spacing between modules to keep the interface tight and energetic.\n\n## Elevation & Depth\n\nDepth is achieved through a \"Glass-Layer\" hierarchy rather than traditional heavy shadows.\n\n1.  **Level 0 (Canvas):** The base background with subtle colorful blurs.\n2.  **Level 1 (Bento Cards):** Semi-transparent white surfaces (`glass-surface`) with a 1px white inner stroke and a soft, highly-diffused ambient shadow (15% opacity of the skill color).\n3.  **Level 2 (Active/Floating):** Streak chips and hover states. These use a slightly higher opacity and a subtle backdrop blur (12px to 20px) to appear lifted above the bento grid.\n4.  **Level 3 (Overlays):** Modal feedback and Level-up cards. These use a darker backdrop blur on the canvas behind them to focus all attention on the achievement.\n\n## Shapes\n\nThe shape language is ultra-soft and approachable. \n- **Bento Cards:** Use `rounded-xl` (1.5rem) to create a friendly, modern container feel.\n- **Input Fields & Buttons:** Use `rounded-lg` (1rem) for a tactile, \"squishy\" appearance.\n- **Chips & Tags:** Always use pill-shaped (fully rounded) ends to distinguish them from structural elements.\n- **Progress Rings:** Use heavy stroke weights (8px-12px) with rounded caps to emphasize the fluid, game-like nature of the progress.\n\n## Components\n\n### Buttons\n- **Primary:** High-contrast Sunset Orange with a subtle bottom-heavy shadow to make it feel clickable. White text.\n- **Skill Buttons:** Use the designated skill color as the background.\n\n### Glass Cards\n- All bento modules must use the glass effect: `backdrop-filter: blur(16px)`. Include a very fine 1px border (`rgba(255,255,255,0.4)`) to define the edges against the colorful background blurs.\n\n### Progress Rings\n- Concentric rings for multi-skill tracking. Use the skill colors for the filled portion and a very light version of the same hue (10% opacity) for the track.\n\n### Streak Chips\n- Floating pill-shaped elements with a flame icon (`🔥`). These should have a slight \"pulse\" animation in Playful mode and use a vibrant gradient from Sunset Orange to Brand Red.\n\n### Input Fields\n- Soft, off-white backgrounds that turn into a 2px colored border matching the current skill category when focused.\n\n### Lists & Exercises\n- Exercise items should use a \"Pressed\" state instead of a hover state on mobile, providing haptic-like visual feedback through scale (shrinking slightly by 2%).",
+            "colorVariant": "FIDELITY",
+            "overridePrimaryColor": "#ff6b35",
+            "overrideSecondaryColor": "#7209b7",
+            "spacingScale": 2,
+            "typography": {
+              "title-sm": {
+                "fontFamily": "Lexend",
+                "fontSize": "18px",
+                "fontWeight": "600",
+                "lineHeight": "24px"
+              },
+              "body-md": {
+                "fontFamily": "Inter",
+                "fontSize": "16px",
+                "fontWeight": "400",
+                "lineHeight": "24px"
+              },
+              "body-sm": {
+                "fontFamily": "Inter",
+                "fontSize": "14px",
+                "fontWeight": "400",
+                "lineHeight": "20px"
+              },
+              "label-caps": {
+                "fontFamily": "Inter",
+                "fontSize": "12px",
+                "fontWeight": "700",
+                "lineHeight": "16px",
+                "letterSpacing": "0.05em"
+              },
+              "display-lg": {
+                "fontFamily": "Lexend",
+                "fontSize": "48px",
+                "fontWeight": "700",
+                "lineHeight": "56px",
+                "letterSpacing": "-0.02em"
+              },
+              "display-lg-mobile": {
+                "fontFamily": "Lexend",
+                "fontSize": "32px",
+                "fontWeight": "700",
+                "lineHeight": "40px",
+                "letterSpacing": "-0.01em"
+              },
+              "headline-md": {
+                "fontFamily": "Lexend",
+                "fontSize": "24px",
+                "fontWeight": "600",
+                "lineHeight": "32px"
+              }
+            },
+            "spacing": {
+              "section-padding": "32px",
+              "gutter": "16px",
+              "container-margin": "24px",
+              "unit": "4px",
+              "bento-gap": "12px"
+            },
+            "headlineFontFamily": "Lexend",
+            "bodyFontFamily": "Inter",
+            "labelFontFamily": "Inter"
+          }
+        },
+        "version": "1"
+      }
+    },
+    {
+      "screenshot": {
+        "name": "projects/18030079416844861292/files/d3f936392cbc4df38a34f7f0202d185f",
+        "downloadUrl": "https://lh3.googleusercontent.com/aida/AP1WRLsBHL7O07ofmVagg_VZjGOrZa3Eyn9C1czr0oo1_BAN49AIQ3MARjDgPcrNft5nIgtAje_kMxtRNStMcI3hWQO0en09f8afH6lDFonhbXJEQskEby8njjYAwEzwH7yMzou2c2oHmpyHU0Jh-ehfH1ViGlAmPwa7Fz8Xj1s7Hcof_y-_V5uWrIEy7lvU5GHSZA3oPdiOmQI1-FQtjpiKXfvzL_BCuJ4BjquW9WQuKgaaSDET-iUhe52TGMM"
+      },
+      "htmlCode": {
+        "name": "projects/18030079416844861292/files/5a0137cac1b040c5829ff6a6b366f904",
+        "downloadUrl": "https://contribution.usercontent.google.com/download?c=CgthaWRhX2NvZGVmeBJ8Eh1hcHBfY29tcGFuaW9uX2dlbmVyYXRlZF9maWxlcxpbCiVodG1sXzQ5NGI5M2NlZmRmMDRhNGE4YjE5ZDlkNjhmZjYzMDc0EgsSBxDCjbe9tRsYAZIBJAoKcHJvamVjdF9pZBIWQhQxODAzMDA3OTQxNjg0NDg2MTI5Mg&filename=&opi=89354086",
+        "mimeType": "text/html"
+      },
+      "id": "b643e2af8ffd4481b3c824b9604484b1",
+      "generatedBy": "figaro_agent",
+      "width": "2560",
+      "height": "2048",
+      "title": "Learner Dashboard",
+      "prompt": "Screen 1: Home Dashboard.\nA modern, attractive dashboard for the learner.\n- Top bar with Logo {{DATA:IMAGE:IMAGE_3}}, 12-day streak 🔥, and XP.\n- \"Your Level\" section with four per-skill progress bars: Reading (B1), Listening (B1), Writing (A2), Speaking (A2). Target: IELTS 6.5. Use skill-specific colors.\n- Large CTA card: \"▶ START TODAY · 8 items · ~12 min\".\n- Secondary actions: \"+ Add session\" and \"Take a mock test\".\n- \"Recent items\" horizontal list with learning cards.\n- A friendly mascot character in the corner giving a tip.\n## Available Images\nYou MUST include the following images in this design. You must reference them\nby putting their exact placeholder IDs in `src` attributes or CSS\n`background-image` rules. Do NOT use external URLs or generate new\nplaceholders. Preserve these IDs exactly as written. Read each image's\nDescription to understand its subject, intended section, and visual role.\n\n- {{DATA:IMAGE:IMAGE_3}}\n  Alt Text: LinguaLoop Logo\n  Description: A modern, playful logo for LinguaLoop. The design features a stylized 'L' that forms a continuous loop (representing the 'Loop' and constant learning). It uses the vibrant orange from the design system (#ff6b35) and a soft teal accent. The style is geometric and clean.. Brand logo. - Primary color: #ff6b35\n- Font: lexend\n- Mode: light\n- Roundness: rounded-md\n\n  Dimensions: 512x512\n  Aspect Ratio: 1.00\n  Colors: #20b2aa, #ff6b35, #ff9e7d\n",
+      "name": "projects/18030079416844861292/screens/b643e2af8ffd4481b3c824b9604484b1",
+      "theme": {
+        "colorMode": "LIGHT",
+        "font": "LEXEND",
+        "roundness": "ROUND_EIGHT",
+        "customColor": "#ff6b35",
+        "headlineFont": "LEXEND",
+        "bodyFont": "INTER",
+        "labelFont": "INTER",
+        "namedColors": {
+          "on_primary_fixed_variant": "#832600",
+          "secondary_container": "#9e49e3",
+          "secondary": "#8429c8",
+          "inverse_primary": "#ffb59d",
+          "error": "#ba1a1a",
+          "on_surface": "#261814",
+          "surface_container_low": "#fff1ed",
+          "outline": "#8d7168",
+          "surface_tint": "#ab3500",
+          "on_primary_fixed": "#390c00",
+          "primary_fixed": "#ffdbd0",
+          "on_tertiary_fixed_variant": "#004e60",
+          "error_container": "#ffdad6",
+          "background-canvas": "#F8F9FA",
+          "tertiary_fixed": "#b5ebff",
+          "surface_bright": "#fff8f6",
+          "primary_container": "#ff6b35",
+          "on_primary": "#ffffff",
+          "surface_variant": "#f7ddd5",
+          "skill-listening": "#4CC9F0",
+          "on_secondary": "#ffffff",
+          "on_tertiary_fixed": "#001f28",
+          "skill-reading": "#4361EE",
+          "inverse_surface": "#3c2d28",
+          "primary_fixed_dim": "#ffb59d",
+          "secondary_fixed_dim": "#e0b6ff",
+          "on_tertiary": "#ffffff",
+          "surface_container": "#ffe9e3",
+          "on_secondary_fixed": "#2e004e",
+          "outline_variant": "#e1bfb5",
+          "surface_container_high": "#fde3db",
+          "tertiary_container": "#00a7cb",
+          "on_background": "#261814",
+          "glass-surface": "rgba(255, 255, 255, 0.7)",
+          "on_tertiary_container": "#003744",
+          "surface_dim": "#eed5cd",
+          "on_primary_container": "#5f1900",
+          "background": "#fff8f6",
+          "secondary_fixed": "#f2daff",
+          "on_secondary_fixed_variant": "#6b00af",
+          "on_secondary_container": "#fffbff",
+          "skill-writing": "#FB8B24",
+          "inverse_on_surface": "#ffede8",
+          "surface_container_lowest": "#ffffff",
+          "on_error": "#ffffff",
+          "on_surface_variant": "#594139",
+          "surface": "#fff8f6",
+          "tertiary": "#00677e",
+          "surface_container_highest": "#f7ddd5",
+          "tertiary_fixed_dim": "#59d5fb",
+          "on_error_container": "#93000a",
+          "skill-speaking": "#B5179E",
+          "primary": "#ab3500"
+        },
+        "colorVariant": "FIDELITY",
+        "overridePrimaryColor": "#ff6b35",
+        "overrideSecondaryColor": "#7209b7",
+        "spacingScale": 2,
+        "typography": {
+          "display-lg": {
+            "fontFamily": "Lexend",
+            "fontSize": "48px",
+            "fontWeight": "700",
+            "lineHeight": "56px",
+            "letterSpacing": "-0.02em"
+          },
+          "display-lg-mobile": {
+            "fontFamily": "Lexend",
+            "fontSize": "32px",
+            "fontWeight": "700",
+            "lineHeight": "40px",
+            "letterSpacing": "-0.01em"
+          },
+          "headline-md": {
+            "fontFamily": "Lexend",
+            "fontSize": "24px",
+            "fontWeight": "600",
+            "lineHeight": "32px"
+          },
+          "title-sm": {
+            "fontFamily": "Lexend",
+            "fontSize": "18px",
+            "fontWeight": "600",
+            "lineHeight": "24px"
+          },
+          "body-md": {
+            "fontFamily": "Inter",
+            "fontSize": "16px",
+            "fontWeight": "400",
+            "lineHeight": "24px"
+          },
+          "body-sm": {
+            "fontFamily": "Inter",
+            "fontSize": "14px",
+            "fontWeight": "400",
+            "lineHeight": "20px"
+          },
+          "label-caps": {
+            "fontFamily": "Inter",
+            "fontSize": "12px",
+            "fontWeight": "700",
+            "lineHeight": "16px",
+            "letterSpacing": "0.05em"
+          }
+        },
+        "spacing": {
+          "bento-gap": "12px",
+          "container-margin": "24px",
+          "unit": "4px",
+          "section-padding": "32px",
+          "gutter": "16px"
+        },
+        "headlineFontFamily": "Lexend",
+        "bodyFontFamily": "Inter",
+        "labelFontFamily": "Inter"
+      },
+      "deviceType": "DESKTOP",
+      "screenType": "DESIGN",
+      "screenMetadata": {
+        "agentType": "PRO_AGENT",
+        "status": "COMPLETE"
+      },
+      "designSystem": {
+        "name": "assets/6091bec06c6b4711a575555e35513e34",
+        "designSystem": {
+          "displayName": "Vibrant Scholastic",
+          "styleGuidelines": "## Brand & Style\n\nThe design system is built on a \"delightful utility\" philosophy, blending the high-energy engagement of a premium consumer game with the structured reliability of an academic trainer. It targets ambitious English learners who require a professional edge but crave a frictionless, modern experience.\n\nThe visual style is a hybrid of **Glassmorphism** and **Bento-box** layouts. It utilizes translucent surfaces, vibrant background blurs, and a structured grid to organize complex learning data into digestible, \"snackable\" modules. The atmosphere is encouraging and airy, using depth and soft lighting to reduce the cognitive load of intensive study.\n\n**Key Principles:**\n- **Encouragement through Clarity:** High-contrast typography and clear progress indicators celebrate small wins.\n- **Adaptive Vibe:** The interface supports a \"Playful\" mode (heavy on blurs and motion) and a \"Focused\" mode (cleaner, static surfaces).\n- **Gamified Precision:** Use physical metaphors (rounded containers, tactile buttons) to make digital exercises feel tangible.\n\n## Layout & Spacing\n\nThe layout follows a **Fluid Bento-box** model. Elements are housed in distinct, modular containers that adapt to the screen size while maintaining a consistent gap.\n\n- **Web/Desktop:** A 12-column grid with a maximum container width of 1280px. Content is organized into modular cards of varying widths (e.g., a 2/3 width card for the \"Today's Lesson\" and a 1/3 width card for \"Current Streak\").\n- **Mobile:** A single-column flow with 24px side margins. Bento cards stack vertically, but progress chips and small metrics may sit side-by-side.\n- **Rhythm:** All spacing (padding, margins, gaps) must be a multiple of 4px. Use `bento-gap` (12px) for internal spacing between modules to keep the interface tight and energetic.\n\n## Elevation & Depth\n\nDepth is achieved through a \"Glass-Layer\" hierarchy rather than traditional heavy shadows.\n\n1.  **Level 0 (Canvas):** The base background with subtle colorful blurs.\n2.  **Level 1 (Bento Cards):** Semi-transparent white surfaces (`glass-surface`) with a 1px white inner stroke and a soft, highly-diffused ambient shadow (15% opacity of the skill color).\n3.  **Level 2 (Active/Floating):** Streak chips and hover states. These use a slightly higher opacity and a subtle backdrop blur (12px to 20px) to appear lifted above the bento grid.\n4.  **Level 3 (Overlays):** Modal feedback and Level-up cards. These use a darker backdrop blur on the canvas behind them to focus all attention on the achievement.\n\n## Components\n\n### Buttons\n- **Primary:** High-contrast Sunset Orange with a subtle bottom-heavy shadow to make it feel clickable. White text.\n- **Skill Buttons:** Use the designated skill color as the background.\n\n### Glass Cards\n- All bento modules must use the glass effect: `backdrop-filter: blur(16px)`. Include a very fine 1px border (`rgba(255,255,255,0.4)`) to define the edges against the colorful background blurs.\n\n### Progress Rings\n- Concentric rings for multi-skill tracking. Use the skill colors for the filled portion and a very light version of the same hue (10% opacity) for the track.\n\n### Streak Chips\n- Floating pill-shaped elements with a flame icon (`🔥`). These should have a slight \"pulse\" animation in Playful mode and use a vibrant gradient from Sunset Orange to Brand Red.\n\n### Input Fields\n- Soft, off-white backgrounds that turn into a 2px colored border matching the current skill category when focused.\n\n### Lists & Exercises\n- Exercise items should use a \"Pressed\" state instead of a hover state on mobile, providing haptic-like visual feedback through scale (shrinking slightly by 2%).",
+          "theme": {
+            "colorMode": "LIGHT",
+            "font": "LEXEND",
+            "roundness": "ROUND_EIGHT",
+            "customColor": "#ff6b35",
+            "headlineFont": "LEXEND",
+            "bodyFont": "INTER",
+            "labelFont": "INTER",
+            "namedColors": {
+              "on_primary_fixed_variant": "#832600",
+              "secondary": "#8429c8",
+              "secondary_container": "#9e49e3",
+              "inverse_primary": "#ffb59d",
+              "error": "#ba1a1a",
+              "on_surface": "#261814",
+              "surface_tint": "#ab3500",
+              "surface_container_low": "#fff1ed",
+              "outline": "#8d7168",
+              "on_primary_fixed": "#390c00",
+              "error_container": "#ffdad6",
+              "background-canvas": "#F8F9FA",
+              "tertiary_fixed": "#b5ebff",
+              "primary_fixed": "#ffdbd0",
+              "on_tertiary_fixed_variant": "#004e60",
+              "surface_bright": "#fff8f6",
+              "primary_container": "#ff6b35",
+              "on_primary": "#ffffff",
+              "surface_variant": "#f7ddd5",
+              "skill-listening": "#4CC9F0",
+              "on_secondary": "#ffffff",
+              "on_tertiary_fixed": "#001f28",
+              "skill-reading": "#4361EE",
+              "inverse_surface": "#3c2d28",
+              "primary_fixed_dim": "#ffb59d",
+              "on_tertiary": "#ffffff",
+              "secondary_fixed_dim": "#e0b6ff",
+              "on_secondary_fixed": "#2e004e",
+              "surface_container": "#ffe9e3",
+              "outline_variant": "#e1bfb5",
+              "surface_container_high": "#fde3db",
+              "tertiary_container": "#00a7cb",
+              "on_background": "#261814",
+              "glass-surface": "rgba(255, 255, 255, 0.7)",
+              "on_tertiary_container": "#003744",
+              "surface_dim": "#eed5cd",
+              "on_primary_container": "#5f1900",
+              "background": "#fff8f6",
+              "secondary_fixed": "#f2daff",
+              "on_secondary_container": "#fffbff",
+              "on_secondary_fixed_variant": "#6b00af",
+              "skill-writing": "#FB8B24",
+              "inverse_on_surface": "#ffede8",
+              "surface_container_lowest": "#ffffff",
+              "tertiary": "#00677e",
+              "surface_container_highest": "#f7ddd5",
+              "on_surface_variant": "#594139",
+              "on_error": "#ffffff",
+              "surface": "#fff8f6",
+              "tertiary_fixed_dim": "#59d5fb",
+              "on_error_container": "#93000a",
+              "primary": "#ab3500",
+              "skill-speaking": "#B5179E"
+            },
+            "designMd": "---\nname: Vibrant Scholastic\ncolors:\n  surface: '#fff8f6'\n  surface-dim: '#eed5cd'\n  surface-bright: '#fff8f6'\n  surface-container-lowest: '#ffffff'\n  surface-container-low: '#fff1ed'\n  surface-container: '#ffe9e3'\n  surface-container-high: '#fde3db'\n  surface-container-highest: '#f7ddd5'\n  on-surface: '#261814'\n  on-surface-variant: '#594139'\n  inverse-surface: '#3c2d28'\n  inverse-on-surface: '#ffede8'\n  outline: '#8d7168'\n  outline-variant: '#e1bfb5'\n  surface-tint: '#ab3500'\n  primary: '#ab3500'\n  on-primary: '#ffffff'\n  primary-container: '#ff6b35'\n  on-primary-container: '#5f1900'\n  inverse-primary: '#ffb59d'\n  secondary: '#8429c8'\n  on-secondary: '#ffffff'\n  secondary-container: '#9e49e3'\n  on-secondary-container: '#fffbff'\n  tertiary: '#00677e'\n  on-tertiary: '#ffffff'\n  tertiary-container: '#00a7cb'\n  on-tertiary-container: '#003744'\n  error: '#ba1a1a'\n  on-error: '#ffffff'\n  error-container: '#ffdad6'\n  on-error-container: '#93000a'\n  primary-fixed: '#ffdbd0'\n  primary-fixed-dim: '#ffb59d'\n  on-primary-fixed: '#390c00'\n  on-primary-fixed-variant: '#832600'\n  secondary-fixed: '#f2daff'\n  secondary-fixed-dim: '#e0b6ff'\n  on-secondary-fixed: '#2e004e'\n  on-secondary-fixed-variant: '#6b00af'\n  tertiary-fixed: '#b5ebff'\n  tertiary-fixed-dim: '#59d5fb'\n  on-tertiary-fixed: '#001f28'\n  on-tertiary-fixed-variant: '#004e60'\n  background: '#fff8f6'\n  on-background: '#261814'\n  surface-variant: '#f7ddd5'\n  skill-reading: '#4361EE'\n  skill-listening: '#4CC9F0'\n  skill-writing: '#FB8B24'\n  skill-speaking: '#B5179E'\n  background-canvas: '#F8F9FA'\n  glass-surface: rgba(255, 255, 255, 0.7)\ntypography:\n  display-lg:\n    fontFamily: Lexend\n    fontSize: 48px\n    fontWeight: '700'\n    lineHeight: 56px\n    letterSpacing: -0.02em\n  display-lg-mobile:\n    fontFamily: Lexend\n    fontSize: 32px\n    fontWeight: '700'\n    lineHeight: 40px\n    letterSpacing: -0.01em\n  headline-md:\n    fontFamily: Lexend\n    fontSize: 24px\n    fontWeight: '600'\n    lineHeight: 32px\n  title-sm:\n    fontFamily: Lexend\n    fontSize: 18px\n    fontWeight: '600'\n    lineHeight: 24px\n  body-md:\n    fontFamily: Inter\n    fontSize: 16px\n    fontWeight: '400'\n    lineHeight: 24px\n  body-sm:\n    fontFamily: Inter\n    fontSize: 14px\n    fontWeight: '400'\n    lineHeight: 20px\n  label-caps:\n    fontFamily: Inter\n    fontSize: 12px\n    fontWeight: '700'\n    lineHeight: 16px\n    letterSpacing: 0.05em\nrounded:\n  sm: 0.25rem\n  DEFAULT: 0.5rem\n  md: 0.75rem\n  lg: 1rem\n  xl: 1.5rem\n  full: 9999px\nspacing:\n  unit: 4px\n  container-margin: 24px\n  gutter: 16px\n  bento-gap: 12px\n  section-padding: 32px\n---\n\n## Brand & Style\n\nThe design system is built on a \"delightful utility\" philosophy, blending the high-energy engagement of a premium consumer game with the structured reliability of an academic trainer. It targets ambitious English learners who require a professional edge but crave a frictionless, modern experience.\n\nThe visual style is a hybrid of **Glassmorphism** and **Bento-box** layouts. It utilizes translucent surfaces, vibrant background blurs, and a structured grid to organize complex learning data into digestible, \"snackable\" modules. The atmosphere is encouraging and airy, using depth and soft lighting to reduce the cognitive load of intensive study.\n\n**Key Principles:**\n- **Encouragement through Clarity:** High-contrast typography and clear progress indicators celebrate small wins.\n- **Adaptive Vibe:** The interface supports a \"Playful\" mode (heavy on blurs and motion) and a \"Focused\" mode (cleaner, static surfaces).\n- **Gamified Precision:** Use physical metaphors (rounded containers, tactile buttons) to make digital exercises feel tangible.\n\n## Colors\n\nThe palette is anchored by a warm, high-energy **Sunset Orange** as the primary action color. This is balanced by a deep **Electric Violet** for secondary branding elements. \n\nA functional \"Skill Spectrum\" is used for categorization:\n- **Reading (Blue):** Trusted and calm.\n- **Listening (Teal):** Fresh and clear.\n- **Writing (Amber):** Focused and warm.\n- **Speaking (Purple):** Expressive and bold.\n\nThe background should remain a clean, off-white (`#F8F9FA`) to allow these vibrant colors and glass effects to pop. In \"Playful\" mode, subtle, low-opacity radial gradients of the skill colors should be used as background blurs behind the main content area to create depth.\n\n## Typography\n\nThe system uses **Lexend** for all headings and display text to leverage its friendly, accessible character and rhythmic spacing, which aids readability for language learners. **Inter** is used for body text and labels to ensure maximum legibility during long-form reading and exercises.\n\n- **Headlines:** Use Bold (700) or Semi-Bold (600) weights to create a strong personality.\n- **Micro-copy:** Labels for streaks or metadata should use the `label-caps` style for clear distinction from instructional content.\n- **Instructional Text:** Grammar rules or AI explanations should always be set in `body-md` with generous line-height to prevent eye fatigue.\n\n## Layout & Spacing\n\nThe layout follows a **Fluid Bento-box** model. Elements are housed in distinct, modular containers that adapt to the screen size while maintaining a consistent gap.\n\n- **Web/Desktop:** A 12-column grid with a maximum container width of 1280px. Content is organized into modular cards of varying widths (e.g., a 2/3 width card for the \"Today's Lesson\" and a 1/3 width card for \"Current Streak\").\n- **Mobile:** A single-column flow with 24px side margins. Bento cards stack vertically, but progress chips and small metrics may sit side-by-side.\n- **Rhythm:** All spacing (padding, margins, gaps) must be a multiple of 4px. Use `bento-gap` (12px) for internal spacing between modules to keep the interface tight and energetic.\n\n## Elevation & Depth\n\nDepth is achieved through a \"Glass-Layer\" hierarchy rather than traditional heavy shadows.\n\n1.  **Level 0 (Canvas):** The base background with subtle colorful blurs.\n2.  **Level 1 (Bento Cards):** Semi-transparent white surfaces (`glass-surface`) with a 1px white inner stroke and a soft, highly-diffused ambient shadow (15% opacity of the skill color).\n3.  **Level 2 (Active/Floating):** Streak chips and hover states. These use a slightly higher opacity and a subtle backdrop blur (12px to 20px) to appear lifted above the bento grid.\n4.  **Level 3 (Overlays):** Modal feedback and Level-up cards. These use a darker backdrop blur on the canvas behind them to focus all attention on the achievement.\n\n## Shapes\n\nThe shape language is ultra-soft and approachable. \n- **Bento Cards:** Use `rounded-xl` (1.5rem) to create a friendly, modern container feel.\n- **Input Fields & Buttons:** Use `rounded-lg` (1rem) for a tactile, \"squishy\" appearance.\n- **Chips & Tags:** Always use pill-shaped (fully rounded) ends to distinguish them from structural elements.\n- **Progress Rings:** Use heavy stroke weights (8px-12px) with rounded caps to emphasize the fluid, game-like nature of the progress.\n\n## Components\n\n### Buttons\n- **Primary:** High-contrast Sunset Orange with a subtle bottom-heavy shadow to make it feel clickable. White text.\n- **Skill Buttons:** Use the designated skill color as the background.\n\n### Glass Cards\n- All bento modules must use the glass effect: `backdrop-filter: blur(16px)`. Include a very fine 1px border (`rgba(255,255,255,0.4)`) to define the edges against the colorful background blurs.\n\n### Progress Rings\n- Concentric rings for multi-skill tracking. Use the skill colors for the filled portion and a very light version of the same hue (10% opacity) for the track.\n\n### Streak Chips\n- Floating pill-shaped elements with a flame icon (`🔥`). These should have a slight \"pulse\" animation in Playful mode and use a vibrant gradient from Sunset Orange to Brand Red.\n\n### Input Fields\n- Soft, off-white backgrounds that turn into a 2px colored border matching the current skill category when focused.\n\n### Lists & Exercises\n- Exercise items should use a \"Pressed\" state instead of a hover state on mobile, providing haptic-like visual feedback through scale (shrinking slightly by 2%).",
+            "colorVariant": "FIDELITY",
+            "overridePrimaryColor": "#ff6b35",
+            "overrideSecondaryColor": "#7209b7",
+            "spacingScale": 2,
+            "typography": {
+              "headline-md": {
+                "fontFamily": "Lexend",
+                "fontSize": "24px",
+                "fontWeight": "600",
+                "lineHeight": "32px"
+              },
+              "display-lg": {
+                "fontFamily": "Lexend",
+                "fontSize": "48px",
+                "fontWeight": "700",
+                "lineHeight": "56px",
+                "letterSpacing": "-0.02em"
+              },
+              "display-lg-mobile": {
+                "fontFamily": "Lexend",
+                "fontSize": "32px",
+                "fontWeight": "700",
+                "lineHeight": "40px",
+                "letterSpacing": "-0.01em"
+              },
+              "body-sm": {
+                "fontFamily": "Inter",
+                "fontSize": "14px",
+                "fontWeight": "400",
+                "lineHeight": "20px"
+              },
+              "label-caps": {
+                "fontFamily": "Inter",
+                "fontSize": "12px",
+                "fontWeight": "700",
+                "lineHeight": "16px",
+                "letterSpacing": "0.05em"
+              },
+              "body-md": {
+                "fontFamily": "Inter",
+                "fontSize": "16px",
+                "fontWeight": "400",
+                "lineHeight": "24px"
+              },
+              "title-sm": {
+                "fontFamily": "Lexend",
+                "fontSize": "18px",
+                "fontWeight": "600",
+                "lineHeight": "24px"
+              }
+            },
+            "spacing": {
+              "container-margin": "24px",
+              "unit": "4px",
+              "section-padding": "32px",
+              "gutter": "16px",
+              "bento-gap": "12px"
+            },
+            "headlineFontFamily": "Lexend",
+            "bodyFontFamily": "Inter",
+            "labelFontFamily": "Inter"
+          }
+        },
+        "version": "1"
+      }
+    },
+    {
+      "htmlCode": {
+        "name": "projects/18030079416844861292/files/7d47592c4a56420e8c04b8b8f3f3efd9",
+        "downloadUrl": "https://contribution.usercontent.google.com/download?c=CgthaWRhX2NvZGVmeBJ8Eh1hcHBfY29tcGFuaW9uX2dlbmVyYXRlZF9maWxlcxpbCiVodG1sX2YyZTQwMWZmOTQ1NTRkMmZiZjdkMjE0YmUwYWI4ODM3EgsSBxDCjbe9tRsYAZIBJAoKcHJvamVjdF9pZBIWQhQxODAzMDA3OTQxNjg0NDg2MTI5Mg&filename=&opi=89354086",
+        "mimeType": "text/html"
+      },
+      "id": "083dc19abb004dde925f44260996f304",
+      "generatedBy": "prototype_v2_agent",
+      "width": "1280",
+      "height": "1024",
+      "title": "LinguaLoop App",
+      "name": "projects/18030079416844861292/screens/083dc19abb004dde925f44260996f304",
+      "theme": {},
+      "deviceType": "DESKTOP",
+      "screenType": "PROTOTYPE_V2",
+      "screenMetadata": {
+        "agentType": "PRO_AGENT",
+        "status": "COMPLETE",
+        "prototypeSpec": {
+          "initScreenId": "24b9fd9ae5a64b3fa0f6e76c41618fa9",
+          "screenIds": [
+            "24b9fd9ae5a64b3fa0f6e76c41618fa9",
+            "b643e2af8ffd4481b3c824b9604484b1",
+            "d54ab1bd40604c4390a03a607bb8eade",
+            "47fa99f0e9d74fb4877d767c5e23a2ee"
+          ],
+          "links": {
+            "d54ab1bd40604c4390a03a607bb8eade": {
+              "links": [
+                {
+                  "xpath": "//a[contains(., 'Home')]",
+                  "targetScreenId": "b643e2af8ffd4481b3c824b9604484b1",
+                  "transition": "NONE",
+                  "state": "default"
+                }
+              ]
+            },
+            "47fa99f0e9d74fb4877d767c5e23a2ee": {
+              "links": [
+                {
+                  "xpath": "//a[contains(., 'Home')]",
+                  "targetScreenId": "b643e2af8ffd4481b3c824b9604484b1",
+                  "transition": "NONE",
+                  "state": "default"
+                },
+                {
+                  "xpath": "//button[contains(., 'Exit Exercise')]",
+                  "targetScreenId": "b643e2af8ffd4481b3c824b9604484b1",
+                  "transition": "PUSH_BACK",
+                  "state": "default"
+                }
+              ]
+            },
+            "b643e2af8ffd4481b3c824b9604484b1": {
+              "links": [
+                {
+                  "xpath": "//button[contains(., 'Add session')]",
+                  "targetScreenId": "d54ab1bd40604c4390a03a607bb8eade",
+                  "transition": "PUSH",
+                  "state": "default"
+                },
+                {
+                  "xpath": "//a[contains(., 'Study Plan')]",
+                  "targetScreenId": "d54ab1bd40604c4390a03a607bb8eade",
+                  "transition": "NONE",
+                  "state": "default"
+                },
+                {
+                  "xpath": "//button[contains(., 'START TODAY')]",
+                  "targetScreenId": "47fa99f0e9d74fb4877d767c5e23a2ee",
+                  "transition": "PUSH",
+                  "state": "default"
+                }
+              ]
+            },
+            "24b9fd9ae5a64b3fa0f6e76c41618fa9": {
+              "links": [
+                {
+                  "xpath": "//button[contains(., 'Continue to placement')]",
+                  "targetScreenId": "b643e2af8ffd4481b3c824b9604484b1",
+                  "transition": "PUSH",
+                  "state": "default"
+                }
+              ]
+            }
+          },
+          "states": [
+            {
+              "name": "default"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "screenshot": {
+        "name": "projects/18030079416844861292/files/9d9780930c924fc59781f69b59ac06a2",
+        "downloadUrl": "https://lh3.googleusercontent.com/aida/AP1WRLubecPrB7cDkzapP14PYJN-ARwtI-fka5Tb-ljF54Z1ToxSejQ73KKXRuAcZdXnJlMmYrU_z565SeARRiT73xG_2vnghAgA-GuLUU4X71pGq6qPtPPDPTauqr-I_TATgpN8gYpxf8Zlv4IFpQ4GQ3Qrp6IXiZjdDgJEyllWUC43pE4eTlPvDijOgDSnIs1_gXA0-eeeGIc5HmfJdxoLvREOCDlCkfwOI15KK6JyvvUCHRhbGkfcAp5nud96"
+      },
+      "htmlCode": {
+        "name": "projects/18030079416844861292/files/7063f3fec4d7453e8bc7b3d49f124f78",
+        "downloadUrl": "https://contribution.usercontent.google.com/download?c=CgthaWRhX2NvZGVmeBJ8Eh1hcHBfY29tcGFuaW9uX2dlbmVyYXRlZF9maWxlcxpbCiVodG1sX2M5Y2NkYjFkYTlkMTQ0MWNiMzc3ZDc2ZDFiNzJhZTQwEgsSBxDCjbe9tRsYAZIBJAoKcHJvamVjdF9pZBIWQhQxODAzMDA3OTQxNjg0NDg2MTI5Mg&filename=&opi=89354086",
+        "mimeType": "text/html"
+      },
+      "id": "c78118eaaa584e5893fe8815612913fa",
+      "generatedBy": "figaro_agent",
+      "width": "2560",
+      "height": "2048",
+      "title": "Speaking Practice & Audio Feedback",
+      "prompt": "Speaking Practice screen for LinguaLoop. Title: 'Speaking Practice'. Features a prompt 'Describe a goal you have'. Central interactive area with a large 'Hold to record' button (pulsing animation style). Real-time waveform visualization during recording. After recording, display feedback: CEFR level estimate (B1), Fluency score, Pronunciation notes, and Grammar corrections. Use the violet color coding for Speaking. Include a 'Next Exercise' button. Content is in English. Layout matches the 'Writing Practice' screen for consistency.",
+      "name": "projects/18030079416844861292/screens/c78118eaaa584e5893fe8815612913fa",
+      "theme": {
+        "colorMode": "LIGHT",
+        "font": "LEXEND",
+        "roundness": "ROUND_EIGHT",
+        "customColor": "#ff6b35",
+        "headlineFont": "LEXEND",
+        "bodyFont": "INTER",
+        "labelFont": "INTER",
+        "namedColors": {
+          "surface_container_high": "#fde3db",
+          "tertiary_container": "#00a7cb",
+          "surface_container": "#ffe9e3",
+          "on_secondary_fixed": "#2e004e",
+          "outline_variant": "#e1bfb5",
+          "on_tertiary_container": "#003744",
+          "surface_dim": "#eed5cd",
+          "on_primary_container": "#5f1900",
+          "on_background": "#261814",
+          "glass-surface": "rgba(255, 255, 255, 0.7)",
+          "skill-writing": "#FB8B24",
+          "inverse_on_surface": "#ffede8",
+          "surface_container_lowest": "#ffffff",
+          "secondary_fixed": "#f2daff",
+          "background": "#fff8f6",
+          "on_secondary_fixed_variant": "#6b00af",
+          "on_secondary_container": "#fffbff",
+          "on_error_container": "#93000a",
+          "skill-speaking": "#B5179E",
+          "primary": "#ab3500",
+          "on_error": "#ffffff",
+          "on_surface_variant": "#594139",
+          "surface": "#fff8f6",
+          "tertiary": "#00677e",
+          "surface_container_highest": "#f7ddd5",
+          "tertiary_fixed_dim": "#59d5fb",
+          "error": "#ba1a1a",
+          "on_primary_fixed_variant": "#832600",
+          "secondary": "#8429c8",
+          "secondary_container": "#9e49e3",
+          "inverse_primary": "#ffb59d",
+          "on_primary_fixed": "#390c00",
+          "primary_fixed": "#ffdbd0",
+          "on_tertiary_fixed_variant": "#004e60",
+          "error_container": "#ffdad6",
+          "background-canvas": "#F8F9FA",
+          "tertiary_fixed": "#b5ebff",
+          "on_surface": "#261814",
+          "surface_container_low": "#fff1ed",
+          "outline": "#8d7168",
+          "surface_tint": "#ab3500",
+          "surface_variant": "#f7ddd5",
+          "skill-listening": "#4CC9F0",
+          "surface_bright": "#fff8f6",
+          "on_primary": "#ffffff",
+          "primary_container": "#ff6b35",
+          "primary_fixed_dim": "#ffb59d",
+          "secondary_fixed_dim": "#e0b6ff",
+          "on_tertiary": "#ffffff",
+          "skill-reading": "#4361EE",
+          "on_tertiary_fixed": "#001f28",
+          "on_secondary": "#ffffff",
+          "inverse_surface": "#3c2d28"
+        },
+        "colorVariant": "FIDELITY",
+        "overridePrimaryColor": "#ff6b35",
+        "overrideSecondaryColor": "#7209b7",
+        "spacingScale": 2,
+        "typography": {
+          "body-md": {
+            "fontFamily": "Inter",
+            "fontSize": "16px",
+            "fontWeight": "400",
+            "lineHeight": "24px"
+          },
+          "body-sm": {
+            "fontFamily": "Inter",
+            "fontSize": "14px",
+            "fontWeight": "400",
+            "lineHeight": "20px"
+          },
+          "label-caps": {
+            "fontFamily": "Inter",
+            "fontSize": "12px",
+            "fontWeight": "700",
+            "lineHeight": "16px",
+            "letterSpacing": "0.05em"
+          },
+          "title-sm": {
+            "fontFamily": "Lexend",
+            "fontSize": "18px",
+            "fontWeight": "600",
+            "lineHeight": "24px"
+          },
+          "headline-md": {
+            "fontFamily": "Lexend",
+            "fontSize": "24px",
+            "fontWeight": "600",
+            "lineHeight": "32px"
+          },
+          "display-lg": {
+            "fontFamily": "Lexend",
+            "fontSize": "48px",
+            "fontWeight": "700",
+            "lineHeight": "56px",
+            "letterSpacing": "-0.02em"
+          },
+          "display-lg-mobile": {
+            "fontFamily": "Lexend",
+            "fontSize": "32px",
+            "fontWeight": "700",
+            "lineHeight": "40px",
+            "letterSpacing": "-0.01em"
+          }
+        },
+        "spacing": {
+          "section-padding": "32px",
+          "gutter": "16px",
+          "container-margin": "24px",
+          "unit": "4px",
+          "bento-gap": "12px"
+        },
+        "headlineFontFamily": "Lexend",
+        "bodyFontFamily": "Inter",
+        "labelFontFamily": "Inter"
+      },
+      "deviceType": "DESKTOP",
+      "screenType": "DESIGN",
+      "screenMetadata": {
+        "agentType": "PRO_AGENT",
+        "status": "COMPLETE"
+      },
+      "designSystem": {
+        "name": "assets/6091bec06c6b4711a575555e35513e34",
+        "designSystem": {
+          "displayName": "Vibrant Scholastic",
+          "styleGuidelines": "## Brand & Style\n\nThe design system is built on a \"delightful utility\" philosophy, blending the high-energy engagement of a premium consumer game with the structured reliability of an academic trainer. It targets ambitious English learners who require a professional edge but crave a frictionless, modern experience.\n\nThe visual style is a hybrid of **Glassmorphism** and **Bento-box** layouts. It utilizes translucent surfaces, vibrant background blurs, and a structured grid to organize complex learning data into digestible, \"snackable\" modules. The atmosphere is encouraging and airy, using depth and soft lighting to reduce the cognitive load of intensive study.\n\n**Key Principles:**\n- **Encouragement through Clarity:** High-contrast typography and clear progress indicators celebrate small wins.\n- **Adaptive Vibe:** The interface supports a \"Playful\" mode (heavy on blurs and motion) and a \"Focused\" mode (cleaner, static surfaces).\n- **Gamified Precision:** Use physical metaphors (rounded containers, tactile buttons) to make digital exercises feel tangible.\n\n## Layout & Spacing\n\nThe layout follows a **Fluid Bento-box** model. Elements are housed in distinct, modular containers that adapt to the screen size while maintaining a consistent gap.\n\n- **Web/Desktop:** A 12-column grid with a maximum container width of 1280px. Content is organized into modular cards of varying widths (e.g., a 2/3 width card for the \"Today's Lesson\" and a 1/3 width card for \"Current Streak\").\n- **Mobile:** A single-column flow with 24px side margins. Bento cards stack vertically, but progress chips and small metrics may sit side-by-side.\n- **Rhythm:** All spacing (padding, margins, gaps) must be a multiple of 4px. Use `bento-gap` (12px) for internal spacing between modules to keep the interface tight and energetic.\n\n## Elevation & Depth\n\nDepth is achieved through a \"Glass-Layer\" hierarchy rather than traditional heavy shadows.\n\n1.  **Level 0 (Canvas):** The base background with subtle colorful blurs.\n2.  **Level 1 (Bento Cards):** Semi-transparent white surfaces (`glass-surface`) with a 1px white inner stroke and a soft, highly-diffused ambient shadow (15% opacity of the skill color).\n3.  **Level 2 (Active/Floating):** Streak chips and hover states. These use a slightly higher opacity and a subtle backdrop blur (12px to 20px) to appear lifted above the bento grid.\n4.  **Level 3 (Overlays):** Modal feedback and Level-up cards. These use a darker backdrop blur on the canvas behind them to focus all attention on the achievement.\n\n## Components\n\n### Buttons\n- **Primary:** High-contrast Sunset Orange with a subtle bottom-heavy shadow to make it feel clickable. White text.\n- **Skill Buttons:** Use the designated skill color as the background.\n\n### Glass Cards\n- All bento modules must use the glass effect: `backdrop-filter: blur(16px)`. Include a very fine 1px border (`rgba(255,255,255,0.4)`) to define the edges against the colorful background blurs.\n\n### Progress Rings\n- Concentric rings for multi-skill tracking. Use the skill colors for the filled portion and a very light version of the same hue (10% opacity) for the track.\n\n### Streak Chips\n- Floating pill-shaped elements with a flame icon (`🔥`). These should have a slight \"pulse\" animation in Playful mode and use a vibrant gradient from Sunset Orange to Brand Red.\n\n### Input Fields\n- Soft, off-white backgrounds that turn into a 2px colored border matching the current skill category when focused.\n\n### Lists & Exercises\n- Exercise items should use a \"Pressed\" state instead of a hover state on mobile, providing haptic-like visual feedback through scale (shrinking slightly by 2%).",
+          "theme": {
+            "colorMode": "LIGHT",
+            "font": "LEXEND",
+            "roundness": "ROUND_EIGHT",
+            "customColor": "#ff6b35",
+            "headlineFont": "LEXEND",
+            "bodyFont": "INTER",
+            "labelFont": "INTER",
+            "namedColors": {
+              "error": "#ba1a1a",
+              "secondary_container": "#9e49e3",
+              "secondary": "#8429c8",
+              "inverse_primary": "#ffb59d",
+              "on_primary_fixed_variant": "#832600",
+              "primary_fixed": "#ffdbd0",
+              "on_tertiary_fixed_variant": "#004e60",
+              "background-canvas": "#F8F9FA",
+              "error_container": "#ffdad6",
+              "tertiary_fixed": "#b5ebff",
+              "on_primary_fixed": "#390c00",
+              "surface_container_low": "#fff1ed",
+              "outline": "#8d7168",
+              "surface_tint": "#ab3500",
+              "on_surface": "#261814",
+              "skill-listening": "#4CC9F0",
+              "surface_variant": "#f7ddd5",
+              "primary_container": "#ff6b35",
+              "on_primary": "#ffffff",
+              "surface_bright": "#fff8f6",
+              "secondary_fixed_dim": "#e0b6ff",
+              "on_tertiary": "#ffffff",
+              "primary_fixed_dim": "#ffb59d",
+              "inverse_surface": "#3c2d28",
+              "on_secondary": "#ffffff",
+              "on_tertiary_fixed": "#001f28",
+              "skill-reading": "#4361EE",
+              "tertiary_container": "#00a7cb",
+              "surface_container_high": "#fde3db",
+              "outline_variant": "#e1bfb5",
+              "surface_container": "#ffe9e3",
+              "on_secondary_fixed": "#2e004e",
+              "surface_dim": "#eed5cd",
+              "on_primary_container": "#5f1900",
+              "on_tertiary_container": "#003744",
+              "glass-surface": "rgba(255, 255, 255, 0.7)",
+              "on_background": "#261814",
+              "surface_container_lowest": "#ffffff",
+              "skill-writing": "#FB8B24",
+              "inverse_on_surface": "#ffede8",
+              "on_secondary_fixed_variant": "#6b00af",
+              "on_secondary_container": "#fffbff",
+              "secondary_fixed": "#f2daff",
+              "background": "#fff8f6",
+              "skill-speaking": "#B5179E",
+              "primary": "#ab3500",
+              "on_error_container": "#93000a",
+              "tertiary_fixed_dim": "#59d5fb",
+              "on_surface_variant": "#594139",
+              "on_error": "#ffffff",
+              "surface": "#fff8f6",
+              "tertiary": "#00677e",
+              "surface_container_highest": "#f7ddd5"
+            },
+            "designMd": "---\nname: Vibrant Scholastic\ncolors:\n  surface: '#fff8f6'\n  surface-dim: '#eed5cd'\n  surface-bright: '#fff8f6'\n  surface-container-lowest: '#ffffff'\n  surface-container-low: '#fff1ed'\n  surface-container: '#ffe9e3'\n  surface-container-high: '#fde3db'\n  surface-container-highest: '#f7ddd5'\n  on-surface: '#261814'\n  on-surface-variant: '#594139'\n  inverse-surface: '#3c2d28'\n  inverse-on-surface: '#ffede8'\n  outline: '#8d7168'\n  outline-variant: '#e1bfb5'\n  surface-tint: '#ab3500'\n  primary: '#ab3500'\n  on-primary: '#ffffff'\n  primary-container: '#ff6b35'\n  on-primary-container: '#5f1900'\n  inverse-primary: '#ffb59d'\n  secondary: '#8429c8'\n  on-secondary: '#ffffff'\n  secondary-container: '#9e49e3'\n  on-secondary-container: '#fffbff'\n  tertiary: '#00677e'\n  on-tertiary: '#ffffff'\n  tertiary-container: '#00a7cb'\n  on-tertiary-container: '#003744'\n  error: '#ba1a1a'\n  on-error: '#ffffff'\n  error-container: '#ffdad6'\n  on-error-container: '#93000a'\n  primary-fixed: '#ffdbd0'\n  primary-fixed-dim: '#ffb59d'\n  on-primary-fixed: '#390c00'\n  on-primary-fixed-variant: '#832600'\n  secondary-fixed: '#f2daff'\n  secondary-fixed-dim: '#e0b6ff'\n  on-secondary-fixed: '#2e004e'\n  on-secondary-fixed-variant: '#6b00af'\n  tertiary-fixed: '#b5ebff'\n  tertiary-fixed-dim: '#59d5fb'\n  on-tertiary-fixed: '#001f28'\n  on-tertiary-fixed-variant: '#004e60'\n  background: '#fff8f6'\n  on-background: '#261814'\n  surface-variant: '#f7ddd5'\n  skill-reading: '#4361EE'\n  skill-listening: '#4CC9F0'\n  skill-writing: '#FB8B24'\n  skill-speaking: '#B5179E'\n  background-canvas: '#F8F9FA'\n  glass-surface: rgba(255, 255, 255, 0.7)\ntypography:\n  display-lg:\n    fontFamily: Lexend\n    fontSize: 48px\n    fontWeight: '700'\n    lineHeight: 56px\n    letterSpacing: -0.02em\n  display-lg-mobile:\n    fontFamily: Lexend\n    fontSize: 32px\n    fontWeight: '700'\n    lineHeight: 40px\n    letterSpacing: -0.01em\n  headline-md:\n    fontFamily: Lexend\n    fontSize: 24px\n    fontWeight: '600'\n    lineHeight: 32px\n  title-sm:\n    fontFamily: Lexend\n    fontSize: 18px\n    fontWeight: '600'\n    lineHeight: 24px\n  body-md:\n    fontFamily: Inter\n    fontSize: 16px\n    fontWeight: '400'\n    lineHeight: 24px\n  body-sm:\n    fontFamily: Inter\n    fontSize: 14px\n    fontWeight: '400'\n    lineHeight: 20px\n  label-caps:\n    fontFamily: Inter\n    fontSize: 12px\n    fontWeight: '700'\n    lineHeight: 16px\n    letterSpacing: 0.05em\nrounded:\n  sm: 0.25rem\n  DEFAULT: 0.5rem\n  md: 0.75rem\n  lg: 1rem\n  xl: 1.5rem\n  full: 9999px\nspacing:\n  unit: 4px\n  container-margin: 24px\n  gutter: 16px\n  bento-gap: 12px\n  section-padding: 32px\n---\n\n## Brand & Style\n\nThe design system is built on a \"delightful utility\" philosophy, blending the high-energy engagement of a premium consumer game with the structured reliability of an academic trainer. It targets ambitious English learners who require a professional edge but crave a frictionless, modern experience.\n\nThe visual style is a hybrid of **Glassmorphism** and **Bento-box** layouts. It utilizes translucent surfaces, vibrant background blurs, and a structured grid to organize complex learning data into digestible, \"snackable\" modules. The atmosphere is encouraging and airy, using depth and soft lighting to reduce the cognitive load of intensive study.\n\n**Key Principles:**\n- **Encouragement through Clarity:** High-contrast typography and clear progress indicators celebrate small wins.\n- **Adaptive Vibe:** The interface supports a \"Playful\" mode (heavy on blurs and motion) and a \"Focused\" mode (cleaner, static surfaces).\n- **Gamified Precision:** Use physical metaphors (rounded containers, tactile buttons) to make digital exercises feel tangible.\n\n## Colors\n\nThe palette is anchored by a warm, high-energy **Sunset Orange** as the primary action color. This is balanced by a deep **Electric Violet** for secondary branding elements. \n\nA functional \"Skill Spectrum\" is used for categorization:\n- **Reading (Blue):** Trusted and calm.\n- **Listening (Teal):** Fresh and clear.\n- **Writing (Amber):** Focused and warm.\n- **Speaking (Purple):** Expressive and bold.\n\nThe background should remain a clean, off-white (`#F8F9FA`) to allow these vibrant colors and glass effects to pop. In \"Playful\" mode, subtle, low-opacity radial gradients of the skill colors should be used as background blurs behind the main content area to create depth.\n\n## Typography\n\nThe system uses **Lexend** for all headings and display text to leverage its friendly, accessible character and rhythmic spacing, which aids readability for language learners. **Inter** is used for body text and labels to ensure maximum legibility during long-form reading and exercises.\n\n- **Headlines:** Use Bold (700) or Semi-Bold (600) weights to create a strong personality.\n- **Micro-copy:** Labels for streaks or metadata should use the `label-caps` style for clear distinction from instructional content.\n- **Instructional Text:** Grammar rules or AI explanations should always be set in `body-md` with generous line-height to prevent eye fatigue.\n\n## Layout & Spacing\n\nThe layout follows a **Fluid Bento-box** model. Elements are housed in distinct, modular containers that adapt to the screen size while maintaining a consistent gap.\n\n- **Web/Desktop:** A 12-column grid with a maximum container width of 1280px. Content is organized into modular cards of varying widths (e.g., a 2/3 width card for the \"Today's Lesson\" and a 1/3 width card for \"Current Streak\").\n- **Mobile:** A single-column flow with 24px side margins. Bento cards stack vertically, but progress chips and small metrics may sit side-by-side.\n- **Rhythm:** All spacing (padding, margins, gaps) must be a multiple of 4px. Use `bento-gap` (12px) for internal spacing between modules to keep the interface tight and energetic.\n\n## Elevation & Depth\n\nDepth is achieved through a \"Glass-Layer\" hierarchy rather than traditional heavy shadows.\n\n1.  **Level 0 (Canvas):** The base background with subtle colorful blurs.\n2.  **Level 1 (Bento Cards):** Semi-transparent white surfaces (`glass-surface`) with a 1px white inner stroke and a soft, highly-diffused ambient shadow (15% opacity of the skill color).\n3.  **Level 2 (Active/Floating):** Streak chips and hover states. These use a slightly higher opacity and a subtle backdrop blur (12px to 20px) to appear lifted above the bento grid.\n4.  **Level 3 (Overlays):** Modal feedback and Level-up cards. These use a darker backdrop blur on the canvas behind them to focus all attention on the achievement.\n\n## Shapes\n\nThe shape language is ultra-soft and approachable. \n- **Bento Cards:** Use `rounded-xl` (1.5rem) to create a friendly, modern container feel.\n- **Input Fields & Buttons:** Use `rounded-lg` (1rem) for a tactile, \"squishy\" appearance.\n- **Chips & Tags:** Always use pill-shaped (fully rounded) ends to distinguish them from structural elements.\n- **Progress Rings:** Use heavy stroke weights (8px-12px) with rounded caps to emphasize the fluid, game-like nature of the progress.\n\n## Components\n\n### Buttons\n- **Primary:** High-contrast Sunset Orange with a subtle bottom-heavy shadow to make it feel clickable. White text.\n- **Skill Buttons:** Use the designated skill color as the background.\n\n### Glass Cards\n- All bento modules must use the glass effect: `backdrop-filter: blur(16px)`. Include a very fine 1px border (`rgba(255,255,255,0.4)`) to define the edges against the colorful background blurs.\n\n### Progress Rings\n- Concentric rings for multi-skill tracking. Use the skill colors for the filled portion and a very light version of the same hue (10% opacity) for the track.\n\n### Streak Chips\n- Floating pill-shaped elements with a flame icon (`🔥`). These should have a slight \"pulse\" animation in Playful mode and use a vibrant gradient from Sunset Orange to Brand Red.\n\n### Input Fields\n- Soft, off-white backgrounds that turn into a 2px colored border matching the current skill category when focused.\n\n### Lists & Exercises\n- Exercise items should use a \"Pressed\" state instead of a hover state on mobile, providing haptic-like visual feedback through scale (shrinking slightly by 2%).",
+            "colorVariant": "FIDELITY",
+            "overridePrimaryColor": "#ff6b35",
+            "overrideSecondaryColor": "#7209b7",
+            "spacingScale": 2,
+            "typography": {
+              "display-lg": {
+                "fontFamily": "Lexend",
+                "fontSize": "48px",
+                "fontWeight": "700",
+                "lineHeight": "56px",
+                "letterSpacing": "-0.02em"
+              },
+              "display-lg-mobile": {
+                "fontFamily": "Lexend",
+                "fontSize": "32px",
+                "fontWeight": "700",
+                "lineHeight": "40px",
+                "letterSpacing": "-0.01em"
+              },
+              "headline-md": {
+                "fontFamily": "Lexend",
+                "fontSize": "24px",
+                "fontWeight": "600",
+                "lineHeight": "32px"
+              },
+              "title-sm": {
+                "fontFamily": "Lexend",
+                "fontSize": "18px",
+                "fontWeight": "600",
+                "lineHeight": "24px"
+              },
+              "label-caps": {
+                "fontFamily": "Inter",
+                "fontSize": "12px",
+                "fontWeight": "700",
+                "lineHeight": "16px",
+                "letterSpacing": "0.05em"
+              },
+              "body-sm": {
+                "fontFamily": "Inter",
+                "fontSize": "14px",
+                "fontWeight": "400",
+                "lineHeight": "20px"
+              },
+              "body-md": {
+                "fontFamily": "Inter",
+                "fontSize": "16px",
+                "fontWeight": "400",
+                "lineHeight": "24px"
+              }
+            },
+            "spacing": {
+              "unit": "4px",
+              "container-margin": "24px",
+              "gutter": "16px",
+              "section-padding": "32px",
+              "bento-gap": "12px"
+            },
+            "headlineFontFamily": "Lexend",
+            "bodyFontFamily": "Inter",
+            "labelFontFamily": "Inter"
+          }
+        },
+        "version": "1"
+      }
+    },
+    {
+      "screenshot": {
+        "name": "projects/18030079416844861292/files/33f53ae5694c45afaa1c10ef44f1a63d",
+        "downloadUrl": "https://lh3.googleusercontent.com/aida/AP1WRLtp76aqml6JIr7IkucKaWcuayVSzX7vKL3Xul97r66yHWQdwM9g3K3loZW_-BTNXB76RbUxc8JjN58DekHg3DI0-HiTIhWnX-ap7hXfzvJzHtfGIwCQj1Ime2CTY-0mQi39aSCJ3rtB8MSKmU9XEtudwh7DMpLWETZLdj5b1lNIKAT6TkxQ7zqbuaiXkMEHqWSYoVxNw6TTsCTqJyIm-uuW7yIYkoARK-b177pd3aZ8kr7_QoMND5nwZtub"
+      },
+      "htmlCode": {
+        "name": "projects/18030079416844861292/files/60bf3c766df24e9dba5553f3f8c5c3f0",
+        "downloadUrl": "https://contribution.usercontent.google.com/download?c=CgthaWRhX2NvZGVmeBJ8Eh1hcHBfY29tcGFuaW9uX2dlbmVyYXRlZF9maWxlcxpbCiVodG1sXzYyYTU0YmM5ZjcxZTQ5OWU5NzhmMWY1Mzc1NjNmMjhmEgsSBxDCjbe9tRsYAZIBJAoKcHJvamVjdF9pZBIWQhQxODAzMDA3OTQxNjg0NDg2MTI5Mg&filename=&opi=89354086",
+        "mimeType": "text/html"
+      },
+      "id": "d54ab1bd40604c4390a03a607bb8eade",
+      "generatedBy": "figaro_agent",
+      "width": "2560",
+      "height": "2048",
+      "title": "Add New Session",
+      "prompt": "Screen 2: Session Capture & Plan.\nA clean, productive screen to add a new lesson.\n- Two-column layout: Left for notes, right for resources.\n- Notes area with a \"fancy\" text area and a \"Build my plan\" button.\n- Resource list showing attached links (YouTube, Quizlet) with rich previews.\n- After ingest mockup: Show the \"Plan built\" modal/section with tagged items (e.g., GRAMMAR · B1, VOCAB · B1) and \"Add to today\" button.",
+      "name": "projects/18030079416844861292/screens/d54ab1bd40604c4390a03a607bb8eade",
+      "theme": {
+        "colorMode": "LIGHT",
+        "font": "LEXEND",
+        "roundness": "ROUND_EIGHT",
+        "customColor": "#ff6b35",
+        "headlineFont": "LEXEND",
+        "bodyFont": "INTER",
+        "labelFont": "INTER",
+        "namedColors": {
+          "error": "#ba1a1a",
+          "inverse_primary": "#ffb59d",
+          "secondary_container": "#9e49e3",
+          "secondary": "#8429c8",
+          "on_primary_fixed_variant": "#832600",
+          "tertiary_fixed": "#b5ebff",
+          "error_container": "#ffdad6",
+          "background-canvas": "#F8F9FA",
+          "on_tertiary_fixed_variant": "#004e60",
+          "primary_fixed": "#ffdbd0",
+          "on_primary_fixed": "#390c00",
+          "surface_tint": "#ab3500",
+          "outline": "#8d7168",
+          "surface_container_low": "#fff1ed",
+          "on_surface": "#261814",
+          "skill-listening": "#4CC9F0",
+          "surface_variant": "#f7ddd5",
+          "primary_container": "#ff6b35",
+          "on_primary": "#ffffff",
+          "surface_bright": "#fff8f6",
+          "on_tertiary": "#ffffff",
+          "secondary_fixed_dim": "#e0b6ff",
+          "primary_fixed_dim": "#ffb59d",
+          "inverse_surface": "#3c2d28",
+          "on_secondary": "#ffffff",
+          "on_tertiary_fixed": "#001f28",
+          "skill-reading": "#4361EE",
+          "tertiary_container": "#00a7cb",
+          "surface_container_high": "#fde3db",
+          "outline_variant": "#e1bfb5",
+          "on_secondary_fixed": "#2e004e",
+          "surface_container": "#ffe9e3",
+          "on_primary_container": "#5f1900",
+          "surface_dim": "#eed5cd",
+          "on_tertiary_container": "#003744",
+          "glass-surface": "rgba(255, 255, 255, 0.7)",
+          "on_background": "#261814",
+          "surface_container_lowest": "#ffffff",
+          "inverse_on_surface": "#ffede8",
+          "skill-writing": "#FB8B24",
+          "on_secondary_fixed_variant": "#6b00af",
+          "on_secondary_container": "#fffbff",
+          "background": "#fff8f6",
+          "secondary_fixed": "#f2daff",
+          "primary": "#ab3500",
+          "skill-speaking": "#B5179E",
+          "on_error_container": "#93000a",
+          "tertiary_fixed_dim": "#59d5fb",
+          "surface_container_highest": "#f7ddd5",
+          "tertiary": "#00677e",
+          "surface": "#fff8f6",
+          "on_error": "#ffffff",
+          "on_surface_variant": "#594139"
+        },
+        "colorVariant": "FIDELITY",
+        "overridePrimaryColor": "#ff6b35",
+        "overrideSecondaryColor": "#7209b7",
+        "spacingScale": 2,
+        "typography": {
+          "display-lg": {
+            "fontFamily": "Lexend",
+            "fontSize": "48px",
+            "fontWeight": "700",
+            "lineHeight": "56px",
+            "letterSpacing": "-0.02em"
+          },
+          "display-lg-mobile": {
+            "fontFamily": "Lexend",
+            "fontSize": "32px",
+            "fontWeight": "700",
+            "lineHeight": "40px",
+            "letterSpacing": "-0.01em"
+          },
+          "headline-md": {
+            "fontFamily": "Lexend",
+            "fontSize": "24px",
+            "fontWeight": "600",
+            "lineHeight": "32px"
+          },
+          "title-sm": {
+            "fontFamily": "Lexend",
+            "fontSize": "18px",
+            "fontWeight": "600",
+            "lineHeight": "24px"
+          },
+          "body-sm": {
+            "fontFamily": "Inter",
+            "fontSize": "14px",
+            "fontWeight": "400",
+            "lineHeight": "20px"
+          },
+          "label-caps": {
+            "fontFamily": "Inter",
+            "fontSize": "12px",
+            "fontWeight": "700",
+            "lineHeight": "16px",
+            "letterSpacing": "0.05em"
+          },
+          "body-md": {
+            "fontFamily": "Inter",
+            "fontSize": "16px",
+            "fontWeight": "400",
+            "lineHeight": "24px"
+          }
+        },
+        "spacing": {
+          "bento-gap": "12px",
+          "unit": "4px",
+          "container-margin": "24px",
+          "gutter": "16px",
+          "section-padding": "32px"
+        },
+        "headlineFontFamily": "Lexend",
+        "bodyFontFamily": "Inter",
+        "labelFontFamily": "Inter"
+      },
+      "deviceType": "DESKTOP",
+      "screenType": "DESIGN",
+      "screenMetadata": {
+        "agentType": "PRO_AGENT",
+        "status": "COMPLETE"
+      },
+      "designSystem": {
+        "name": "assets/6091bec06c6b4711a575555e35513e34",
+        "designSystem": {
+          "displayName": "Vibrant Scholastic",
+          "styleGuidelines": "## Brand & Style\n\nThe design system is built on a \"delightful utility\" philosophy, blending the high-energy engagement of a premium consumer game with the structured reliability of an academic trainer. It targets ambitious English learners who require a professional edge but crave a frictionless, modern experience.\n\nThe visual style is a hybrid of **Glassmorphism** and **Bento-box** layouts. It utilizes translucent surfaces, vibrant background blurs, and a structured grid to organize complex learning data into digestible, \"snackable\" modules. The atmosphere is encouraging and airy, using depth and soft lighting to reduce the cognitive load of intensive study.\n\n**Key Principles:**\n- **Encouragement through Clarity:** High-contrast typography and clear progress indicators celebrate small wins.\n- **Adaptive Vibe:** The interface supports a \"Playful\" mode (heavy on blurs and motion) and a \"Focused\" mode (cleaner, static surfaces).\n- **Gamified Precision:** Use physical metaphors (rounded containers, tactile buttons) to make digital exercises feel tangible.\n\n## Layout & Spacing\n\nThe layout follows a **Fluid Bento-box** model. Elements are housed in distinct, modular containers that adapt to the screen size while maintaining a consistent gap.\n\n- **Web/Desktop:** A 12-column grid with a maximum container width of 1280px. Content is organized into modular cards of varying widths (e.g., a 2/3 width card for the \"Today's Lesson\" and a 1/3 width card for \"Current Streak\").\n- **Mobile:** A single-column flow with 24px side margins. Bento cards stack vertically, but progress chips and small metrics may sit side-by-side.\n- **Rhythm:** All spacing (padding, margins, gaps) must be a multiple of 4px. Use `bento-gap` (12px) for internal spacing between modules to keep the interface tight and energetic.\n\n## Elevation & Depth\n\nDepth is achieved through a \"Glass-Layer\" hierarchy rather than traditional heavy shadows.\n\n1.  **Level 0 (Canvas):** The base background with subtle colorful blurs.\n2.  **Level 1 (Bento Cards):** Semi-transparent white surfaces (`glass-surface`) with a 1px white inner stroke and a soft, highly-diffused ambient shadow (15% opacity of the skill color).\n3.  **Level 2 (Active/Floating):** Streak chips and hover states. These use a slightly higher opacity and a subtle backdrop blur (12px to 20px) to appear lifted above the bento grid.\n4.  **Level 3 (Overlays):** Modal feedback and Level-up cards. These use a darker backdrop blur on the canvas behind them to focus all attention on the achievement.\n\n## Components\n\n### Buttons\n- **Primary:** High-contrast Sunset Orange with a subtle bottom-heavy shadow to make it feel clickable. White text.\n- **Skill Buttons:** Use the designated skill color as the background.\n\n### Glass Cards\n- All bento modules must use the glass effect: `backdrop-filter: blur(16px)`. Include a very fine 1px border (`rgba(255,255,255,0.4)`) to define the edges against the colorful background blurs.\n\n### Progress Rings\n- Concentric rings for multi-skill tracking. Use the skill colors for the filled portion and a very light version of the same hue (10% opacity) for the track.\n\n### Streak Chips\n- Floating pill-shaped elements with a flame icon (`🔥`). These should have a slight \"pulse\" animation in Playful mode and use a vibrant gradient from Sunset Orange to Brand Red.\n\n### Input Fields\n- Soft, off-white backgrounds that turn into a 2px colored border matching the current skill category when focused.\n\n### Lists & Exercises\n- Exercise items should use a \"Pressed\" state instead of a hover state on mobile, providing haptic-like visual feedback through scale (shrinking slightly by 2%).",
+          "theme": {
+            "colorMode": "LIGHT",
+            "font": "LEXEND",
+            "roundness": "ROUND_EIGHT",
+            "customColor": "#ff6b35",
+            "headlineFont": "LEXEND",
+            "bodyFont": "INTER",
+            "labelFont": "INTER",
+            "namedColors": {
+              "surface_container_high": "#fde3db",
+              "tertiary_container": "#00a7cb",
+              "surface_container": "#ffe9e3",
+              "on_secondary_fixed": "#2e004e",
+              "outline_variant": "#e1bfb5",
+              "on_tertiary_container": "#003744",
+              "surface_dim": "#eed5cd",
+              "on_primary_container": "#5f1900",
+              "on_background": "#261814",
+              "glass-surface": "rgba(255, 255, 255, 0.7)",
+              "skill-writing": "#FB8B24",
+              "inverse_on_surface": "#ffede8",
+              "surface_container_lowest": "#ffffff",
+              "secondary_fixed": "#f2daff",
+              "background": "#fff8f6",
+              "on_secondary_container": "#fffbff",
+              "on_secondary_fixed_variant": "#6b00af",
+              "on_error_container": "#93000a",
+              "skill-speaking": "#B5179E",
+              "primary": "#ab3500",
+              "on_surface_variant": "#594139",
+              "on_error": "#ffffff",
+              "surface": "#fff8f6",
+              "tertiary": "#00677e",
+              "surface_container_highest": "#f7ddd5",
+              "tertiary_fixed_dim": "#59d5fb",
+              "error": "#ba1a1a",
+              "on_primary_fixed_variant": "#832600",
+              "secondary": "#8429c8",
+              "secondary_container": "#9e49e3",
+              "inverse_primary": "#ffb59d",
+              "on_primary_fixed": "#390c00",
+              "primary_fixed": "#ffdbd0",
+              "on_tertiary_fixed_variant": "#004e60",
+              "background-canvas": "#F8F9FA",
+              "error_container": "#ffdad6",
+              "tertiary_fixed": "#b5ebff",
+              "on_surface": "#261814",
+              "surface_container_low": "#fff1ed",
+              "outline": "#8d7168",
+              "surface_tint": "#ab3500",
+              "surface_variant": "#f7ddd5",
+              "skill-listening": "#4CC9F0",
+              "surface_bright": "#fff8f6",
+              "primary_container": "#ff6b35",
+              "on_primary": "#ffffff",
+              "primary_fixed_dim": "#ffb59d",
+              "secondary_fixed_dim": "#e0b6ff",
+              "on_tertiary": "#ffffff",
+              "on_secondary": "#ffffff",
+              "on_tertiary_fixed": "#001f28",
+              "skill-reading": "#4361EE",
+              "inverse_surface": "#3c2d28"
+            },
+            "designMd": "---\nname: Vibrant Scholastic\ncolors:\n  surface: '#fff8f6'\n  surface-dim: '#eed5cd'\n  surface-bright: '#fff8f6'\n  surface-container-lowest: '#ffffff'\n  surface-container-low: '#fff1ed'\n  surface-container: '#ffe9e3'\n  surface-container-high: '#fde3db'\n  surface-container-highest: '#f7ddd5'\n  on-surface: '#261814'\n  on-surface-variant: '#594139'\n  inverse-surface: '#3c2d28'\n  inverse-on-surface: '#ffede8'\n  outline: '#8d7168'\n  outline-variant: '#e1bfb5'\n  surface-tint: '#ab3500'\n  primary: '#ab3500'\n  on-primary: '#ffffff'\n  primary-container: '#ff6b35'\n  on-primary-container: '#5f1900'\n  inverse-primary: '#ffb59d'\n  secondary: '#8429c8'\n  on-secondary: '#ffffff'\n  secondary-container: '#9e49e3'\n  on-secondary-container: '#fffbff'\n  tertiary: '#00677e'\n  on-tertiary: '#ffffff'\n  tertiary-container: '#00a7cb'\n  on-tertiary-container: '#003744'\n  error: '#ba1a1a'\n  on-error: '#ffffff'\n  error-container: '#ffdad6'\n  on-error-container: '#93000a'\n  primary-fixed: '#ffdbd0'\n  primary-fixed-dim: '#ffb59d'\n  on-primary-fixed: '#390c00'\n  on-primary-fixed-variant: '#832600'\n  secondary-fixed: '#f2daff'\n  secondary-fixed-dim: '#e0b6ff'\n  on-secondary-fixed: '#2e004e'\n  on-secondary-fixed-variant: '#6b00af'\n  tertiary-fixed: '#b5ebff'\n  tertiary-fixed-dim: '#59d5fb'\n  on-tertiary-fixed: '#001f28'\n  on-tertiary-fixed-variant: '#004e60'\n  background: '#fff8f6'\n  on-background: '#261814'\n  surface-variant: '#f7ddd5'\n  skill-reading: '#4361EE'\n  skill-listening: '#4CC9F0'\n  skill-writing: '#FB8B24'\n  skill-speaking: '#B5179E'\n  background-canvas: '#F8F9FA'\n  glass-surface: rgba(255, 255, 255, 0.7)\ntypography:\n  display-lg:\n    fontFamily: Lexend\n    fontSize: 48px\n    fontWeight: '700'\n    lineHeight: 56px\n    letterSpacing: -0.02em\n  display-lg-mobile:\n    fontFamily: Lexend\n    fontSize: 32px\n    fontWeight: '700'\n    lineHeight: 40px\n    letterSpacing: -0.01em\n  headline-md:\n    fontFamily: Lexend\n    fontSize: 24px\n    fontWeight: '600'\n    lineHeight: 32px\n  title-sm:\n    fontFamily: Lexend\n    fontSize: 18px\n    fontWeight: '600'\n    lineHeight: 24px\n  body-md:\n    fontFamily: Inter\n    fontSize: 16px\n    fontWeight: '400'\n    lineHeight: 24px\n  body-sm:\n    fontFamily: Inter\n    fontSize: 14px\n    fontWeight: '400'\n    lineHeight: 20px\n  label-caps:\n    fontFamily: Inter\n    fontSize: 12px\n    fontWeight: '700'\n    lineHeight: 16px\n    letterSpacing: 0.05em\nrounded:\n  sm: 0.25rem\n  DEFAULT: 0.5rem\n  md: 0.75rem\n  lg: 1rem\n  xl: 1.5rem\n  full: 9999px\nspacing:\n  unit: 4px\n  container-margin: 24px\n  gutter: 16px\n  bento-gap: 12px\n  section-padding: 32px\n---\n\n## Brand & Style\n\nThe design system is built on a \"delightful utility\" philosophy, blending the high-energy engagement of a premium consumer game with the structured reliability of an academic trainer. It targets ambitious English learners who require a professional edge but crave a frictionless, modern experience.\n\nThe visual style is a hybrid of **Glassmorphism** and **Bento-box** layouts. It utilizes translucent surfaces, vibrant background blurs, and a structured grid to organize complex learning data into digestible, \"snackable\" modules. The atmosphere is encouraging and airy, using depth and soft lighting to reduce the cognitive load of intensive study.\n\n**Key Principles:**\n- **Encouragement through Clarity:** High-contrast typography and clear progress indicators celebrate small wins.\n- **Adaptive Vibe:** The interface supports a \"Playful\" mode (heavy on blurs and motion) and a \"Focused\" mode (cleaner, static surfaces).\n- **Gamified Precision:** Use physical metaphors (rounded containers, tactile buttons) to make digital exercises feel tangible.\n\n## Colors\n\nThe palette is anchored by a warm, high-energy **Sunset Orange** as the primary action color. This is balanced by a deep **Electric Violet** for secondary branding elements. \n\nA functional \"Skill Spectrum\" is used for categorization:\n- **Reading (Blue):** Trusted and calm.\n- **Listening (Teal):** Fresh and clear.\n- **Writing (Amber):** Focused and warm.\n- **Speaking (Purple):** Expressive and bold.\n\nThe background should remain a clean, off-white (`#F8F9FA`) to allow these vibrant colors and glass effects to pop. In \"Playful\" mode, subtle, low-opacity radial gradients of the skill colors should be used as background blurs behind the main content area to create depth.\n\n## Typography\n\nThe system uses **Lexend** for all headings and display text to leverage its friendly, accessible character and rhythmic spacing, which aids readability for language learners. **Inter** is used for body text and labels to ensure maximum legibility during long-form reading and exercises.\n\n- **Headlines:** Use Bold (700) or Semi-Bold (600) weights to create a strong personality.\n- **Micro-copy:** Labels for streaks or metadata should use the `label-caps` style for clear distinction from instructional content.\n- **Instructional Text:** Grammar rules or AI explanations should always be set in `body-md` with generous line-height to prevent eye fatigue.\n\n## Layout & Spacing\n\nThe layout follows a **Fluid Bento-box** model. Elements are housed in distinct, modular containers that adapt to the screen size while maintaining a consistent gap.\n\n- **Web/Desktop:** A 12-column grid with a maximum container width of 1280px. Content is organized into modular cards of varying widths (e.g., a 2/3 width card for the \"Today's Lesson\" and a 1/3 width card for \"Current Streak\").\n- **Mobile:** A single-column flow with 24px side margins. Bento cards stack vertically, but progress chips and small metrics may sit side-by-side.\n- **Rhythm:** All spacing (padding, margins, gaps) must be a multiple of 4px. Use `bento-gap` (12px) for internal spacing between modules to keep the interface tight and energetic.\n\n## Elevation & Depth\n\nDepth is achieved through a \"Glass-Layer\" hierarchy rather than traditional heavy shadows.\n\n1.  **Level 0 (Canvas):** The base background with subtle colorful blurs.\n2.  **Level 1 (Bento Cards):** Semi-transparent white surfaces (`glass-surface`) with a 1px white inner stroke and a soft, highly-diffused ambient shadow (15% opacity of the skill color).\n3.  **Level 2 (Active/Floating):** Streak chips and hover states. These use a slightly higher opacity and a subtle backdrop blur (12px to 20px) to appear lifted above the bento grid.\n4.  **Level 3 (Overlays):** Modal feedback and Level-up cards. These use a darker backdrop blur on the canvas behind them to focus all attention on the achievement.\n\n## Shapes\n\nThe shape language is ultra-soft and approachable. \n- **Bento Cards:** Use `rounded-xl` (1.5rem) to create a friendly, modern container feel.\n- **Input Fields & Buttons:** Use `rounded-lg` (1rem) for a tactile, \"squishy\" appearance.\n- **Chips & Tags:** Always use pill-shaped (fully rounded) ends to distinguish them from structural elements.\n- **Progress Rings:** Use heavy stroke weights (8px-12px) with rounded caps to emphasize the fluid, game-like nature of the progress.\n\n## Components\n\n### Buttons\n- **Primary:** High-contrast Sunset Orange with a subtle bottom-heavy shadow to make it feel clickable. White text.\n- **Skill Buttons:** Use the designated skill color as the background.\n\n### Glass Cards\n- All bento modules must use the glass effect: `backdrop-filter: blur(16px)`. Include a very fine 1px border (`rgba(255,255,255,0.4)`) to define the edges against the colorful background blurs.\n\n### Progress Rings\n- Concentric rings for multi-skill tracking. Use the skill colors for the filled portion and a very light version of the same hue (10% opacity) for the track.\n\n### Streak Chips\n- Floating pill-shaped elements with a flame icon (`🔥`). These should have a slight \"pulse\" animation in Playful mode and use a vibrant gradient from Sunset Orange to Brand Red.\n\n### Input Fields\n- Soft, off-white backgrounds that turn into a 2px colored border matching the current skill category when focused.\n\n### Lists & Exercises\n- Exercise items should use a \"Pressed\" state instead of a hover state on mobile, providing haptic-like visual feedback through scale (shrinking slightly by 2%).",
+            "colorVariant": "FIDELITY",
+            "overridePrimaryColor": "#ff6b35",
+            "overrideSecondaryColor": "#7209b7",
+            "spacingScale": 2,
+            "typography": {
+              "display-lg-mobile": {
+                "fontFamily": "Lexend",
+                "fontSize": "32px",
+                "fontWeight": "700",
+                "lineHeight": "40px",
+                "letterSpacing": "-0.01em"
+              },
+              "display-lg": {
+                "fontFamily": "Lexend",
+                "fontSize": "48px",
+                "fontWeight": "700",
+                "lineHeight": "56px",
+                "letterSpacing": "-0.02em"
+              },
+              "headline-md": {
+                "fontFamily": "Lexend",
+                "fontSize": "24px",
+                "fontWeight": "600",
+                "lineHeight": "32px"
+              },
+              "title-sm": {
+                "fontFamily": "Lexend",
+                "fontSize": "18px",
+                "fontWeight": "600",
+                "lineHeight": "24px"
+              },
+              "body-md": {
+                "fontFamily": "Inter",
+                "fontSize": "16px",
+                "fontWeight": "400",
+                "lineHeight": "24px"
+              },
+              "body-sm": {
+                "fontFamily": "Inter",
+                "fontSize": "14px",
+                "fontWeight": "400",
+                "lineHeight": "20px"
+              },
+              "label-caps": {
+                "fontFamily": "Inter",
+                "fontSize": "12px",
+                "fontWeight": "700",
+                "lineHeight": "16px",
+                "letterSpacing": "0.05em"
+              }
+            },
+            "spacing": {
+              "bento-gap": "12px",
+              "container-margin": "24px",
+              "unit": "4px",
+              "section-padding": "32px",
+              "gutter": "16px"
+            },
+            "headlineFontFamily": "Lexend",
+            "bodyFontFamily": "Inter",
+            "labelFontFamily": "Inter"
+          }
+        },
+        "version": "1"
+      }
+    },
+    {
+      "screenshot": {
+        "name": "projects/18030079416844861292/files/3fcac3e53ec041ef8106b29ff92bee02",
+        "downloadUrl": "https://lh3.googleusercontent.com/aida/AP1WRLuADVirfOBuC2J2CBq3SKWq8d0sPha-ICK2GGhr5K0Ur5QOJs3DKda-ImcIDHoNbqLGn6swPJ8gznialZSdPbAGoRqpfUqdihCAQL__cuh4MzCkfROxFMNDxTXGcdv4C106wviDTLMbegv1aGTbRoYuPhVTNpfqyJL4YMlrMZ8Jr9rGvN19OnvDYPrpq7ZEmxQfPtmlMkTAOLZ1xe5sdrr5urTv7R063ZiZuGAIbcfIjty1UpRsP0dcj0mQ"
+      },
+      "htmlCode": {
+        "name": "projects/18030079416844861292/files/12832ea64ae84059bafb1418d5a7efbf",
+        "downloadUrl": "https://contribution.usercontent.google.com/download?c=CgthaWRhX2NvZGVmeBJ8Eh1hcHBfY29tcGFuaW9uX2dlbmVyYXRlZF9maWxlcxpbCiVodG1sXzZmZmIxZjdmNzJhMDRjOTg4NzBmOWQwMjNlNDNiMzQzEgsSBxDCjbe9tRsYAZIBJAoKcHJvamVjdF9pZBIWQhQxODAzMDA3OTQxNjg0NDg2MTI5Mg&filename=&opi=89354086",
+        "mimeType": "text/html"
+      },
+      "id": "bc957b7f3d804daca8232c375a2d99ad",
+      "generatedBy": "figaro_agent",
+      "width": "2560",
+      "height": "2048",
+      "title": "Teacher Dashboard: Class Overview",
+      "prompt": "A professional teacher's dashboard for LinguaLoop. It should feature a class roster overview with student progress metrics (CEFR levels across Reading, Writing, Listening, Speaking), activity status, and engagement levels. Include a 'Class Overview' section with average progress charts, a 'Needs Attention' list for students who are falling behind, and a way to view individual student details. The design should remain consistent with the 'Vibrant Scholastic' theme but feel more administrative and data-rich. include a navigation sidebar with 'Overview', 'Classes', 'Assignments', and 'Reports'.",
+      "name": "projects/18030079416844861292/screens/bc957b7f3d804daca8232c375a2d99ad",
+      "theme": {
+        "colorMode": "LIGHT",
+        "font": "LEXEND",
+        "roundness": "ROUND_EIGHT",
+        "customColor": "#ff6b35",
+        "headlineFont": "LEXEND",
+        "bodyFont": "INTER",
+        "labelFont": "INTER",
+        "namedColors": {
+          "inverse_surface": "#3c2d28",
+          "on_secondary": "#ffffff",
+          "on_tertiary_fixed": "#001f28",
+          "skill-reading": "#4361EE",
+          "on_tertiary": "#ffffff",
+          "secondary_fixed_dim": "#e0b6ff",
+          "primary_fixed_dim": "#ffb59d",
+          "primary_container": "#ff6b35",
+          "on_primary": "#ffffff",
+          "surface_bright": "#fff8f6",
+          "skill-listening": "#4CC9F0",
+          "surface_variant": "#f7ddd5",
+          "surface_tint": "#ab3500",
+          "outline": "#8d7168",
+          "surface_container_low": "#fff1ed",
+          "on_surface": "#261814",
+          "tertiary_fixed": "#b5ebff",
+          "error_container": "#ffdad6",
+          "background-canvas": "#F8F9FA",
+          "on_tertiary_fixed_variant": "#004e60",
+          "primary_fixed": "#ffdbd0",
+          "on_primary_fixed": "#390c00",
+          "inverse_primary": "#ffb59d",
+          "secondary": "#8429c8",
+          "secondary_container": "#9e49e3",
+          "on_primary_fixed_variant": "#832600",
+          "error": "#ba1a1a",
+          "tertiary_fixed_dim": "#59d5fb",
+          "surface_container_highest": "#f7ddd5",
+          "tertiary": "#00677e",
+          "surface": "#fff8f6",
+          "on_surface_variant": "#594139",
+          "on_error": "#ffffff",
+          "primary": "#ab3500",
+          "skill-speaking": "#B5179E",
+          "on_error_container": "#93000a",
+          "on_secondary_container": "#fffbff",
+          "on_secondary_fixed_variant": "#6b00af",
+          "background": "#fff8f6",
+          "secondary_fixed": "#f2daff",
+          "surface_container_lowest": "#ffffff",
+          "inverse_on_surface": "#ffede8",
+          "skill-writing": "#FB8B24",
+          "glass-surface": "rgba(255, 255, 255, 0.7)",
+          "on_background": "#261814",
+          "on_primary_container": "#5f1900",
+          "surface_dim": "#eed5cd",
+          "on_tertiary_container": "#003744",
+          "outline_variant": "#e1bfb5",
+          "on_secondary_fixed": "#2e004e",
+          "surface_container": "#ffe9e3",
+          "tertiary_container": "#00a7cb",
+          "surface_container_high": "#fde3db"
+        },
+        "colorVariant": "FIDELITY",
+        "overridePrimaryColor": "#ff6b35",
+        "overrideSecondaryColor": "#7209b7",
+        "spacingScale": 2,
+        "typography": {
+          "headline-md": {
+            "fontFamily": "Lexend",
+            "fontSize": "24px",
+            "fontWeight": "600",
+            "lineHeight": "32px"
+          },
+          "display-lg-mobile": {
+            "fontFamily": "Lexend",
+            "fontSize": "32px",
+            "fontWeight": "700",
+            "lineHeight": "40px",
+            "letterSpacing": "-0.01em"
+          },
+          "display-lg": {
+            "fontFamily": "Lexend",
+            "fontSize": "48px",
+            "fontWeight": "700",
+            "lineHeight": "56px",
+            "letterSpacing": "-0.02em"
+          },
+          "label-caps": {
+            "fontFamily": "Inter",
+            "fontSize": "12px",
+            "fontWeight": "700",
+            "lineHeight": "16px",
+            "letterSpacing": "0.05em"
+          },
+          "body-sm": {
+            "fontFamily": "Inter",
+            "fontSize": "14px",
+            "fontWeight": "400",
+            "lineHeight": "20px"
+          },
+          "body-md": {
+            "fontFamily": "Inter",
+            "fontSize": "16px",
+            "fontWeight": "400",
+            "lineHeight": "24px"
+          },
+          "title-sm": {
+            "fontFamily": "Lexend",
+            "fontSize": "18px",
+            "fontWeight": "600",
+            "lineHeight": "24px"
+          }
+        },
+        "spacing": {
+          "container-margin": "24px",
+          "unit": "4px",
+          "section-padding": "32px",
+          "gutter": "16px",
+          "bento-gap": "12px"
+        },
+        "headlineFontFamily": "Lexend",
+        "bodyFontFamily": "Inter",
+        "labelFontFamily": "Inter"
+      },
+      "deviceType": "DESKTOP",
+      "screenType": "DESIGN",
+      "screenMetadata": {
+        "agentType": "PRO_AGENT",
+        "status": "COMPLETE"
+      },
+      "designSystem": {
+        "name": "assets/6091bec06c6b4711a575555e35513e34",
+        "designSystem": {
+          "displayName": "Vibrant Scholastic",
+          "styleGuidelines": "## Brand & Style\n\nThe design system is built on a \"delightful utility\" philosophy, blending the high-energy engagement of a premium consumer game with the structured reliability of an academic trainer. It targets ambitious English learners who require a professional edge but crave a frictionless, modern experience.\n\nThe visual style is a hybrid of **Glassmorphism** and **Bento-box** layouts. It utilizes translucent surfaces, vibrant background blurs, and a structured grid to organize complex learning data into digestible, \"snackable\" modules. The atmosphere is encouraging and airy, using depth and soft lighting to reduce the cognitive load of intensive study.\n\n**Key Principles:**\n- **Encouragement through Clarity:** High-contrast typography and clear progress indicators celebrate small wins.\n- **Adaptive Vibe:** The interface supports a \"Playful\" mode (heavy on blurs and motion) and a \"Focused\" mode (cleaner, static surfaces).\n- **Gamified Precision:** Use physical metaphors (rounded containers, tactile buttons) to make digital exercises feel tangible.\n\n## Layout & Spacing\n\nThe layout follows a **Fluid Bento-box** model. Elements are housed in distinct, modular containers that adapt to the screen size while maintaining a consistent gap.\n\n- **Web/Desktop:** A 12-column grid with a maximum container width of 1280px. Content is organized into modular cards of varying widths (e.g., a 2/3 width card for the \"Today's Lesson\" and a 1/3 width card for \"Current Streak\").\n- **Mobile:** A single-column flow with 24px side margins. Bento cards stack vertically, but progress chips and small metrics may sit side-by-side.\n- **Rhythm:** All spacing (padding, margins, gaps) must be a multiple of 4px. Use `bento-gap` (12px) for internal spacing between modules to keep the interface tight and energetic.\n\n## Elevation & Depth\n\nDepth is achieved through a \"Glass-Layer\" hierarchy rather than traditional heavy shadows.\n\n1.  **Level 0 (Canvas):** The base background with subtle colorful blurs.\n2.  **Level 1 (Bento Cards):** Semi-transparent white surfaces (`glass-surface`) with a 1px white inner stroke and a soft, highly-diffused ambient shadow (15% opacity of the skill color).\n3.  **Level 2 (Active/Floating):** Streak chips and hover states. These use a slightly higher opacity and a subtle backdrop blur (12px to 20px) to appear lifted above the bento grid.\n4.  **Level 3 (Overlays):** Modal feedback and Level-up cards. These use a darker backdrop blur on the canvas behind them to focus all attention on the achievement.\n\n## Components\n\n### Buttons\n- **Primary:** High-contrast Sunset Orange with a subtle bottom-heavy shadow to make it feel clickable. White text.\n- **Skill Buttons:** Use the designated skill color as the background.\n\n### Glass Cards\n- All bento modules must use the glass effect: `backdrop-filter: blur(16px)`. Include a very fine 1px border (`rgba(255,255,255,0.4)`) to define the edges against the colorful background blurs.\n\n### Progress Rings\n- Concentric rings for multi-skill tracking. Use the skill colors for the filled portion and a very light version of the same hue (10% opacity) for the track.\n\n### Streak Chips\n- Floating pill-shaped elements with a flame icon (`🔥`). These should have a slight \"pulse\" animation in Playful mode and use a vibrant gradient from Sunset Orange to Brand Red.\n\n### Input Fields\n- Soft, off-white backgrounds that turn into a 2px colored border matching the current skill category when focused.\n\n### Lists & Exercises\n- Exercise items should use a \"Pressed\" state instead of a hover state on mobile, providing haptic-like visual feedback through scale (shrinking slightly by 2%).",
+          "theme": {
+            "colorMode": "LIGHT",
+            "font": "LEXEND",
+            "roundness": "ROUND_EIGHT",
+            "customColor": "#ff6b35",
+            "headlineFont": "LEXEND",
+            "bodyFont": "INTER",
+            "labelFont": "INTER",
+            "namedColors": {
+              "on_error": "#ffffff",
+              "on_surface_variant": "#594139",
+              "surface": "#fff8f6",
+              "tertiary": "#00677e",
+              "surface_container_highest": "#f7ddd5",
+              "tertiary_fixed_dim": "#59d5fb",
+              "on_error_container": "#93000a",
+              "skill-speaking": "#B5179E",
+              "primary": "#ab3500",
+              "background": "#fff8f6",
+              "secondary_fixed": "#f2daff",
+              "on_secondary_fixed_variant": "#6b00af",
+              "on_secondary_container": "#fffbff",
+              "skill-writing": "#FB8B24",
+              "inverse_on_surface": "#ffede8",
+              "surface_container_lowest": "#ffffff",
+              "on_background": "#261814",
+              "glass-surface": "rgba(255, 255, 255, 0.7)",
+              "on_tertiary_container": "#003744",
+              "surface_dim": "#eed5cd",
+              "on_primary_container": "#5f1900",
+              "surface_container": "#ffe9e3",
+              "on_secondary_fixed": "#2e004e",
+              "outline_variant": "#e1bfb5",
+              "surface_container_high": "#fde3db",
+              "tertiary_container": "#00a7cb",
+              "skill-reading": "#4361EE",
+              "on_tertiary_fixed": "#001f28",
+              "on_secondary": "#ffffff",
+              "inverse_surface": "#3c2d28",
+              "primary_fixed_dim": "#ffb59d",
+              "secondary_fixed_dim": "#e0b6ff",
+              "on_tertiary": "#ffffff",
+              "surface_bright": "#fff8f6",
+              "primary_container": "#ff6b35",
+              "on_primary": "#ffffff",
+              "surface_variant": "#f7ddd5",
+              "skill-listening": "#4CC9F0",
+              "on_surface": "#261814",
+              "surface_container_low": "#fff1ed",
+              "outline": "#8d7168",
+              "surface_tint": "#ab3500",
+              "on_primary_fixed": "#390c00",
+              "primary_fixed": "#ffdbd0",
+              "on_tertiary_fixed_variant": "#004e60",
+              "error_container": "#ffdad6",
+              "background-canvas": "#F8F9FA",
+              "tertiary_fixed": "#b5ebff",
+              "on_primary_fixed_variant": "#832600",
+              "secondary": "#8429c8",
+              "secondary_container": "#9e49e3",
+              "inverse_primary": "#ffb59d",
+              "error": "#ba1a1a"
+            },
+            "designMd": "---\nname: Vibrant Scholastic\ncolors:\n  surface: '#fff8f6'\n  surface-dim: '#eed5cd'\n  surface-bright: '#fff8f6'\n  surface-container-lowest: '#ffffff'\n  surface-container-low: '#fff1ed'\n  surface-container: '#ffe9e3'\n  surface-container-high: '#fde3db'\n  surface-container-highest: '#f7ddd5'\n  on-surface: '#261814'\n  on-surface-variant: '#594139'\n  inverse-surface: '#3c2d28'\n  inverse-on-surface: '#ffede8'\n  outline: '#8d7168'\n  outline-variant: '#e1bfb5'\n  surface-tint: '#ab3500'\n  primary: '#ab3500'\n  on-primary: '#ffffff'\n  primary-container: '#ff6b35'\n  on-primary-container: '#5f1900'\n  inverse-primary: '#ffb59d'\n  secondary: '#8429c8'\n  on-secondary: '#ffffff'\n  secondary-container: '#9e49e3'\n  on-secondary-container: '#fffbff'\n  tertiary: '#00677e'\n  on-tertiary: '#ffffff'\n  tertiary-container: '#00a7cb'\n  on-tertiary-container: '#003744'\n  error: '#ba1a1a'\n  on-error: '#ffffff'\n  error-container: '#ffdad6'\n  on-error-container: '#93000a'\n  primary-fixed: '#ffdbd0'\n  primary-fixed-dim: '#ffb59d'\n  on-primary-fixed: '#390c00'\n  on-primary-fixed-variant: '#832600'\n  secondary-fixed: '#f2daff'\n  secondary-fixed-dim: '#e0b6ff'\n  on-secondary-fixed: '#2e004e'\n  on-secondary-fixed-variant: '#6b00af'\n  tertiary-fixed: '#b5ebff'\n  tertiary-fixed-dim: '#59d5fb'\n  on-tertiary-fixed: '#001f28'\n  on-tertiary-fixed-variant: '#004e60'\n  background: '#fff8f6'\n  on-background: '#261814'\n  surface-variant: '#f7ddd5'\n  skill-reading: '#4361EE'\n  skill-listening: '#4CC9F0'\n  skill-writing: '#FB8B24'\n  skill-speaking: '#B5179E'\n  background-canvas: '#F8F9FA'\n  glass-surface: rgba(255, 255, 255, 0.7)\ntypography:\n  display-lg:\n    fontFamily: Lexend\n    fontSize: 48px\n    fontWeight: '700'\n    lineHeight: 56px\n    letterSpacing: -0.02em\n  display-lg-mobile:\n    fontFamily: Lexend\n    fontSize: 32px\n    fontWeight: '700'\n    lineHeight: 40px\n    letterSpacing: -0.01em\n  headline-md:\n    fontFamily: Lexend\n    fontSize: 24px\n    fontWeight: '600'\n    lineHeight: 32px\n  title-sm:\n    fontFamily: Lexend\n    fontSize: 18px\n    fontWeight: '600'\n    lineHeight: 24px\n  body-md:\n    fontFamily: Inter\n    fontSize: 16px\n    fontWeight: '400'\n    lineHeight: 24px\n  body-sm:\n    fontFamily: Inter\n    fontSize: 14px\n    fontWeight: '400'\n    lineHeight: 20px\n  label-caps:\n    fontFamily: Inter\n    fontSize: 12px\n    fontWeight: '700'\n    lineHeight: 16px\n    letterSpacing: 0.05em\nrounded:\n  sm: 0.25rem\n  DEFAULT: 0.5rem\n  md: 0.75rem\n  lg: 1rem\n  xl: 1.5rem\n  full: 9999px\nspacing:\n  unit: 4px\n  container-margin: 24px\n  gutter: 16px\n  bento-gap: 12px\n  section-padding: 32px\n---\n\n## Brand & Style\n\nThe design system is built on a \"delightful utility\" philosophy, blending the high-energy engagement of a premium consumer game with the structured reliability of an academic trainer. It targets ambitious English learners who require a professional edge but crave a frictionless, modern experience.\n\nThe visual style is a hybrid of **Glassmorphism** and **Bento-box** layouts. It utilizes translucent surfaces, vibrant background blurs, and a structured grid to organize complex learning data into digestible, \"snackable\" modules. The atmosphere is encouraging and airy, using depth and soft lighting to reduce the cognitive load of intensive study.\n\n**Key Principles:**\n- **Encouragement through Clarity:** High-contrast typography and clear progress indicators celebrate small wins.\n- **Adaptive Vibe:** The interface supports a \"Playful\" mode (heavy on blurs and motion) and a \"Focused\" mode (cleaner, static surfaces).\n- **Gamified Precision:** Use physical metaphors (rounded containers, tactile buttons) to make digital exercises feel tangible.\n\n## Colors\n\nThe palette is anchored by a warm, high-energy **Sunset Orange** as the primary action color. This is balanced by a deep **Electric Violet** for secondary branding elements. \n\nA functional \"Skill Spectrum\" is used for categorization:\n- **Reading (Blue):** Trusted and calm.\n- **Listening (Teal):** Fresh and clear.\n- **Writing (Amber):** Focused and warm.\n- **Speaking (Purple):** Expressive and bold.\n\nThe background should remain a clean, off-white (`#F8F9FA`) to allow these vibrant colors and glass effects to pop. In \"Playful\" mode, subtle, low-opacity radial gradients of the skill colors should be used as background blurs behind the main content area to create depth.\n\n## Typography\n\nThe system uses **Lexend** for all headings and display text to leverage its friendly, accessible character and rhythmic spacing, which aids readability for language learners. **Inter** is used for body text and labels to ensure maximum legibility during long-form reading and exercises.\n\n- **Headlines:** Use Bold (700) or Semi-Bold (600) weights to create a strong personality.\n- **Micro-copy:** Labels for streaks or metadata should use the `label-caps` style for clear distinction from instructional content.\n- **Instructional Text:** Grammar rules or AI explanations should always be set in `body-md` with generous line-height to prevent eye fatigue.\n\n## Layout & Spacing\n\nThe layout follows a **Fluid Bento-box** model. Elements are housed in distinct, modular containers that adapt to the screen size while maintaining a consistent gap.\n\n- **Web/Desktop:** A 12-column grid with a maximum container width of 1280px. Content is organized into modular cards of varying widths (e.g., a 2/3 width card for the \"Today's Lesson\" and a 1/3 width card for \"Current Streak\").\n- **Mobile:** A single-column flow with 24px side margins. Bento cards stack vertically, but progress chips and small metrics may sit side-by-side.\n- **Rhythm:** All spacing (padding, margins, gaps) must be a multiple of 4px. Use `bento-gap` (12px) for internal spacing between modules to keep the interface tight and energetic.\n\n## Elevation & Depth\n\nDepth is achieved through a \"Glass-Layer\" hierarchy rather than traditional heavy shadows.\n\n1.  **Level 0 (Canvas):** The base background with subtle colorful blurs.\n2.  **Level 1 (Bento Cards):** Semi-transparent white surfaces (`glass-surface`) with a 1px white inner stroke and a soft, highly-diffused ambient shadow (15% opacity of the skill color).\n3.  **Level 2 (Active/Floating):** Streak chips and hover states. These use a slightly higher opacity and a subtle backdrop blur (12px to 20px) to appear lifted above the bento grid.\n4.  **Level 3 (Overlays):** Modal feedback and Level-up cards. These use a darker backdrop blur on the canvas behind them to focus all attention on the achievement.\n\n## Shapes\n\nThe shape language is ultra-soft and approachable. \n- **Bento Cards:** Use `rounded-xl` (1.5rem) to create a friendly, modern container feel.\n- **Input Fields & Buttons:** Use `rounded-lg` (1rem) for a tactile, \"squishy\" appearance.\n- **Chips & Tags:** Always use pill-shaped (fully rounded) ends to distinguish them from structural elements.\n- **Progress Rings:** Use heavy stroke weights (8px-12px) with rounded caps to emphasize the fluid, game-like nature of the progress.\n\n## Components\n\n### Buttons\n- **Primary:** High-contrast Sunset Orange with a subtle bottom-heavy shadow to make it feel clickable. White text.\n- **Skill Buttons:** Use the designated skill color as the background.\n\n### Glass Cards\n- All bento modules must use the glass effect: `backdrop-filter: blur(16px)`. Include a very fine 1px border (`rgba(255,255,255,0.4)`) to define the edges against the colorful background blurs.\n\n### Progress Rings\n- Concentric rings for multi-skill tracking. Use the skill colors for the filled portion and a very light version of the same hue (10% opacity) for the track.\n\n### Streak Chips\n- Floating pill-shaped elements with a flame icon (`🔥`). These should have a slight \"pulse\" animation in Playful mode and use a vibrant gradient from Sunset Orange to Brand Red.\n\n### Input Fields\n- Soft, off-white backgrounds that turn into a 2px colored border matching the current skill category when focused.\n\n### Lists & Exercises\n- Exercise items should use a \"Pressed\" state instead of a hover state on mobile, providing haptic-like visual feedback through scale (shrinking slightly by 2%).",
+            "colorVariant": "FIDELITY",
+            "overridePrimaryColor": "#ff6b35",
+            "overrideSecondaryColor": "#7209b7",
+            "spacingScale": 2,
+            "typography": {
+              "display-lg-mobile": {
+                "fontFamily": "Lexend",
+                "fontSize": "32px",
+                "fontWeight": "700",
+                "lineHeight": "40px",
+                "letterSpacing": "-0.01em"
+              },
+              "display-lg": {
+                "fontFamily": "Lexend",
+                "fontSize": "48px",
+                "fontWeight": "700",
+                "lineHeight": "56px",
+                "letterSpacing": "-0.02em"
+              },
+              "headline-md": {
+                "fontFamily": "Lexend",
+                "fontSize": "24px",
+                "fontWeight": "600",
+                "lineHeight": "32px"
+              },
+              "title-sm": {
+                "fontFamily": "Lexend",
+                "fontSize": "18px",
+                "fontWeight": "600",
+                "lineHeight": "24px"
+              },
+              "label-caps": {
+                "fontFamily": "Inter",
+                "fontSize": "12px",
+                "fontWeight": "700",
+                "lineHeight": "16px",
+                "letterSpacing": "0.05em"
+              },
+              "body-sm": {
+                "fontFamily": "Inter",
+                "fontSize": "14px",
+                "fontWeight": "400",
+                "lineHeight": "20px"
+              },
+              "body-md": {
+                "fontFamily": "Inter",
+                "fontSize": "16px",
+                "fontWeight": "400",
+                "lineHeight": "24px"
+              }
+            },
+            "spacing": {
+              "bento-gap": "12px",
+              "unit": "4px",
+              "container-margin": "24px",
+              "gutter": "16px",
+              "section-padding": "32px"
+            },
+            "headlineFontFamily": "Lexend",
+            "bodyFontFamily": "Inter",
+            "labelFontFamily": "Inter"
+          }
+        },
+        "version": "1"
+      }
+    }
+  ]
+}

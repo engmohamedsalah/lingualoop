@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Practice - Writing + Feedback | LinguaLoop</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700&amp;family=Inter:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-tertiary-fixed-variant": "#004e60",
+                        "error": "#ba1a1a",
+                        "primary": "#ab3500",
+                        "surface-tint": "#ab3500",
+                        "tertiary-fixed": "#b5ebff",
+                        "on-secondary": "#ffffff",
+                        "skill-listening": "#4CC9F0",
+                        "secondary": "#8429c8",
+                        "surface-bright": "#fff8f6",
+                        "skill-reading": "#4361EE",
+                        "on-secondary-container": "#fffbff",
+                        "on-tertiary-fixed": "#001f28",
+                        "surface-container-low": "#fff1ed",
+                        "surface-container-highest": "#f7ddd5",
+                        "skill-writing": "#FB8B24",
+                        "outline": "#8d7168",
+                        "skill-speaking": "#B5179E",
+                        "on-surface-variant": "#594139",
+                        "tertiary": "#00677e",
+                        "background-canvas": "#F8F9FA",
+                        "on-tertiary-container": "#003744",
+                        "on-error-container": "#93000a",
+                        "on-error": "#ffffff",
+                        "on-primary": "#ffffff",
+                        "surface-container-lowest": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "inverse-surface": "#3c2d28",
+                        "background": "#fff8f6",
+                        "secondary-container": "#9e49e3",
+                        "tertiary-fixed-dim": "#59d5fb",
+                        "primary-container": "#ff6b35",
+                        "surface": "#fff8f6",
+                        "primary-fixed-dim": "#ffb59d",
+                        "on-surface": "#261814",
+                        "glass-surface": "rgba(255, 255, 255, 0.7)",
+                        "on-secondary-fixed-variant": "#6b00af",
+                        "secondary-fixed-dim": "#e0b6ff",
+                        "on-primary-container": "#5f1900",
+                        "surface-container": "#ffe9e3",
+                        "tertiary-container": "#00a7cb",
+                        "inverse-primary": "#ffb59d",
+                        "surface-container-high": "#fde3db",
+                        "inverse-on-surface": "#ffede8",
+                        "surface-dim": "#eed5cd",
+                        "on-secondary-fixed": "#2e004e",
+                        "on-primary-fixed-variant": "#832600",
+                        "surface-variant": "#f7ddd5",
+                        "on-tertiary": "#ffffff",
+                        "primary-fixed": "#ffdbd0",
+                        "on-primary-fixed": "#390c00",
+                        "secondary-fixed": "#f2daff",
+                        "outline-variant": "#e1bfb5",
+                        "on-background": "#261814"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "section-padding": "32px",
+                        "unit": "4px",
+                        "container-margin": "24px",
+                        "bento-gap": "12px",
+                        "gutter": "16px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Lexend"],
+                        "display-lg": ["Lexend"],
+                        "label-caps": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "display-lg-mobile": ["Lexend"],
+                        "title-sm": ["Lexend"],
+                        "body-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "label-caps": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "700" }],
+                        "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "display-lg-mobile": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+                        "title-sm": ["18px", { "lineHeight": "24px", "fontWeight": "600" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .glass-card {
+            background-color: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            box-shadow: 0 4px 6px -1px rgba(251, 139, 36, 0.15), 0 2px 4px -1px rgba(251, 139, 36, 0.1);
+        }
+        .blur-blob {
+            position: absolute;
+            filter: blur(80px);
+            z-index: -1;
+            opacity: 0.5;
+        }
+    </style>
+</head>
+<body class="bg-background-canvas text-on-surface font-body-md min-h-screen relative overflow-x-hidden flex flex-col md:flex-row">
+<!-- Decorative Blurs -->
+<div class="blur-blob bg-skill-writing w-96 h-96 rounded-full top-[-10%] left-[-10%]"></div>
+<div class="blur-blob bg-tertiary-fixed w-80 h-80 rounded-full bottom-[20%] right-[-5%] opacity-30"></div>
+<!-- SideNavBar (Desktop) -->
+<nav class="hidden lg:flex flex-col h-screen p-4 gap-2 bg-surface dark:bg-surface-dim docked left-0 h-full w-64 bg-surface-container-low border-r border-outline-variant shadow-md shrink-0 sticky top-0">
+<div class="flex flex-col items-center py-6 border-b border-outline-variant mb-4">
+<img class="w-16 h-16 rounded-full mb-3 object-cover shadow-sm bg-surface-container-highest" data-alt="A small, friendly 3D rendered mascot of a colorful parrot wearing reading glasses, sitting on a floating book. The lighting is bright and cheerful, set against a pristine white background. High quality, premium app icon aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBBvXuoroL44mReFZsP5Bc2UWunzSdREcbUDq-RA45v3MYW-jqO1tYinGoO2uE3LqBbkDP6B9EilckDapGVroTaJrutecikFoTGoFmFN13U8mpqak1ZwnywKRx1gBta1_4eCUgIucfIW-S83sSdCS6KLq0eLvQHqExf4HXoFxu0lGJ7ehjVOBXeSzQ0ATcsAY-Joih9C3FhfAxLxe0rq17PqSk6DSAWTDwR5XullaBKvHyDsGQcLDE-3wXz-0Hv91phUAbaUIPPhGit"/>
+<h1 class="text-title-sm font-headline-md text-primary font-bold">LinguaLoop</h1>
+<p class="text-body-sm font-body-sm text-on-surface-variant">Your English Journey</p>
+</div>
+<div class="flex flex-col gap-2 flex-grow">
+<a class="text-on-surface-variant flex items-center gap-3 px-4 py-3 hover:bg-surface-container-high rounded-xl transition-all hover:bg-surface-container-highest" href="#">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="text-label-caps font-label-caps">Home</span>
+</a>
+<a class="bg-primary-container text-on-primary-container rounded-xl flex items-center gap-3 px-4 py-3 scale-98 transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="menu_book">menu_book</span>
+<span class="text-label-caps font-label-caps font-bold">Study Plan</span>
+</a>
+<a class="text-on-surface-variant flex items-center gap-3 px-4 py-3 hover:bg-surface-container-high rounded-xl transition-all hover:bg-surface-container-highest" href="#">
+<span class="material-symbols-outlined" data-icon="leaderboard">leaderboard</span>
+<span class="text-label-caps font-label-caps">Progress</span>
+</a>
+<a class="text-on-surface-variant flex items-center gap-3 px-4 py-3 hover:bg-surface-container-high rounded-xl transition-all hover:bg-surface-container-highest" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="text-label-caps font-label-caps">Settings</span>
+</a>
+</div>
+<div class="mt-auto pt-4">
+<button class="w-full bg-primary text-on-primary rounded-xl py-3 px-4 text-label-caps font-label-caps font-bold shadow-[0_4px_0_0_#832600] active:translate-y-[4px] active:shadow-none transition-all">
+                Start Daily Lesson
+            </button>
+</div>
+</nav>
+<!-- TopAppBar (Mobile) -->
+<header class="fixed top-0 w-full z-50 flex justify-between items-center px-container-margin h-16 bg-glass-surface dark:bg-surface-dim/80 backdrop-blur-xl border-b border-white/40 shadow-sm lg:hidden">
+<h1 class="text-headline-md font-headline-md font-bold text-primary">LinguaLoop</h1>
+<div class="flex gap-4 text-primary">
+<span class="material-symbols-outlined hover:text-primary transition-colors cursor-pointer" data-icon="local_fire_department">local_fire_department</span>
+<span class="material-symbols-outlined hover:text-primary transition-colors cursor-pointer" data-icon="military_tech">military_tech</span>
+<span class="material-symbols-outlined hover:text-primary transition-colors cursor-pointer" data-icon="notifications">notifications</span>
+<img class="w-8 h-8 rounded-full border border-primary/20 object-cover" data-alt="A small circular user avatar showing a smiling person in a bright yellow sweater against a light blue background. High resolution, professional studio lighting, cheerful mood." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCALl3CK_dvqa2Ki7aa0v6YAy_a6pft7D99PVWGC9nRRMQlI3px_Ue5iPmQxx8dBldw6dohF2nwSnrAkSLFjj5rn8leX3EYYPnr9tEugoQcbrYzFBC8juWhAmPAIutWCW5JtovrgUET3kroEC_9XU4D6S_8oBRbOBW7QvMULIGYif86--oKzpvBpP-K6jYCxNIjOX3_efuelyTiyt7ifYUnnHaKm-41Ytt8HKlP_FmnDvHy9rXrVChwl8DUtgW0HZW4JKNKKzi0g2A3"/>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-1 w-full max-w-[1280px] mx-auto px-container-margin md:px-section-padding pt-24 lg:pt-8 pb-32 lg:pb-12 flex flex-col gap-bento-gap">
+<!-- Header Section -->
+<div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-4 gap-4">
+<div>
+<div class="flex items-center gap-2 mb-2">
+<span class="bg-skill-writing text-white text-label-caps font-label-caps px-2 py-1 rounded-md">Writing</span>
+<span class="text-body-sm font-body-sm text-on-surface-variant font-medium">Level A2</span>
+</div>
+<h2 class="text-headline-md lg:text-display-lg font-headline-md lg:font-display-lg text-on-surface">Writing Practice</h2>
+</div>
+<button class="flex items-center gap-2 text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined" data-icon="close">close</span>
+<span class="text-label-caps font-label-caps">Exit Exercise</span>
+</button>
+</div>
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-bento-gap">
+<!-- Left Column: Prompt & Editor (8 cols on lg) -->
+<div class="lg:col-span-8 flex flex-col gap-bento-gap">
+<!-- Prompt Card -->
+<div class="glass-card rounded-xl p-6">
+<h3 class="text-title-sm font-headline-md text-on-surface mb-2 flex items-center gap-2">
+<span class="material-symbols-outlined text-skill-writing" data-icon="lightbulb">lightbulb</span>
+                        Topic Prompt
+                    </h3>
+<p class="text-body-md font-body-md text-on-surface-variant mb-4 bg-surface-container-low p-4 rounded-lg border border-outline-variant/30">
+                        "Should cash disappear? Write a short paragraph sharing your opinion. Do you prefer using physical money or cards/phones to pay? Why?"
+                    </p>
+<div class="flex justify-between items-center text-body-sm font-body-sm text-on-surface-variant">
+<span>Target length: 50 - 100 words</span>
+<span class="bg-surface-container-highest px-3 py-1 rounded-full text-label-caps font-label-caps">Time limit: 10 mins</span>
+</div>
+</div>
+<!-- Editor / Review Area -->
+<div class="glass-card rounded-xl p-6 flex flex-col flex-grow min-h-[400px]">
+<div class="flex justify-between items-center mb-4 border-b border-outline-variant/30 pb-4">
+<h3 class="text-title-sm font-headline-md text-on-surface">Your Submission</h3>
+<div class="text-body-sm font-body-sm text-on-surface-variant font-medium flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]" data-icon="edit_note">edit_note</span>
+                            Word count: 68
+                        </div>
+</div>
+<!-- Submitted Text with Corrections -->
+<div class="prose prose-on-surface max-w-none text-body-md font-body-md leading-relaxed flex-grow">
+<p class="mb-4">
+                            I think cash should not disappear. It is very useful for <del class="text-error bg-error-container/30 px-1 rounded mx-1 line-through decoration-error">old people</del><ins class="text-tertiary bg-tertiary-fixed/40 px-1 rounded mx-1 no-underline font-medium border-b-2 border-tertiary">older people</ins> who don't know how to use phones for paying. Also, sometimes machines <del class="text-error bg-error-container/30 px-1 rounded mx-1 line-through decoration-error">is</del><ins class="text-tertiary bg-tertiary-fixed/40 px-1 rounded mx-1 no-underline font-medium border-b-2 border-tertiary">are</ins> broken in the shop and you need physical money. I prefer using my phone because it is <del class="text-error bg-error-container/30 px-1 rounded mx-1 line-through decoration-error">more easy</del><ins class="text-tertiary bg-tertiary-fixed/40 px-1 rounded mx-1 no-underline font-medium border-b-2 border-tertiary">easier</ins> and fast. But we still need cash for emergencies and small things.
+                        </p>
+</div>
+<!-- Action Buttons -->
+<div class="flex justify-end gap-3 mt-6 pt-6 border-t border-outline-variant/30">
+<button class="px-6 py-2 rounded-lg border border-outline text-on-surface-variant text-label-caps font-label-caps hover:bg-surface-container-low transition-colors flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]" data-icon="bookmark">bookmark</span>
+                            Save as note
+                        </button>
+<button class="px-6 py-2 rounded-lg bg-surface text-primary border border-primary text-label-caps font-label-caps hover:bg-primary-container hover:text-on-primary-container transition-colors flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]" data-icon="refresh">refresh</span>
+                            Retry
+                        </button>
+<button class="px-6 py-2 rounded-lg bg-primary text-on-primary text-label-caps font-label-caps shadow-[0_4px_0_0_#832600] active:translate-y-[4px] active:shadow-none transition-all flex items-center gap-2">
+                            Next Exercise
+                            <span class="material-symbols-outlined text-[18px]" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Right Column: Feedback Panel (4 cols on lg) -->
+<div class="lg:col-span-4 flex flex-col gap-bento-gap">
+<!-- Overall Score Card -->
+<div class="glass-card rounded-xl p-6 relative overflow-hidden">
+<div class="absolute top-0 right-0 w-32 h-32 bg-primary/10 rounded-full blur-2xl -mr-10 -mt-10"></div>
+<h3 class="text-title-sm font-headline-md text-on-surface mb-1 relative z-10">AI Feedback</h3>
+<p class="text-body-sm font-body-sm text-on-surface-variant mb-6 relative z-10">Analysis complete</p>
+<div class="flex flex-col items-center justify-center p-6 bg-surface-container-lowest rounded-xl border border-outline-variant/50 shadow-sm relative z-10">
+<div class="text-body-sm font-body-sm text-on-surface-variant font-medium uppercase tracking-widest mb-2">Estimated Band</div>
+<div class="text-[48px] leading-none font-display-lg text-primary mb-2">5.0</div>
+<div class="flex items-center gap-1 text-tertiary bg-tertiary-fixed/30 px-3 py-1 rounded-full text-label-caps font-label-caps">
+<span class="material-symbols-outlined text-[16px]" data-icon="trending_up">trending_up</span>
+                            Good progress
+                        </div>
+</div>
+</div>
+<!-- Criteria Bars -->
+<div class="glass-card rounded-xl p-6 flex-grow">
+<h4 class="text-body-md font-body-md font-bold text-on-surface mb-6">Detailed Criteria</h4>
+<div class="flex flex-col gap-5">
+<!-- Task Achievement -->
+<div>
+<div class="flex justify-between text-body-sm font-body-sm mb-2">
+<span class="text-on-surface-variant font-medium">Task Response</span>
+<span class="text-on-surface font-bold">5.5</span>
+</div>
+<div class="w-full bg-surface-container-highest rounded-full h-2">
+<div class="bg-skill-writing h-2 rounded-full" style="width: 55%"></div>
+</div>
+<p class="text-[12px] leading-tight text-on-surface-variant mt-2">You clearly answered the question, but could expand more on why cards are faster.</p>
+</div>
+<!-- Coherence -->
+<div>
+<div class="flex justify-between text-body-sm font-body-sm mb-2">
+<span class="text-on-surface-variant font-medium">Coherence</span>
+<span class="text-on-surface font-bold">5.0</span>
+</div>
+<div class="w-full bg-surface-container-highest rounded-full h-2">
+<div class="bg-skill-writing h-2 rounded-full opacity-80" style="width: 50%"></div>
+</div>
+<p class="text-[12px] leading-tight text-on-surface-variant mt-2">Good use of "Also" and "But". Try using more complex linking words like "However".</p>
+</div>
+<!-- Vocabulary -->
+<div>
+<div class="flex justify-between text-body-sm font-body-sm mb-2">
+<span class="text-on-surface-variant font-medium">Vocabulary</span>
+<span class="text-on-surface font-bold">4.5</span>
+</div>
+<div class="w-full bg-surface-container-highest rounded-full h-2">
+<div class="bg-skill-writing h-2 rounded-full opacity-60" style="width: 45%"></div>
+</div>
+<p class="text-[12px] leading-tight text-on-surface-variant mt-2">Basic vocabulary used correctly. Watch out for "old people" -&gt; "older people" (more polite).</p>
+</div>
+<!-- Grammar -->
+<div>
+<div class="flex justify-between text-body-sm font-body-sm mb-2">
+<span class="text-on-surface-variant font-medium">Grammar</span>
+<span class="text-on-surface font-bold">4.5</span>
+</div>
+<div class="w-full bg-surface-container-highest rounded-full h-2">
+<div class="bg-skill-writing h-2 rounded-full opacity-40" style="width: 45%"></div>
+</div>
+<p class="text-[12px] leading-tight text-on-surface-variant mt-2">Some errors with singular/plural ("machines is" -&gt; "machines are") and comparatives ("more easy").</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Bottom Navigation (Mobile Only) -->
+<nav class="lg:hidden fixed bottom-0 w-full bg-surface dark:bg-surface-dim border-t border-outline-variant shadow-[0_-2px_10px_rgba(0,0,0,0.05)] z-50 px-2 py-3 flex justify-around items-center pb-safe">
+<a class="flex flex-col items-center gap-1 text-on-surface-variant hover:text-primary p-2" href="#">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="text-[10px] font-label-caps font-bold">Home</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-primary bg-primary-container/30 px-4 py-2 rounded-xl" href="#">
+<span class="material-symbols-outlined" data-icon="menu_book" data-weight="fill" style="font-variation-settings: 'FILL' 1;">menu_book</span>
+<span class="text-[10px] font-label-caps font-bold">Study</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-on-surface-variant hover:text-primary p-2" href="#">
+<span class="material-symbols-outlined" data-icon="leaderboard">leaderboard</span>
+<span class="text-[10px] font-label-caps font-bold">Progress</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-on-surface-variant hover:text-primary p-2" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="text-[10px] font-label-caps font-bold">Settings</span>
+</a>
+</nav>
+</body></html>
