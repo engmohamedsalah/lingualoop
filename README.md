@@ -40,3 +40,7 @@ pnpm dev                               # http://localhost:3000
 - Type: Lexend (headings) + Inter (body)
 - Primary `#ab3500` · primary-container `#ff6b35`; skills: Reading `#4361EE` · Listening `#4CC9F0` · Writing `#FB8B24` · Speaking `#B5179E`
 - UI: glass cards, bento grid, blur blobs, Material Symbols
+
+## License
+
+Proprietary — **all rights reserved**. © 2026 Mohamed Salah. See [LICENSE](LICENSE).
