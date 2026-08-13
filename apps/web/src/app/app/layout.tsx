@@ -2,6 +2,6 @@ import { requireRole } from "@/lib/auth";
 import { Shell } from "@/components/shell";
 
 export default async function AppLayout({ children }: { children: React.ReactNode }) {
-  const user = await requireRole("learner", "teacher", "admin");
+  const user = await requireRole("learner", "teacher");
   return <Shell user={user}>{children}</Shell>;
 }

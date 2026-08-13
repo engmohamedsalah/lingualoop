@@ -37,7 +37,7 @@ export async function loginAction(formData: FormData): Promise<ActionResult> {
     orderBy: { role: "desc" },
   });
   const role = membership?.role ?? user.role;
-  return { ok: true, redirect: role === "teacher" || role === "admin" ? "/teach" : "/app" };
+  return { ok: true, redirect: role === "admin" ? "/admin" : role === "teacher" ? "/teach" : "/app" };
 }
 
 export async function registerAction(formData: FormData): Promise<ActionResult> {

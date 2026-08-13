@@ -30,3 +30,7 @@ prisma/*.db
 *.log
 coverage/
 .vercel
+
+# playwright
+test-results/
+playwright-report/

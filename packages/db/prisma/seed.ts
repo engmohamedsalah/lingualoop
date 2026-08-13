@@ -41,6 +41,18 @@ async function main() {
     },
   });
 
+  const admin = await prisma.user.upsert({
+    where: { email: "admin@lingualoop.dev" },
+    update: {},
+    create: {
+      email: "admin@lingualoop.dev",
+      passwordHash,
+      name: "Platform Admin",
+      role: "admin",
+      nativeLanguage: "English",
+    },
+  });
+
   const klass = await prisma.classGroup.upsert({
     where: { inviteCode: "MORNING24" },
     update: {},
@@ -62,6 +74,11 @@ async function main() {
     where: { userId_classGroupId: { userId: teacher.id, classGroupId: klass.id } },
     update: {},
     create: { userId: teacher.id, classGroupId: klass.id, role: "teacher" },
+  });
+  await prisma.membership.upsert({
+    where: { userId_classGroupId: { userId: admin.id, classGroupId: klass.id } },
+    update: {},
+    create: { userId: admin.id, classGroupId: klass.id, role: "admin" },
   });
 
   const cefrScheme = await prisma.levelScheme.upsert({
@@ -186,7 +203,7 @@ async function main() {
     },
   });
 
-  console.log("Seeded: org, teacher (nancy@lingualoop.dev / password123), student (ahmed@lingualoop.dev / password123), class MORNING24, lesson, test.");
+  console.log("Seeded: org, teacher (nancy@lingualoop.dev / password123), student (ahmed@lingualoop.dev / password123), admin (admin@lingualoop.dev / password123), class MORNING24, lesson, test.");
 }
 
 main()
