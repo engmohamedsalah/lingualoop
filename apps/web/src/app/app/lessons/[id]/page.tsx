@@ -7,8 +7,8 @@ import { requireUser } from "@/lib/auth";
 export default async function LessonDetailPage({ params }: { params: Promise<{ id: string }> }) {
   const user = await requireUser();
   const { id } = await params;
-  const lesson = await prisma.lesson.findUnique({
-    where: { id },
+  const lesson = await prisma.lesson.findFirst({
+    where: { id, status: "published", classGroupId: user.classGroupId ?? "__none__" },
     include: {
       items: { orderBy: { sortOrder: "asc" } },
       resources: true,

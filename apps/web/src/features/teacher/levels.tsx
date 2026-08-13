@@ -81,8 +81,13 @@ export function LevelSchemes({ schemes, activeId }: { schemes: LevelScheme[]; ac
                   className="mt-auto"
                   onClick={() =>
                     startTransition(async () => {
-                      await setDefaultSchemeAction(scheme.id);
-                      setResult(`"${scheme.name}" is now the active scheme.`);
+                      const res = await setDefaultSchemeAction(scheme.id);
+                      if (res.ok) {
+                        setResult(`"${scheme.name}" is now the active scheme.`);
+                        window.location.reload();
+                      } else {
+                        setResult(res.error ?? "Failed to activate scheme.");
+                      }
                     })
                   }
                 >

@@ -50,7 +50,13 @@ export function TestBuilder() {
       fd.set("instructions", instructions);
       fd.set("cefrLevel", cefrLevel);
       fd.set("timeLimitMin", String(timeLimitMin));
-      fd.set("questions", JSON.stringify(questions));
+      // MCQ answers are stored as the correct option TEXT (the same contract grading expects).
+      const payload = questions.map((q) =>
+        q.type === "mcq"
+          ? { ...q, answer: q.options[Number(q.answer)] ?? q.answer }
+          : q,
+      );
+      fd.set("questions", JSON.stringify(payload));
       const res = await createTestAction(fd);
       setPending(false);
       setResult(res.ok ? { ok: true, msg: "Test published and assigned to your class." } : { ok: false, msg: res.error });

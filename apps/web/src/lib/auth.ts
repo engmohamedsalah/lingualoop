@@ -44,21 +44,24 @@ export async function getSessionUser(): Promise<SessionUser | null> {
   const user = await prisma.user.findUnique({ where: { id: payload.uid } });
   if (!user) return null;
 
-  const membership = await prisma.membership.findFirst({
+  const memberships = await prisma.membership.findMany({
     where: { userId: user.id },
     orderBy: { role: "desc" },
   });
-  const orgId = membership
-    ? (await prisma.classGroup.findUnique({ where: { id: membership.classGroupId } }))?.orgId ?? null
+  const primary = memberships[0];
+  const orgId = primary
+    ? (await prisma.classGroup.findUnique({ where: { id: primary.classGroupId } }))?.orgId ?? null
     : null;
 
   return {
     id: user.id,
     email: user.email,
     name: user.name,
-    role: membership?.role as Role ?? (user.role as Role),
+    role: (primary?.role as Role) ?? (user.role as Role),
     orgId,
-    classGroupId: membership?.classGroupId ?? null,
+    classGroupId: primary?.classGroupId ?? null,
+    canTeach: memberships.some((m) => m.role === "teacher" || m.role === "admin") || user.role === "admin",
+    canLearn: memberships.some((m) => m.role === "learner"),
   };
 }
 

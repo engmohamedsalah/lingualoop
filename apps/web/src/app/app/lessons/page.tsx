@@ -6,7 +6,7 @@ import { requireUser } from "@/lib/auth";
 export default async function LessonsPage() {
   const user = await requireUser();
   const lessons = await prisma.lesson.findMany({
-    where: { status: "published", OR: [{ classGroupId: user.classGroupId ?? undefined }, { classGroupId: null }] },
+    where: { status: "published", classGroupId: user.classGroupId ?? "__none__" },
     orderBy: { updatedAt: "desc" },
     include: { _count: { select: { items: true } } },
   });

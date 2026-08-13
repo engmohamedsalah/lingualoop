@@ -63,11 +63,13 @@ export async function registerAction(formData: FormData): Promise<ActionResult> 
     },
   });
 
-  // A learner joins the demo class instantly so the home screen is never blank.
-  if (parsed.data.role === "learner") {
-    const klass = await prisma.classGroup.findUnique({ where: { inviteCode: "MORNING24" } });
-    if (klass) {
-      await prisma.membership.create({ data: { userId: user.id, classGroupId: klass.id, role: "learner" } });
+  // Demo: learners and teachers both join the demo class so every flow works day one.
+  const klass = await prisma.classGroup.findUnique({ where: { inviteCode: "MORNING24" } });
+  if (klass) {
+    await prisma.membership.create({
+      data: { userId: user.id, classGroupId: klass.id, role: parsed.data.role },
+    });
+    if (parsed.data.role === "learner") {
       await prisma.notification.create({
         data: { userId: user.id, kind: "note", payload: JSON.stringify({ text: "Welcome! Nancy's lessons are ready for you." }) },
       });

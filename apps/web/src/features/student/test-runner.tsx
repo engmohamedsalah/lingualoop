@@ -3,7 +3,7 @@
 import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { Button, GlassCard } from "@lingualoop/ui";
-import type { QuestionDto } from "@lingualoop/types";
+import type { LearnerQuestionDto } from "@lingualoop/types";
 import { submitTestAction, type SubmitTestResult } from "@/features/student/actions";
 
 interface RunnerProps {
@@ -13,10 +13,11 @@ interface RunnerProps {
     instructions: string;
     timeLimitMin: number | null;
   };
-  questions: QuestionDto[];
+  questions: LearnerQuestionDto[];
+  attemptsAllowed: number;
 }
 
-export function TestRunner({ test, questions }: RunnerProps) {
+export function TestRunner({ test, questions, attemptsAllowed }: RunnerProps) {
   const router = useRouter();
   const [idx, setIdx] = useState(0);
   const [answers, setAnswers] = useState<Record<string, string>>({});
@@ -57,6 +58,12 @@ export function TestRunner({ test, questions }: RunnerProps) {
             </div>
           ))}
         </div>
+        {result.manualCount > 0 && (
+          <p className="mt-3 text-body-sm text-on-surface-variant">
+            {result.manualCount} open question{result.manualCount === 1 ? "" : "s"} (writing/listening/reading) will be
+            reviewed by your teacher.
+          </p>
+        )}
         <p className="mt-4 text-body-sm text-on-surface-variant">Results are an estimate — your teacher sees them in Reports.</p>
         <div className="mt-6 flex justify-center gap-3">
           <Button variant="soft" onClick={() => router.push("/app/progress")}>See progress</Button>
@@ -84,6 +91,10 @@ export function TestRunner({ test, questions }: RunnerProps) {
               {test.timeLimitMin} min
             </span>
           )}
+          <span className="inline-flex items-center gap-1">
+            <span className="material-symbols-outlined text-[16px]">replay</span>
+            {attemptsAllowed} attempt{attemptsAllowed === 1 ? "" : "s"} allowed
+          </span>
           <span className="ml-auto">
             Question {idx + 1} of {questions.length}
           </span>
@@ -161,7 +172,7 @@ export function TestRunner({ test, questions }: RunnerProps) {
 }
 
 /** Builds a FormData shaped like the server action expects. */
-function FormDataWithAnswers(testId: string, questions: QuestionDto[], answers: Record<string, string>): FormData {
+function FormDataWithAnswers(testId: string, questions: LearnerQuestionDto[], answers: Record<string, string>): FormData {
   const fd = new FormData();
   fd.set("testId", testId);
   const list = questions.map((q) => ({ questionId: q.id, answer: answers[q.id] ?? "" }));

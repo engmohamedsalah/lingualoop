@@ -14,7 +14,7 @@ const teacherNav = [
   { href: "/teach", label: "Dashboard", icon: "dashboard" },
   { href: "/teach/lessons/new", label: "Lesson Builder", icon: "auto_stories" },
   { href: "/teach/tests/new", label: "Test Builder", icon: "fact_check" },
-  { href: "/teach/items", label: "Add Items", icon: "library_add" },
+  { href: "/teach/items", label: "Item Library", icon: "inventory_2" },
   { href: "/teach/levels", label: "Levels", icon: "stairs" },
   { href: "/teach/settings", label: "Account", icon: "settings" },
 ];
@@ -43,9 +43,12 @@ function NavLinks({ nav, active }: { nav: typeof learnerNav; active: string }) {
 
 export function Shell({ user, active, children }: { user: SessionUser; active: string; children: ReactNode }) {
   const isTeacher = user.role === "teacher" || user.role === "admin";
-  const nav = isTeacher ? teacherNav : learnerNav;
+  const baseNav = isTeacher ? teacherNav : learnerNav;
+  const nav = user.role === "admin" ? [...baseNav, { href: "/admin", label: "Admin", icon: "admin_panel_settings" }] : baseNav;
   const otherHref = isTeacher ? "/app" : "/teach";
   const otherLabel = isTeacher ? "Learner space" : "Teacher space";
+  // Only offer a workspace switch the identity can actually enter.
+  const canSwitch = isTeacher ? user.canLearn : user.canTeach;
 
   return (
     <div className="flex min-h-screen">
@@ -63,12 +66,14 @@ export function Shell({ user, active, children }: { user: SessionUser; active: s
         </div>
         <NavLinks nav={nav} active={active} />
         <div className="mt-auto flex flex-col gap-2">
-          <Link
-            href={otherHref}
-            className="flex items-center gap-2 rounded-xl px-4 py-2 text-label-caps font-semibold text-on-surface-variant hover:text-primary"
-          >
-            <span className="material-symbols-outlined text-[18px]">sync_alt</span> Switch workspace
-          </Link>
+          {canSwitch && (
+            <Link
+              href={otherHref}
+              className="flex items-center gap-2 rounded-xl px-4 py-2 text-label-caps font-semibold text-on-surface-variant hover:text-primary"
+            >
+              <span className="material-symbols-outlined text-[18px]">sync_alt</span> Switch workspace
+            </Link>
+          )}
           <div className="flex items-center gap-3 rounded-xl border border-outline-variant/30 bg-surface-container-lowest/50 px-4 py-3">
             <div className="flex h-8 w-8 items-center justify-center rounded-full bg-tertiary-container text-label-caps font-bold text-on-primary">
               {user.name[0]?.toUpperCase()}
@@ -88,13 +93,15 @@ export function Shell({ user, active, children }: { user: SessionUser; active: s
             <span className="text-title-sm font-bold text-primary">LinguaLoop</span>
           </div>
           <p className="hidden text-body-sm text-on-surface-variant md:block">Welcome back, {user.name.split(" ")[0]} 👋</p>
-          <Link
-            href={otherHref}
-            className="flex items-center gap-1.5 rounded-full bg-surface-container-high px-3 py-1.5 text-label-caps font-semibold text-on-surface-variant md:hidden"
-          >
-            <span className="material-symbols-outlined text-[16px]">sync_alt</span>
-            {otherLabel}
-          </Link>
+          {canSwitch && (
+            <Link
+              href={otherHref}
+              className="flex items-center gap-1.5 rounded-full bg-surface-container-high px-3 py-1.5 text-label-caps font-semibold text-on-surface-variant md:hidden"
+            >
+              <span className="material-symbols-outlined text-[16px]">sync_alt</span>
+              {otherLabel}
+            </Link>
+          )}
         </header>
         <main className="mx-auto w-full max-w-6xl flex-1 px-6 py-8">{children}</main>
       </div>

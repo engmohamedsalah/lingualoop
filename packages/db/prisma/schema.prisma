@@ -33,6 +33,9 @@ model User {
   targetExam     String?
   targetScore    String?
   targetDate     DateTime?
+  recordingConsent  Boolean @default(true)
+  teacherVisibility Boolean @default(true)
+  leaderboardVisible Boolean @default(false)
   createdAt      DateTime @default(now())
   updatedAt      DateTime @updatedAt
 
@@ -46,6 +49,7 @@ model User {
   progressSnapshots ProgressSnapshot[]
   assignments    LessonAssignment[] @relation("AssignmentRecipient")
   testAssignments TestAssignment[] @relation("TestAssignmentRecipient")
+  itemBankItems  ItemBankItem[]  @relation("ItemBankAuthor")
 }
 
 model Membership {
@@ -216,6 +220,22 @@ model TestAttempt {
 }
 
 // ---------- learner domain ----------
+
+/** Teacher's reusable item bank — items are kept, edited and re-sent (not one-shot). */
+model ItemBankItem {
+  id        String   @id @default(cuid())
+  orgId     String
+  authorId  String
+  aspect    String // Aspect
+  fields    String // JSON Record<string,string>
+  cefrLevel String   @default("B1")
+  skill     String   @default("Reading")
+  archived  Boolean  @default(false)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  author User @relation("ItemBankAuthor", fields: [authorId], references: [id], onDelete: Cascade)
+}
 
 model LearningItem {
   id         String @id @default(cuid())

@@ -11,6 +11,9 @@ const settingsSchema = z.object({
   targetExam: z.string().optional(),
   targetScore: z.string().optional(),
   targetDate: z.string().optional(),
+  recordingConsent: z.string().optional(),
+  teacherVisibility: z.string().optional(),
+  leaderboardVisible: z.string().optional(),
 });
 
 export async function saveSettingsAction(formData: FormData): Promise<{ ok: boolean; error?: string }> {
@@ -21,6 +24,9 @@ export async function saveSettingsAction(formData: FormData): Promise<{ ok: bool
     targetExam: formData.get("targetExam") || undefined,
     targetScore: formData.get("targetScore") || undefined,
     targetDate: formData.get("targetDate") || undefined,
+    recordingConsent: formData.get("recordingConsent") || undefined,
+    teacherVisibility: formData.get("teacherVisibility") || undefined,
+    leaderboardVisible: formData.get("leaderboardVisible") || undefined,
   });
   if (!parsed.success) return { ok: false, error: "Check the form values." };
 
@@ -32,6 +38,9 @@ export async function saveSettingsAction(formData: FormData): Promise<{ ok: bool
       targetExam: parsed.data.targetExam,
       targetScore: parsed.data.targetScore,
       targetDate: parsed.data.targetDate ? new Date(parsed.data.targetDate) : null,
+      recordingConsent: parsed.data.recordingConsent === "true",
+      teacherVisibility: parsed.data.teacherVisibility === "true",
+      leaderboardVisible: parsed.data.leaderboardVisible === "true",
     },
   });
   return { ok: true };

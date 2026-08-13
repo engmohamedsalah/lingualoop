@@ -162,6 +162,33 @@ export interface QuestionDto {
   answer: string;
 }
 
+/**
+ * Learner-safe question — same shape minus the answer key/rubric so correct
+ * answers never reach the browser. Grading happens only on the server.
+ */
+export interface LearnerQuestionDto {
+  id: string;
+  type: QuestionType;
+  prompt: string;
+  passage: string;
+  skill: Skill;
+  cefrLevel: string;
+  points: number;
+  options: string[];
+}
+
+/** Teacher's reusable item-bank entry. */
+export interface ItemBankItemDto {
+  id: string;
+  aspect: Aspect;
+  fields: Record<string, string>;
+  cefrLevel: string;
+  skill: Skill;
+  archived: boolean;
+  createdAt: string;
+  updatedAt: string;
+}
+
 export interface WritingGrade {
   cefr: string;
   band: number;
@@ -185,4 +212,8 @@ export interface SessionUser {
   role: Role;
   orgId: string | null;
   classGroupId: string | null;
+  /** Whether this identity holds a teacher/admin membership in any workspace. */
+  canTeach: boolean;
+  /** Whether this identity holds a learner membership in any workspace. */
+  canLearn: boolean;
 }

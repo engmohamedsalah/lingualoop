@@ -5,7 +5,7 @@ export async function middleware(req: NextRequest) {
   const token = req.cookies.get(COOKIE_NAME)?.value;
   const valid = token ? await verifyToken(token) : null;
   const { pathname } = req.nextUrl;
-  const isProtected = pathname.startsWith("/app") || pathname.startsWith("/teach");
+  const isProtected = pathname.startsWith("/app") || pathname.startsWith("/teach") || pathname.startsWith("/admin");
   const isAuthPage = pathname === "/login" || pathname === "/register";
 
   if (isProtected && !valid) {
@@ -18,5 +18,5 @@ export async function middleware(req: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/app/:path*", "/teach/:path*", "/login", "/register"],
+  matcher: ["/app/:path*", "/teach/:path*", "/admin/:path*", "/login", "/register"],
 };

@@ -10,13 +10,13 @@ export async function StudentHome({ user }: { user: SessionUser }) {
     prisma.lesson.findMany({
       where: {
         status: "published",
-        OR: [{ classGroupId: user.classGroupId ?? undefined }, { classGroupId: null }],
+        classGroupId: user.classGroupId ?? "__none__",
       },
       orderBy: { updatedAt: "desc" },
       include: { items: true, _count: { select: { items: true } } },
     }),
     prisma.testAssignment.findMany({
-      where: { classGroupId: user.classGroupId ?? undefined, status: "assigned" },
+      where: { classGroupId: user.classGroupId ?? "__none__", status: "assigned" },
       include: { test: { include: { _count: { select: { questions: true } } } } },
       take: 3,
     }),

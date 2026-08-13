@@ -116,6 +116,9 @@ export function SettingsForm({ initial }: SettingsFormProps) {
             <span className="text-body-md">Show my progress to my teacher</span>
             <Toggle checked={visible} onChange={setVisible} label="Teacher visibility" />
           </div>
+          <input type="hidden" name="recordingConsent" value={String(recording)} />
+          <input type="hidden" name="teacherVisibility" value={String(visible)} />
+          <input type="hidden" name="leaderboardVisible" value="false" />
         </GlassCard>
 
         <div className="flex items-center gap-3">

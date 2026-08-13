@@ -3,63 +3,133 @@
 import { useState, useTransition } from "react";
 import { Button, Chip, GlassCard, Input, Label, Select } from "@lingualoop/ui";
 import { ASPECT_FIELDS, ASPECT_HINTS, CEFR_LEVELS } from "@lingualoop/types";
-import type { Aspect, NewLearningItemInput, Skill } from "@lingualoop/types";
-import { addItemsToLessonAction } from "./actions";
+import type { Aspect, ItemBankItemDto, Skill } from "@lingualoop/types";
+import { deleteItemBankAction, saveItemBankAction, sendItemsToLessonAction } from "./actions";
 
 const ASPECTS = Object.keys(ASPECT_FIELDS) as Aspect[];
 const SKILLS: Skill[] = ["Reading", "Listening", "Writing", "Speaking"];
 
-export function QuickItems({ lessons }: { lessons: Array<{ id: string; title: string }> }) {
-  const [lessonId, setLessonId] = useState(lessons[0]?.id ?? "");
+export function ItemLibrary({ initialItems, lessons }: { initialItems: ItemBankItemDto[]; lessons: Array<{ id: string; title: string }> }) {
+  const [items, setItems] = useState(initialItems);
+  const [editingId, setEditingId] = useState<string | null>(null);
   const [aspect, setAspect] = useState<Aspect>("Vocabulary");
   const [values, setValues] = useState<Record<string, string>>({});
   const [skill, setSkill] = useState<Skill>("Reading");
   const [cefrLevel, setCefrLevel] = useState("B1");
-  const [items, setItems] = useState<NewLearningItemInput[]>([]);
+  const [selected, setSelected] = useState<Set<string>>(new Set());
+  const [lessonId, setLessonId] = useState(lessons[0]?.id ?? "");
+  const [filter, setFilter] = useState<string>("all");
   const [pending, setPending] = useState(false);
-  const [result, setResult] = useState<string | null>(null);
+  const [result, setResult] = useState<{ ok: boolean; msg: string } | null>(null);
   const [_, startTransition] = useTransition();
 
   const fields = ASPECT_FIELDS[aspect];
 
-  function add() {
-    const missing = fields.find((f) => f.req && !(values[f.id] ?? "").trim());
-    if (missing) return setResult(`"${missing.label}" is required for ${aspect}.`);
-    const cleaned: Record<string, string> = {};
-    for (const f of fields) cleaned[f.id] = (values[f.id] ?? "").trim();
-    setItems((prev) => [...prev, { aspect, fields: cleaned, cefrLevel, skill }]);
+  function resetComposer() {
+    setEditingId(null);
     setValues({});
-    setResult(null);
+    setAspect("Vocabulary");
+    setSkill("Reading");
+    setCefrLevel("B1");
   }
 
-  function send() {
-    if (items.length === 0) return setResult("Add at least one item.");
+  function startEdit(item: ItemBankItemDto) {
+    setEditingId(item.id);
+    setAspect(item.aspect);
+    setValues(item.fields);
+    setSkill(item.skill);
+    setCefrLevel(item.cefrLevel);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function saveItem() {
+    const missing = fields.find((f) => f.req && !(values[f.id] ?? "").trim());
+    if (missing) return setResult({ ok: false, msg: `"${missing.label}" is required for ${aspect}.` });
     setPending(true);
     startTransition(async () => {
       const fd = new FormData();
-      fd.set("lessonId", lessonId);
-      fd.set("items", JSON.stringify(items));
-      const res = await addItemsToLessonAction(fd);
+      if (editingId) fd.set("id", editingId);
+      fd.set("aspect", aspect);
+      fd.set("cefrLevel", cefrLevel);
+      fd.set("skill", skill);
+      fd.set("fields", JSON.stringify(values));
+      const res = await saveItemBankAction(fd);
       setPending(false);
       if (res.ok) {
-        setResult(`Sent ${items.length} item(s) to the lesson.`);
-        setItems([]);
+        setResult({ ok: true, msg: editingId ? "Item updated." : "Item saved to your library." });
+        resetComposer();
+        window.location.reload();
       } else {
-        setResult(res.error ?? "Failed.");
+        setResult({ ok: false, msg: res.error ?? "Failed to save." });
       }
     });
   }
 
+  function removeItem(id: string) {
+    startTransition(async () => {
+      const res = await deleteItemBankAction(id);
+      if (res.ok) {
+        setItems((prev) => prev.filter((i) => i.id !== id));
+        setSelected((prev) => {
+          const next = new Set(prev);
+          next.delete(id);
+          return next;
+        });
+        setResult({ ok: true, msg: "Item deleted." });
+      } else {
+        setResult({ ok: false, msg: res.error ?? "Failed to delete." });
+      }
+    });
+  }
+
+  function toggleSelect(id: string) {
+    setSelected((prev) => {
+      const next = new Set(prev);
+      if (next.has(id)) next.delete(id);
+      else next.add(id);
+      return next;
+    });
+  }
+
+  function sendSelected() {
+    if (selected.size === 0) return setResult({ ok: false, msg: "Select items to send." });
+    setPending(true);
+    startTransition(async () => {
+      const fd = new FormData();
+      fd.set("lessonId", lessonId);
+      fd.set("ids", JSON.stringify([...selected]));
+      const res = await sendItemsToLessonAction(fd);
+      setPending(false);
+      if (res.ok) {
+        setResult({ ok: true, msg: `Sent ${selected.size} item(s) to the lesson — they're kept in your library too.` });
+        setSelected(new Set());
+      } else {
+        setResult({ ok: false, msg: res.error ?? "Failed to send." });
+      }
+    });
+  }
+
+  const visible = items.filter((i) => filter === "all" || i.aspect === filter);
+
   return (
-    <div className="mx-auto flex max-w-3xl flex-col gap-6">
+    <div className="mx-auto flex max-w-4xl flex-col gap-6">
       <header>
-        <h1 className="text-headline-md">Add Language Items</h1>
+        <h1 className="text-headline-md">Item Library</h1>
         <p className="text-body-sm text-on-surface-variant">
-          Each aspect has its own form — vocab is not grammar, grammar is not listening.
+          Your reusable teaching items — create once, keep them, edit anytime and send to any lesson.
         </p>
       </header>
 
+      {/* Composer (create / edit) */}
       <GlassCard className="flex flex-col gap-4 p-6">
+        <div className="flex items-center justify-between">
+          <h2 className="text-title-sm">{editingId ? "Edit item" : "Add a new item"}</h2>
+          {editingId && (
+            <button onClick={resetComposer} className="text-label-caps font-semibold text-primary hover:underline">
+              Cancel edit
+            </button>
+          )}
+        </div>
         <div>
           <Label>Aspect</Label>
           <div className="flex flex-wrap gap-2">
@@ -101,7 +171,7 @@ export function QuickItems({ lessons }: { lessons: Array<{ id: string; title: st
           <p className="text-label-caps text-on-surface-variant/70">{ASPECT_HINTS[aspect]}</p>
         </div>
 
-        <div className="grid gap-4 sm:grid-cols-3">
+        <div className="grid gap-4 sm:grid-cols-2">
           <div>
             <Label>Level</Label>
             <Select value={cefrLevel} onChange={(e) => setCefrLevel(e.target.value)}>
@@ -118,43 +188,81 @@ export function QuickItems({ lessons }: { lessons: Array<{ id: string; title: st
               ))}
             </Select>
           </div>
-          <div>
-            <Label>Attach to lesson</Label>
-            <Select value={lessonId} onChange={(e) => setLessonId(e.target.value)}>
-              {lessons.map((l) => (
-                <option key={l.id} value={l.id}>{l.title}</option>
-              ))}
-            </Select>
+        </div>
+
+        <div>
+          <Button onClick={saveItem} disabled={pending}>
+            <span className="material-symbols-outlined text-[18px]">{editingId ? "save" : "library_add"}</span>
+            {pending ? "Saving…" : editingId ? "Save changes" : "Add to library"}
+          </Button>
+        </div>
+      </GlassCard>
+
+      {/* Library list */}
+      <GlassCard className="flex flex-col gap-4 p-6">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <h2 className="text-title-sm">My items ({items.length})</h2>
+          <div className="flex flex-wrap gap-1.5">
+            <Chip active={filter === "all"} onClick={() => setFilter("all")}>All</Chip>
+            {ASPECTS.slice(0, 6).map((a) => (
+              <Chip key={a} active={filter === a} onClick={() => setFilter(a)}>{a}</Chip>
+            ))}
           </div>
         </div>
 
-        <div className="flex items-center gap-2">
-          <Button variant="soft" onClick={add} type="button">
-            <span className="material-symbols-outlined text-[18px]">add</span> Add item
-          </Button>
-          <Button className="ml-auto" onClick={send} disabled={pending || items.length === 0}>
-            <span className="material-symbols-outlined text-[18px]">send</span>
-            {pending ? "Sending…" : `Send ${items.length} item(s)`}
-          </Button>
-        </div>
-
-        {items.length > 0 && (
+        {visible.length === 0 ? (
+          <p className="rounded-xl bg-surface-container-low px-4 py-6 text-center text-body-sm text-on-surface-variant">
+            Nothing here yet — add your first item above. Items stay saved so you can reuse them in any lesson.
+          </p>
+        ) : (
           <ul className="flex flex-col divide-y divide-outline-variant/20">
-            {items.map((item, i) => (
-              <li key={i} className="flex items-center gap-3 py-2.5">
-                <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-primary" />
+            {visible.map((item) => (
+              <li key={item.id} className="flex items-center gap-3 py-3">
+                <input
+                  type="checkbox"
+                  checked={selected.has(item.id)}
+                  onChange={() => toggleSelect(item.id)}
+                  className="h-4 w-4 accent-[#ab3500]"
+                  aria-label={`Select ${item.fields.f1 ?? item.aspect}`}
+                />
                 <div className="min-w-0 flex-1">
                   <p className="truncate font-semibold">{item.fields.f1 ?? item.aspect}</p>
-                  <p className="text-body-sm text-on-surface-variant">{item.aspect} · {item.cefrLevel} · {item.skill}</p>
+                  <p className="text-body-sm text-on-surface-variant">
+                    {item.aspect} · {item.cefrLevel} · {item.skill}
+                    {item.fields.f2 ? ` · ${item.fields.f2}` : ""}
+                  </p>
                 </div>
-                <button onClick={() => setItems((prev) => prev.filter((_, j) => j !== i))} className="text-on-surface-variant hover:text-error">✕</button>
+                <button onClick={() => startEdit(item)} className="rounded-lg p-2 text-on-surface-variant hover:bg-surface-container-high hover:text-primary" title="Edit">
+                  <span className="material-symbols-outlined text-[18px]">edit</span>
+                </button>
+                <button onClick={() => removeItem(item.id)} className="rounded-lg p-2 text-on-surface-variant hover:bg-surface-container-high hover:text-error" title="Delete">
+                  <span className="material-symbols-outlined text-[18px]">delete</span>
+                </button>
               </li>
             ))}
           </ul>
         )}
 
-        {result && <p className="rounded-xl bg-tertiary/10 px-4 py-3 text-body-sm font-semibold text-tertiary">{result}</p>}
+        {/* Send bar */}
+        <div className="flex flex-wrap items-center gap-3 rounded-xl bg-surface-container-low/60 p-4">
+          <Select className="!w-64" value={lessonId} onChange={(e) => setLessonId(e.target.value)}>
+            {lessons.map((l) => (
+              <option key={l.id} value={l.id}>{l.title}</option>
+            ))}
+          </Select>
+          <Button onClick={sendSelected} disabled={pending || selected.size === 0}>
+            <span className="material-symbols-outlined text-[18px]">send</span>
+            Send {selected.size || ""} to lesson
+          </Button>
+          <p className="text-body-sm text-on-surface-variant">Items stay in your library after sending — edit and re-send anytime.</p>
+        </div>
       </GlassCard>
+
+      {result && (
+        <p className={`rounded-xl px-4 py-3 text-body-sm font-semibold ${result.ok ? "bg-tertiary/10 text-tertiary" : "bg-error-container/30 text-error"}`}>
+          {result.msg}
+        </p>
+      )}
     </div>
   );
 }

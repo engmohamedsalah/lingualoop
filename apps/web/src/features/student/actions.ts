@@ -51,39 +51,58 @@ const submitTestSchema = z.object({
   answers: z.array(z.object({ questionId: z.string(), answer: z.string() })),
 });
 
-export type SubmitTestResult = { ok: true; score: number; maxScore: number; perSkill: Record<string, { correct: number; total: number }> } | { ok: false; error: string };
+export type SubmitTestResult =
+  | { ok: true; score: number; maxScore: number; manualCount: number; perSkill: Record<string, { correct: number; total: number }> }
+  | { ok: false; error: string };
 
 export async function submitTestAction(formData: FormData): Promise<SubmitTestResult> {
   const user = await requireUser();
+  if (user.role === "teacher" && !user.canLearn) return { ok: false, error: "Only learners can submit tests." };
+
   const parsed = submitTestSchema.safeParse({
     testId: formData.get("testId"),
     answers: JSON.parse(String(formData.get("answers") ?? "[]")),
   });
   if (!parsed.success) return { ok: false, error: "Invalid submission." };
 
-  const test = await prisma.test.findUnique({
-    where: { id: parsed.data.testId },
-    include: { questions: { orderBy: { sortOrder: "asc" } } },
+  // The test must be assigned to the learner's class.
+  const assignment = await prisma.testAssignment.findFirst({
+    where: { testId: parsed.data.testId, classGroupId: user.classGroupId ?? "__none__", status: "assigned" },
+    include: { test: { include: { questions: { orderBy: { sortOrder: "asc" } } } } },
   });
-  if (!test) return { ok: false, error: "Test not found." };
+  if (!assignment) return { ok: false, error: "This test is not assigned to your class." };
 
+  const attempts = await prisma.testAttempt.count({
+    where: { testId: assignment.test.id, userId: user.id, status: "completed" },
+  });
+  if (attempts >= assignment.attemptsAllowed) {
+    return { ok: false, error: `No attempts left — this test allows ${assignment.attemptsAllowed}.` };
+  }
+
+  const test = assignment.test;
   const byId = new Map(test.questions.map((q) => [q.id, q]));
   let score = 0;
   let maxScore = 0;
+  let manualCount = 0;
   const perSkill: Record<string, { correct: number; total: number }> = {};
 
+  // Auto-graded types only (mcq, gapFill); reading/writing/listening are reviewed by the teacher.
   for (const q of test.questions) {
-    maxScore += q.points;
-    perSkill[q.skill] ??= { correct: 0, total: 0 };
-    perSkill[q.skill]!.total += q.points;
+    if (q.type === "mcq" || q.type === "gapFill") {
+      maxScore += q.points;
+      perSkill[q.skill] ??= { correct: 0, total: 0 };
+      perSkill[q.skill]!.total += q.points;
+    } else {
+      manualCount += 1;
+    }
   }
   for (const a of parsed.data.answers) {
     const q = byId.get(a.questionId);
     if (!q) continue;
     if (q.type === "mcq") {
       const options = JSON.parse(q.options) as string[];
-      const correct = options[q.points > 0 ? Number(a.answer) : -1];
-      if (correct && correct === q.answer) {
+      const chosen = options[Number(a.answer)];
+      if (chosen && chosen === q.answer) {
         score += q.points;
         perSkill[q.skill]!.correct += q.points;
       }
@@ -116,5 +135,5 @@ export async function submitTestAction(formData: FormData): Promise<SubmitTestRe
     });
   }
 
-  return { ok: true, score, maxScore, perSkill };
+  return { ok: true, score, maxScore, manualCount, perSkill };
 }
