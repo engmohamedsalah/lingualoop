@@ -1,4 +1,5 @@
 import { test, expect, type Page } from "@playwright/test";
+import { prisma } from "@lingualoop/db";
 
 export async function login(page: Page, email: string, password: string): Promise<void> {
   await page.goto("/login");
@@ -9,13 +10,14 @@ export async function login(page: Page, email: string, password: string): Promis
 }
 
 test.describe("Teacher perspective", () => {
-  test("login lands on the teacher dashboard with roster and KPIs", async ({ page }) => {
+  test("login lands on the teacher home with one priority and linked attention counts", async ({ page }) => {
     await login(page, "nancy@lingualoop.dev", "password123");
     await expect(page).toHaveURL(/\/teach$/);
-    await expect(page.getByRole("heading", { name: "Teacher Dashboard" })).toBeVisible();
-    await expect(page.getByText("Student roster")).toBeVisible();
-    await expect(page.getByText("Ahmed K.")).toBeVisible();
-    await expect(page.getByText("STUDENTS", { exact: true })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Teacher home" })).toBeVisible();
+    await expect(page.getByRole("main").getByText(/Morning Cohort · \d+ students?/i)).toBeVisible();
+    await expect(page.getByText("Next action")).toBeVisible();
+    await expect(page.getByRole("link", { name: /Active students/i })).toBeVisible();
+    await expect(page.getByText("Ahmed K.")).toHaveCount(0);
   });
 
   test("teacher can open the Item Library with the type-aware composer", async ({ page }) => {
@@ -35,13 +37,23 @@ test.describe("Teacher perspective", () => {
   });
 
   test("teacher can save an item to the library without a reload", async ({ page }) => {
-    await login(page, "nancy@lingualoop.dev", "password123");
-    await page.goto("/teach/items");
     const word = `e2e-vocab-${Date.now()}`;
-    await page.getByPlaceholder("e.g. cashless").fill(word);
-    await page.getByRole("button", { name: /Add to library/i }).click();
-    await expect(page.getByText("Item saved to your library.")).toBeVisible();
-    await expect(page.getByText(word)).toBeVisible();
+    const teacher = await prisma.user.findUniqueOrThrow({ where: { email: "nancy@lingualoop.dev" } });
+
+    try {
+      await login(page, "nancy@lingualoop.dev", "password123");
+      await page.goto("/teach/items");
+      await page.getByPlaceholder("e.g. cashless").fill(word);
+      await page.getByRole("button", { name: /Add to library/i }).click();
+      await expect(page.getByText("Item saved to your library.")).toBeVisible();
+      await expect(page.getByText(word)).toBeVisible();
+    } finally {
+      const created = await prisma.itemBankItem.findFirst({
+        where: { authorId: teacher.id, fields: { contains: word } },
+        select: { id: true },
+      });
+      if (created) await prisma.itemBankItem.delete({ where: { id: created.id } });
+    }
   });
 
   test("teacher sees Lessons and Tests indexes", async ({ page }) => {
@@ -58,7 +70,7 @@ test.describe("Teacher perspective", () => {
     await login(page, "nancy@lingualoop.dev", "password123");
     await page.goto("/teach/settings");
     await expect(page.getByText("My class")).toBeVisible();
-    await expect(page.getByText("MORNING24")).toBeVisible();
+    await expect(page.getByRole("link", { name: /Manage students, requests, and class code/i })).toBeVisible();
     await expect(page.getByText("Learning goals")).toHaveCount(0);
     await expect(page.getByText("Target exam")).toHaveCount(0);
   });
@@ -66,6 +78,6 @@ test.describe("Teacher perspective", () => {
   test("teacher is blocked from the admin area", async ({ page }) => {
     await login(page, "nancy@lingualoop.dev", "password123");
     await page.goto("/admin");
-    await expect(page).toHaveURL(/\/teach/);
+    await expect(page).toHaveURL(/\/no-access/);
   });
 });

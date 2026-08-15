@@ -5,7 +5,7 @@ import { SKILL_COLORS } from "@lingualoop/types";
 /* ---------- primitives matching the mockup design system ---------- */
 
 const inputBase =
-  "w-full rounded-xl border border-outline-variant bg-surface-container-lowest/60 px-4 py-2.5 text-body-md text-on-surface placeholder:text-on-surface-variant/50 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/30 transition-colors";
+  "min-h-11 w-full rounded-xl border border-outline-variant bg-surface-container-lowest/60 px-4 py-2.5 text-body-md text-on-surface placeholder:text-on-surface-variant/50 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/30 transition-colors";
 
 export function Input(props: InputHTMLAttributes<HTMLInputElement>) {
   return <input {...props} className={[inputBase, props.className].filter(Boolean).join(" ")} />;
@@ -44,7 +44,7 @@ export function Button({
     <button
       {...props}
       className={[
-        "inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-label-caps font-semibold transition-all disabled:opacity-50 disabled:cursor-not-allowed",
+        "inline-flex min-h-11 items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-label-caps font-semibold transition-all disabled:cursor-not-allowed disabled:opacity-50",
         styles[variant],
         className,
       ].filter(Boolean).join(" ")}
@@ -85,7 +85,7 @@ export function Chip({
       aria-pressed={active ?? undefined}
       onClick={onClick}
       className={[
-        "inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-body-sm font-semibold transition-colors",
+        "inline-flex min-h-11 items-center gap-1.5 rounded-full border px-3 py-1.5 text-body-sm font-semibold transition-colors",
         active ? "border-primary bg-primary text-on-primary" : "border-outline-variant text-on-surface-variant hover:border-primary",
       ].filter(Boolean).join(" ")}
       style={color && !active ? { color, borderColor: `${color}55`, background: `${color}14` } : undefined}
@@ -125,11 +125,16 @@ export function Toggle({ checked, onChange, label }: { checked: boolean; onChang
       aria-pressed={checked}
       aria-label={label}
       onClick={() => onChange(!checked)}
-      className={`relative h-6 w-11 shrink-0 rounded-full transition-colors ${checked ? "bg-primary" : "bg-outline-variant"}`}
+      className="relative h-11 w-11 shrink-0 rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
     >
       <span
-        className={`absolute top-0.5 h-5 w-5 rounded-full bg-white shadow transition-all ${checked ? "right-0.5" : "left-0.5"}`}
-      />
+        aria-hidden="true"
+        className={`absolute inset-x-0 top-2.5 h-6 rounded-full transition-colors ${checked ? "bg-primary" : "bg-outline-variant"}`}
+      >
+        <span
+          className={`absolute top-0.5 h-5 w-5 rounded-full bg-white shadow transition-all ${checked ? "right-0.5" : "left-0.5"}`}
+        />
+      </span>
     </button>
   );
 }
@@ -142,7 +147,7 @@ export function Toast({ message, onClose }: { message: string; onClose: () => vo
           check_circle
         </span>
         <span className="text-body-sm font-semibold">{message}</span>
-        <button onClick={onClose} className="ml-2 text-inverse-on-surface/70 hover:text-inverse-on-surface" aria-label="Dismiss">
+        <button onClick={onClose} className="ml-2 inline-flex min-h-11 min-w-11 items-center justify-center text-inverse-on-surface/70 hover:text-inverse-on-surface" aria-label="Dismiss">
           ✕
         </button>
       </div>

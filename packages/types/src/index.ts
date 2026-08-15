@@ -1,4 +1,117 @@
-export type Role = "learner" | "teacher" | "admin";
+export type ClassRole = "learner" | "teacher";
+export type Role = ClassRole;
+export type PlatformRole = "system_admin";
+
+export type MembershipStatus = "invited" | "active" | "suspended" | "removed";
+
+export type JoinRequestStatus = "pending" | "approved" | "rejected" | "cancelled";
+
+export type ContentStatus = "draft" | "published" | "archived";
+
+export type AssignmentTarget =
+  | { kind: "class"; classGroupId: string }
+  | { kind: "learners"; classGroupId: string; learnerIds: string[] };
+
+export interface AssignmentWindow {
+  availableAt: string | null;
+  dueAt: string | null;
+}
+
+export interface GradeInput {
+  attemptId: string;
+  grades: Array<{ questionId: string; points: number; feedback: string }>;
+}
+
+export interface ClassMembershipSummary {
+  membershipId: string;
+  organizationId: string;
+  organizationName: string;
+  classGroupId: string;
+  className: string;
+  role: Role;
+  status: MembershipStatus;
+}
+
+export interface ClassPreview {
+  classGroupId: string;
+  organizationName: string;
+  className: string;
+  termLabel: string | null;
+  primaryTeacherName: string;
+  requestState: JoinRequestStatus | "none";
+}
+
+export interface ClassJoinRequestView {
+  id: string;
+  classGroupId: string;
+  className: string;
+  learnerId: string;
+  learnerName: string;
+  learnerEmail: string;
+  status: JoinRequestStatus;
+  message: string;
+  requestedAt: string;
+  resolvedAt: string | null;
+}
+
+export interface RosterQuery {
+  search: string;
+  status: "all" | MembershipStatus;
+  visibility: "all" | "visible" | "hidden";
+  sort: "name" | "recent";
+  cursor: string | null;
+  pageSize: number;
+}
+
+export interface RosterRow {
+  membershipId: string;
+  learnerId: string;
+  name: string;
+  email: string;
+  membershipStatus: MembershipStatus;
+  joinedAt: string | null;
+  progressVisible: boolean;
+  summary: { level: string | null; lastActiveAt: string | null } | null;
+}
+
+export interface RosterPage {
+  rows: RosterRow[];
+  nextCursor: string | null;
+}
+
+export interface TeacherNoteView {
+  id: string;
+  body: string;
+  authorName: string;
+  createdAt: string;
+}
+
+export interface MembershipEventView {
+  id: string;
+  kind: string;
+  reason: string;
+  actorName: string;
+  createdAt: string;
+}
+
+export interface StudentDetailView {
+  membershipId: string;
+  learnerId: string;
+  name: string;
+  email: string;
+  membershipStatus: MembershipStatus;
+  joinedAt: string | null;
+  progressVisible: boolean;
+  evidence: {
+    overrides: Array<{ skill: string; level: string; source: string }>;
+    snapshots: Array<{ skill: string; level: string; capturedAt: string }>;
+    assignments: Array<{ id: string; title: string; status: string; dueDate: string | null }>;
+    attempts: Array<{ id: string; title: string; status: string; score: number; maxScore: number; completedAt: string | null }>;
+    learningItems: Array<{ id: string; label: string; aspect: string; status: string; updatedAt: string }>;
+  } | null;
+  notes: TeacherNoteView[];
+  history: MembershipEventView[];
+}
 
 export type Skill = "Reading" | "Listening" | "Writing" | "Speaking";
 
@@ -209,11 +322,130 @@ export interface SessionUser {
   id: string;
   email: string;
   name: string;
-  role: Role;
+  platformRole: PlatformRole | null;
+  role: Role | null;
   orgId: string | null;
   classGroupId: string | null;
-  /** Whether this identity holds a teacher/admin membership in any workspace. */
+  membershipId: string | null;
+  /** Whether this identity holds a teacher class membership. */
   canTeach: boolean;
-  /** Whether this identity holds a learner membership in any workspace. */
+  /** Whether this identity holds a learner class membership. */
   canLearn: boolean;
+  /** Number of active class memberships available to this identity. */
+  membershipCount: number;
+}
+
+export interface ScopedSessionUser extends Omit<SessionUser, "role" | "orgId" | "classGroupId" | "membershipId"> {
+  role: Role;
+  orgId: string;
+  classGroupId: string;
+  membershipId: string;
+}
+
+export interface SystemAdminSessionUser
+  extends Omit<SessionUser, "platformRole" | "role" | "orgId" | "classGroupId" | "membershipId"> {
+  platformRole: "system_admin";
+  role: null;
+  orgId: null;
+  classGroupId: null;
+  membershipId: null;
+}
+
+export type PracticeMode = "flashcard" | "gap_fill" | "sentence_build" | "listening" | "writing" | "speaking";
+export type PracticeRating = "again" | "hard" | "good" | "easy";
+export type FeedbackProvenance = "deterministic" | "ai" | "teacher";
+
+export interface ScheduleState {
+  dueAt: string;
+  intervalDays: number;
+  easeFactor: number;
+  repetition: number;
+  lapseCount: number;
+}
+
+export interface PracticePrompt {
+  cardId: string;
+  mode: PracticeMode;
+  aspect: Aspect;
+  skill: Skill;
+  cefrLevel: string;
+  front: string;
+  back: string;
+  context?: string;
+}
+
+export interface LearnerProgressSummary {
+  xp: number;
+  streakDays: number;
+  completedTests: number;
+  completedLessons: number;
+  practiceAttempts: number;
+  dueCards: number;
+}
+
+export interface SpeakingFeedback {
+  cefr: string;
+  score: number;
+  criteria: Record<string, number>;
+  feedback: string;
+  suggestions: string[];
+  provenance: FeedbackProvenance;
+  limitation?: string;
+}
+
+export type AccountTokenPurpose = "verify_email" | "reset_password";
+export type DeletionRequestStatus = "requested" | "approved" | "cancelled" | "completed";
+
+export interface SessionView {
+  id: string;
+  current: boolean;
+  createdAt: string;
+  lastSeenAt: string;
+  expiresAt: string;
+  deviceLabel: string;
+}
+
+export interface AuditCommand {
+  orgId?: string;
+  actorId?: string;
+  action: string;
+  entityType: string;
+  entityId: string;
+  metadata?: Record<string, string | number | boolean | null>;
+}
+
+export interface MessageView {
+  id: string;
+  conversationId: string;
+  senderId: string;
+  senderName: string;
+  body: string;
+  createdAt: string;
+  own: boolean;
+}
+
+export interface RiskEvidence {
+  code: "overdue_assignments" | "declining_activity" | "low_recent_accuracy";
+  label: string;
+  detail: string;
+  sourceHref: string;
+}
+
+export interface LeaderboardRow {
+  learnerId: string | null;
+  displayName: string;
+  points: number;
+  rank: number;
+  isCurrentUser: boolean;
+}
+
+export interface ChallengeView {
+  id: string;
+  title: string;
+  kind: string;
+  targetValue: number;
+  status: string;
+  startsAt: string;
+  endsAt: string;
+  progress: number;
 }

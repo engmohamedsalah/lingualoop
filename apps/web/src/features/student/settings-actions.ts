@@ -2,7 +2,7 @@
 
 import { z } from "zod";
 import { prisma } from "@lingualoop/db";
-import { requireUser } from "@/lib/auth";
+import { requireRole } from "@/lib/auth";
 import { destroySession } from "@/lib/auth";
 
 const settingsSchema = z.object({
@@ -17,7 +17,7 @@ const settingsSchema = z.object({
 });
 
 export async function saveSettingsAction(formData: FormData): Promise<{ ok: boolean; error?: string }> {
-  const user = await requireUser();
+  const user = await requireRole("learner");
   const parsed = settingsSchema.safeParse({
     name: formData.get("name"),
     nativeLanguage: formData.get("nativeLanguage"),
@@ -30,19 +30,27 @@ export async function saveSettingsAction(formData: FormData): Promise<{ ok: bool
   });
   if (!parsed.success) return { ok: false, error: "Check the form values." };
 
-  await prisma.user.update({
-    where: { id: user.id },
-    data: {
-      name: parsed.data.name,
-      nativeLanguage: parsed.data.nativeLanguage,
-      targetExam: parsed.data.targetExam,
-      targetScore: parsed.data.targetScore,
-      targetDate: parsed.data.targetDate ? new Date(parsed.data.targetDate) : null,
-      recordingConsent: parsed.data.recordingConsent === "true",
-      teacherVisibility: parsed.data.teacherVisibility === "true",
-      leaderboardVisible: parsed.data.leaderboardVisible === "true",
-    },
-  });
+  const recordingConsent = parsed.data.recordingConsent === "true";
+  await prisma.$transaction([
+    prisma.user.update({
+      where: { id: user.id },
+      data: {
+        name: parsed.data.name,
+        nativeLanguage: parsed.data.nativeLanguage,
+        targetExam: parsed.data.targetExam,
+        targetScore: parsed.data.targetScore,
+        targetDate: parsed.data.targetDate ? new Date(parsed.data.targetDate) : null,
+        recordingConsent,
+        teacherVisibility: parsed.data.teacherVisibility === "true",
+        leaderboardVisible: parsed.data.leaderboardVisible === "true",
+      },
+    }),
+    prisma.userPreference.upsert({
+      where: { userId: user.id },
+      create: { userId: user.id, recordingConsentAt: recordingConsent ? new Date() : null },
+      update: { recordingConsentAt: recordingConsent ? new Date() : null },
+    }),
+  ]);
   return { ok: true };
 }
 

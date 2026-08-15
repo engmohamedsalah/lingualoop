@@ -1,5 +1,7 @@
 import { PrismaClient } from "@prisma/client";
 import bcrypt from "bcryptjs";
+import { hashClassCode, resolveClassCodePepper } from "../src/class-code";
+import { backfillContentVersions } from "./backfill-content-versions";
 
 const prisma = new PrismaClient();
 
@@ -7,6 +9,7 @@ async function main() {
   console.log("Seeding LinguaLoop…");
 
   const passwordHash = await bcrypt.hash("password123", 10);
+  const seededJoinedAt = new Date("2026-01-01T00:00:00.000Z");
 
   const org = await prisma.organization.upsert({
     where: { id: "org-morning" },
@@ -16,69 +19,132 @@ async function main() {
 
   const teacher = await prisma.user.upsert({
     where: { email: "nancy@lingualoop.dev" },
-    update: {},
+    update: { emailVerifiedAt: seededJoinedAt },
     create: {
       email: "nancy@lingualoop.dev",
       passwordHash,
       name: "Nancy Okafor",
-      role: "teacher",
       nativeLanguage: "English",
+      emailVerifiedAt: seededJoinedAt,
     },
   });
 
   const student = await prisma.user.upsert({
     where: { email: "ahmed@lingualoop.dev" },
-    update: {},
+    update: { emailVerifiedAt: seededJoinedAt },
     create: {
       email: "ahmed@lingualoop.dev",
       passwordHash,
       name: "Ahmed K.",
-      role: "learner",
       nativeLanguage: "Arabic",
       targetExam: "IELTS",
       targetScore: "6.5",
       targetDate: new Date("2026-12-15"),
+      emailVerifiedAt: seededJoinedAt,
+    },
+  });
+
+  await prisma.userPreference.upsert({
+    where: { userId: student.id },
+    update: { onboardingCompletedAt: seededJoinedAt, onboardingStep: 3 },
+    create: {
+      userId: student.id,
+      onboardingStep: 3,
+      onboardingCompletedAt: seededJoinedAt,
+      learningMode: "balanced",
+      vibe: "encouraging",
+      timezone: "Africa/Cairo",
     },
   });
 
   const admin = await prisma.user.upsert({
     where: { email: "admin@lingualoop.dev" },
-    update: {},
+    update: { emailVerifiedAt: seededJoinedAt, platformRole: "system_admin" },
     create: {
       email: "admin@lingualoop.dev",
       passwordHash,
       name: "Platform Admin",
-      role: "admin",
+      platformRole: "system_admin",
       nativeLanguage: "English",
+      emailVerifiedAt: seededJoinedAt,
     },
   });
 
-  const klass = await prisma.classGroup.upsert({
-    where: { inviteCode: "MORNING24" },
-    update: {},
+  const classCodeHash = hashClassCode("MORNING24", resolveClassCodePepper(process.env));
+  const existingJoinCode = await prisma.classJoinCode.findUnique({
+    where: { codeHash: classCodeHash },
+    include: { classGroup: true },
+  });
+  const existingClass =
+    existingJoinCode?.classGroup ??
+    (await prisma.classGroup.findFirst({ where: { orgId: org.id, name: "Morning Cohort" } }));
+  const klass = existingClass
+    ? await prisma.classGroup.update({
+        where: { id: existingClass.id },
+        data: {
+          primaryInstructorId: teacher.id,
+          inviteCodeDeprecated: null,
+          defaultLevel: "B1",
+          termLabel: "Week 6 of 12",
+        },
+      })
+    : await prisma.classGroup.create({
+        data: {
+          id: "class-morning",
+          orgId: org.id,
+          name: "Morning Cohort",
+          primaryInstructorId: teacher.id,
+          defaultLevel: "B1",
+          termLabel: "Week 6 of 12",
+        },
+      });
+
+  await prisma.classJoinCode.upsert({
+    // The hash changes when a developer or deployment rotates the pepper. The
+    // seeded record's stable identity is its deterministic ID, not that hash.
+    where: { id: "join-code-morning" },
+    update: {
+      classGroupId: klass.id,
+      createdById: teacher.id,
+      codeHash: classCodeHash,
+      codeHint: "...G24",
+      expiresAt: null,
+      maxUses: null,
+      revokedAt: null,
+    },
     create: {
-      inviteCode: "MORNING24",
-      orgId: org.id,
-      name: "Morning Cohort",
-      defaultLevel: "B1",
-      termLabel: "Week 6 of 12",
+      id: "join-code-morning",
+      classGroupId: klass.id,
+      createdById: teacher.id,
+      codeHash: classCodeHash,
+      codeHint: "...G24",
     },
   });
 
   await prisma.membership.upsert({
     where: { userId_classGroupId: { userId: student.id, classGroupId: klass.id } },
-    update: {},
-    create: { userId: student.id, classGroupId: klass.id, role: "learner" },
+    update: { status: "active", joinedAt: seededJoinedAt, invitedById: null },
+    create: {
+      userId: student.id,
+      classGroupId: klass.id,
+      role: "learner",
+      status: "active",
+      joinedAt: seededJoinedAt,
+    },
   });
   await prisma.membership.upsert({
     where: { userId_classGroupId: { userId: teacher.id, classGroupId: klass.id } },
-    update: {},
-    create: { userId: teacher.id, classGroupId: klass.id, role: "teacher" },
+    update: { status: "active", joinedAt: seededJoinedAt, invitedById: null },
+    create: {
+      userId: teacher.id,
+      classGroupId: klass.id,
+      role: "teacher",
+      status: "active",
+      joinedAt: seededJoinedAt,
+    },
   });
-  await prisma.membership.upsert({
-    where: { userId_classGroupId: { userId: admin.id, classGroupId: klass.id } },
-    update: {},
-    create: { userId: admin.id, classGroupId: klass.id, role: "admin" },
+  await prisma.membership.deleteMany({
+    where: { userId: admin.id, classGroupId: klass.id, role: "admin" },
   });
 
   const cefrScheme = await prisma.levelScheme.upsert({
@@ -192,18 +258,46 @@ async function main() {
   });
   await prisma.testAssignment.upsert({
     where: { id: "ta-vocab-1" },
-    update: {},
+    update: {
+      testId: test.id,
+      lessonId: lesson.id,
+      classGroupId: klass.id,
+      learnerId: null,
+      dueDate: null,
+      attemptsAllowed: 1,
+      status: "assigned",
+    },
     create: {
       id: "ta-vocab-1",
       testId: test.id,
       lessonId: lesson.id,
       classGroupId: klass.id,
-      dueDate: new Date("2026-08-14"),
+      dueDate: null,
       attemptsAllowed: 1,
     },
   });
 
-  console.log("Seeded: org, teacher (nancy@lingualoop.dev / password123), student (ahmed@lingualoop.dev / password123), admin (admin@lingualoop.dev / password123), class MORNING24, lesson, test.");
+  await prisma.lessonAssignment.upsert({
+    where: { id: "la-cashless-1" },
+    update: {
+      lessonId: lesson.id,
+      classGroupId: klass.id,
+      learnerId: null,
+      dueDate: null,
+      status: "assigned",
+    },
+    create: {
+      id: "la-cashless-1",
+      lessonId: lesson.id,
+      classGroupId: klass.id,
+      dueDate: null,
+      status: "assigned",
+    },
+  });
+
+  await backfillContentVersions(prisma);
+
+  console.log("Seeded development organization, users, class, lesson, and test.");
 }
 
 main()

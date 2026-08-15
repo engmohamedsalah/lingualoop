@@ -1,7 +1,7 @@
-import { requireUser } from "@/lib/auth";
+import { requireRole } from "@/lib/auth";
 import { SessionCapture } from "@/features/student/capture";
 
 export default async function CapturePage() {
-  await requireUser();
+  await requireRole("learner");
   return <SessionCapture />;
 }

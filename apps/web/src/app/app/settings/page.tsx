@@ -1,9 +1,9 @@
 import { prisma } from "@lingualoop/db";
-import { requireUser } from "@/lib/auth";
+import { requireRole } from "@/lib/auth";
 import { SettingsForm } from "@/features/student/settings";
 
 export default async function SettingsPage() {
-  const user = await requireUser();
+  const user = await requireRole("learner");
   const dbUser = await prisma.user.findUniqueOrThrow({ where: { id: user.id } });
 
   return (

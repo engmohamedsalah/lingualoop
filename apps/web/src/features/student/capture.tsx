@@ -4,6 +4,7 @@ import { useState, useTransition } from "react";
 import { Button, GlassCard, SkillBadge, Textarea } from "@lingualoop/ui";
 import type { NewLearningItemInput } from "@lingualoop/types";
 import { parseNotesAction, saveParsedItemsAction, type ParseNotesResult } from "@/features/student/actions";
+import { Icon } from "@/components/icon";
 
 export function SessionCapture() {
   const [notes, setNotes] = useState("");
@@ -13,7 +14,7 @@ export function SessionCapture() {
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [done, setDone] = useState<number | null>(null);
-  const [_, startTransition] = useTransition();
+  const [, startTransition] = useTransition();
 
   function run() {
     setError(null);
@@ -86,7 +87,7 @@ export function SessionCapture() {
         <div className="mt-4 flex items-center justify-between">
           <p className="text-body-sm text-on-surface-variant">{notes.length} characters</p>
           <Button onClick={run} disabled={pending || notes.trim().length < 10}>
-            <span className="material-symbols-outlined text-[18px]">auto_awesome</span>
+            <Icon name="autoAwesome" className="h-[18px] w-[18px]" />
             {pending ? "Structuring…" : "Build items"}
           </Button>
         </div>
@@ -121,13 +122,13 @@ export function SessionCapture() {
                   aria-label={`Remove ${item.fields.f1 ?? item.aspect}`}
                   className="rounded-lg p-2 text-on-surface-variant hover:bg-surface-container-high hover:text-error"
                 >
-                  <span className="material-symbols-outlined text-[18px]">delete</span>
+                  <Icon name="delete" className="h-[18px] w-[18px]" />
                 </button>
               </li>
             ))}
           </ul>
           <div className="mt-4 flex items-center justify-between gap-3">
-            <p className="text-body-sm text-on-surface-variant">Remove anything you don't want — then save.</p>
+            <p className="text-body-sm text-on-surface-variant">Remove anything you don&apos;t want — then save.</p>
             <Button onClick={saveAll} disabled={saving || drafts.length === 0}>
               {saving ? "Saving…" : `Save ${drafts.length} item${drafts.length === 1 ? "" : "s"} to my review queue`}
             </Button>

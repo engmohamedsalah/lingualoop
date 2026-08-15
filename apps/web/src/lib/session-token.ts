@@ -4,16 +4,27 @@
  * and the edge middleware.
  */
 
+import { resolveSessionSecret } from "./session-secret";
+
 const COOKIE_NAME = "ll_session";
 const SESSION_TTL_MS = 1000 * 60 * 60 * 24 * 30; // 30 days
 
-export interface SessionPayload {
+export interface SessionClaimsV1 {
   uid: string;
   exp: number;
 }
 
+export interface SessionClaimsV2 {
+  version: 2;
+  userId: string;
+  membershipId: string | null;
+  expiresAt: number;
+}
+
+export type SessionPayload = SessionClaimsV1 | SessionClaimsV2;
+
 async function secretKey(): Promise<CryptoKey> {
-  const secret = process.env.SESSION_SECRET ?? "dev-secret-change-me-0123456789abcdef";
+  const secret = resolveSessionSecret();
   return crypto.subtle.importKey(
     "raw",
     new TextEncoder().encode(secret),
@@ -49,17 +60,41 @@ export async function verifyToken(token: string): Promise<SessionPayload | null>
       new TextEncoder().encode(body),
     );
     if (!valid) return null;
-    const payload = JSON.parse(atob(body)) as SessionPayload;
-    if (typeof payload.uid !== "string" || typeof payload.exp !== "number") return null;
-    if (payload.exp < Date.now()) return null;
-    return payload;
+    const payload = JSON.parse(atob(body)) as unknown;
+    if (!payload || typeof payload !== "object") return null;
+
+    if (
+      "version" in payload &&
+      payload.version === 2 &&
+      "userId" in payload &&
+      typeof payload.userId === "string" &&
+      "membershipId" in payload &&
+      (typeof payload.membershipId === "string" || payload.membershipId === null) &&
+      "expiresAt" in payload &&
+      typeof payload.expiresAt === "number"
+    ) {
+      if (payload.expiresAt < Date.now()) return null;
+      return payload as SessionClaimsV2;
+    }
+
+    if (
+      "uid" in payload &&
+      typeof payload.uid === "string" &&
+      "exp" in payload &&
+      typeof payload.exp === "number"
+    ) {
+      if (payload.exp < Date.now()) return null;
+      return payload as SessionClaimsV1;
+    }
+
+    return null;
   } catch {
     return null;
   }
 }
 
-export function newSessionPayload(uid: string): SessionPayload {
-  return { uid, exp: Date.now() + SESSION_TTL_MS };
+export function newSessionClaims(userId: string, membershipId: string | null): SessionClaimsV2 {
+  return { version: 2, userId, membershipId, expiresAt: Date.now() + SESSION_TTL_MS };
 }
 
 export { COOKIE_NAME };

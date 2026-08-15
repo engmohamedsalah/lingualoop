@@ -1,21 +1,20 @@
 import { prisma } from "@lingualoop/db";
-import { requireRole } from "@/lib/auth";
+import { requireTeachingContext } from "@/lib/auth";
 import { LevelSchemes } from "@/features/teacher/levels";
 
 export default async function LevelsPage() {
-  const user = await requireRole("teacher", "admin");
-
-  const memberships = await prisma.membership.findMany({
-    where: { userId: user.id },
-    include: { classGroup: true },
-  });
-  const orgIds = [...new Set(memberships.map((m) => m.classGroup.orgId))];
-
-  const schemes = await prisma.levelScheme.findMany({
-    where: { orgId: { in: orgIds } },
-    orderBy: { id: "asc" },
-  });
-  const activeId = memberships[0]?.classGroup.levelSchemeId ?? null;
+  const user = await requireTeachingContext();
+  const [schemes, klass] = await Promise.all([
+    prisma.levelScheme.findMany({
+      where: { orgId: user.orgId },
+      orderBy: { id: "asc" },
+    }),
+    prisma.classGroup.findUnique({
+      where: { id: user.classGroupId },
+      select: { levelSchemeId: true },
+    }),
+  ]);
+  const activeId = klass?.levelSchemeId ?? null;
 
   return (
     <LevelSchemes

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import { Icon } from "@/components/icon";
 
 export default function ErrorPage({ error, reset }: { error: Error & { digest?: string }; reset: () => void }) {
   useEffect(() => {
@@ -10,11 +11,11 @@ export default function ErrorPage({ error, reset }: { error: Error & { digest?: 
   return (
     <div className="flex min-h-[60vh] flex-col items-center justify-center gap-4 p-6 text-center">
       <div className="flex h-16 w-16 items-center justify-center rounded-full bg-error-container/40">
-        <span className="material-symbols-outlined text-error" data-weight="fill">error</span>
+        <Icon name="error" className="h-7 w-7 text-error" />
       </div>
       <h1 className="text-headline-md">Something went wrong</h1>
       <p className="max-w-md text-body-sm text-on-surface-variant">
-        We couldn't load this page. Try again — if it keeps failing, check back in a few minutes.
+        We couldn&apos;t load this page. Try again — if it keeps failing, check back in a few minutes.
       </p>
       <button
         onClick={reset}

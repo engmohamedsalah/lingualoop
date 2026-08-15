@@ -1,14 +1,29 @@
 "use client";
 
-import { useState, useTransition } from "react";
+import { useEffect, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
+import Link from "next/link";
 import { Button, GlassCard, Input, Label } from "@lingualoop/ui";
 import { loginAction, registerAction } from "./actions";
+import type { DemoAccount } from "./demo-accounts";
 
-export function LoginForm() {
+function authHref(path: "/login" | "/register", returnTo?: string): string {
+  return returnTo ? `${path}?next=${encodeURIComponent(returnTo)}` : path;
+}
+
+export function LoginForm({
+  returnTo,
+  demoAccounts = [],
+}: {
+  returnTo?: string;
+  demoAccounts?: DemoAccount[];
+}) {
   const router = useRouter();
   const [error, setError] = useState<string | null>(null);
+  const [hydrated, setHydrated] = useState(false);
   const [pending, startTransition] = useTransition();
+
+  useEffect(() => setHydrated(true), []);
 
   function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -27,6 +42,7 @@ export function LoginForm() {
         <p className="text-body-sm text-on-surface-variant">Sign in to keep your streak alive.</p>
       </div>
       <form onSubmit={onSubmit} className="flex flex-col gap-4">
+        {returnTo ? <input type="hidden" name="returnTo" value={returnTo} /> : null}
         <div>
           <Label htmlFor="email">Email</Label>
           <Input id="email" name="email" type="email" placeholder="you@example.com" required />
@@ -34,29 +50,35 @@ export function LoginForm() {
         <div>
           <Label htmlFor="password">Password</Label>
           <Input id="password" name="password" type="password" placeholder="••••••••" required />
+          <Link href="/forgot-password" className="mt-2 inline-block text-body-sm font-semibold text-primary hover:underline">Forgot password?</Link>
         </div>
         {error && <p className="text-body-sm text-error">{error}</p>}
-        <Button type="submit" disabled={pending} className="w-full py-3">
+        <Button type="submit" disabled={!hydrated || pending} className="w-full py-3">
           {pending ? "Signing in…" : "Sign in"}
         </Button>
       </form>
       <p className="mt-4 text-center text-body-sm text-on-surface-variant">
-        New here? <a href="/register" className="font-semibold text-primary hover:underline">Create an account</a>
+        New here? <Link href={authHref("/register", returnTo)} className="font-semibold text-primary hover:underline">Create an account</Link>
       </p>
-      <div className="mt-6 rounded-xl bg-surface-container-low p-4 text-body-sm text-on-surface-variant">
-        <p className="font-semibold text-on-surface">Demo accounts (seeded)</p>
-        <p>Teacher: nancy@lingualoop.dev · password123</p>
-        <p>Student: ahmed@lingualoop.dev · password123</p>
-      </div>
+      {demoAccounts.length > 0 && (
+        <div className="mt-6 rounded-xl bg-surface-container-low p-4 text-body-sm text-on-surface-variant">
+          <p className="font-semibold text-on-surface">Local demo accounts</p>
+          {demoAccounts.map((account) => (
+            <p key={account.email}>{account.label}: {account.email} · {account.password}</p>
+          ))}
+        </div>
+      )}
     </GlassCard>
   );
 }
 
-export function RegisterForm() {
+export function RegisterForm({ returnTo }: { returnTo?: string }) {
   const router = useRouter();
-  const [role, setRole] = useState<"learner" | "teacher">("learner");
   const [error, setError] = useState<string | null>(null);
+  const [hydrated, setHydrated] = useState(false);
   const [pending, startTransition] = useTransition();
+
+  useEffect(() => setHydrated(true), []);
 
   function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -75,6 +97,7 @@ export function RegisterForm() {
         <p className="text-body-sm text-on-surface-variant">Free to start — your lessons, your pace.</p>
       </div>
       <form onSubmit={onSubmit} className="flex flex-col gap-4">
+        {returnTo ? <input type="hidden" name="returnTo" value={returnTo} /> : null}
         <div>
           <Label htmlFor="name">Full name</Label>
           <Input id="name" name="name" placeholder="Ahmed Khaled" required />
@@ -87,32 +110,16 @@ export function RegisterForm() {
           <Label htmlFor="password">Password</Label>
           <Input id="password" name="password" type="password" placeholder="8+ characters" required minLength={8} />
         </div>
-        <div>
-          <Label>I am a…</Label>
-          <div className="grid grid-cols-2 gap-2">
-            {(["learner", "teacher"] as const).map((r) => (
-              <button
-                key={r}
-                type="button"
-                onClick={() => setRole(r)}
-                className={`rounded-xl border-2 p-3 text-center transition-colors ${
-                  role === r ? "border-primary bg-primary-container/10" : "border-outline-variant hover:border-primary"
-                }`}
-              >
-                <span className="block text-body-sm font-semibold capitalize">{r}</span>
-                <span className="text-[11px] text-on-surface-variant">{r === "learner" ? "Learn and practice" : "Teach a class"}</span>
-              </button>
-            ))}
-          </div>
-          <input type="hidden" name="role" value={role} />
-        </div>
+        <p className="rounded-xl bg-surface-container-low p-3 text-body-sm text-on-surface-variant">
+          Public accounts are created for learners. Teacher accounts are provisioned by an administrator.
+        </p>
         {error && <p className="text-body-sm text-error">{error}</p>}
-        <Button type="submit" disabled={pending} className="w-full py-3">
+        <Button type="submit" disabled={!hydrated || pending} className="w-full py-3">
           {pending ? "Creating…" : "Create account"}
         </Button>
       </form>
       <p className="mt-4 text-center text-body-sm text-on-surface-variant">
-        Already have an account? <a href="/login" className="font-semibold text-primary hover:underline">Sign in</a>
+        Already have an account? <Link href={authHref("/login", returnTo)} className="font-semibold text-primary hover:underline">Sign in</Link>
       </p>
     </GlassCard>
   );

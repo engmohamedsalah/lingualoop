@@ -1,17 +1,19 @@
 import { notFound } from "next/navigation";
 import { prisma } from "@lingualoop/db";
-import { requireUser } from "@/lib/auth";
+import { requireRole } from "@/lib/auth";
 import { TestRunner } from "@/features/student/test-runner";
+import { findAccessibleAssignment } from "@/features/student/assessment-policy";
 import type { LearnerQuestionDto } from "@lingualoop/types";
 
 export default async function TestPage({ params }: { params: Promise<{ id: string }> }) {
-  const user = await requireUser();
+  const user = await requireRole("learner");
   const { id } = await params;
 
-  // Students may only take a test through an assignment scoped to their class.
-  const assignment = await prisma.testAssignment.findFirst({
-    where: { testId: id, classGroupId: user.classGroupId ?? "__none__", status: "assigned" },
-    include: { test: { include: { questions: { orderBy: { sortOrder: "asc" } } } } },
+  const assignment = await findAccessibleAssignment(prisma, {
+    userId: user.id,
+    classGroupId: user.classGroupId,
+    testId: id,
+    now: new Date(),
   });
   if (!assignment) notFound();
   const test = assignment.test;
@@ -31,7 +33,6 @@ export default async function TestPage({ params }: { params: Promise<{ id: strin
     <TestRunner
       test={{ id: test.id, title: test.title, instructions: test.instructions, timeLimitMin: test.timeLimitMin }}
       questions={questions}
-      attemptsAllowed={assignment.attemptsAllowed}
     />
   );
 }

@@ -1,0 +1,25 @@
+import { notFound } from "next/navigation";
+import { Button, GlassCard } from "@lingualoop/ui";
+import { prisma } from "@lingualoop/db";
+import { requireRole } from "@/lib/auth";
+import { joinChallengeAction } from "@/features/teacher/challenges/actions";
+import { buildChallengeProgress, isChallengeKind, isChallengeStatus, syncChallengeWindow } from "@/features/teacher/challenges/service";
+
+export default async function LearnerChallengeDetailPage({ params }: { params: Promise<{ challengeId: string }> }) {
+  const actor = await requireRole("learner");
+  const { challengeId } = await params;
+  const challenge = await prisma.challenge.findFirst({
+    where: { id: challengeId, classGroupId: actor.classGroupId, classGroup: { orgId: actor.orgId }, status: { in: ["published", "active", "completed"] } },
+    include: { participants: { include: { learner: { select: { name: true, leaderboardVisible: true } } } } },
+  });
+  if (!challenge || !isChallengeStatus(challenge.status) || !isChallengeKind(challenge.kind)) notFound();
+  const status = await syncChallengeWindow(prisma, { challengeId, status: challenge.status, startsAt: challenge.startsAt, endsAt: challenge.endsAt, now: new Date() });
+  const joined = challenge.participants.some((participant) => participant.learnerId === actor.id);
+  const learnerIds = challenge.participants.map((participant) => participant.learnerId);
+  const events = learnerIds.length ? await prisma.learningEvent.findMany({ where: { userId: { in: learnerIds }, occurredAt: { gte: challenge.startsAt, lte: challenge.endsAt } }, select: { userId: true, kind: true, occurredAt: true } }) : [];
+  const rows = buildChallengeProgress({ challenge: { kind: challenge.kind, targetValue: challenge.targetValue, startsAt: challenge.startsAt, endsAt: challenge.endsAt, status }, participants: challenge.participants.map((participant) => ({ learnerId: participant.learnerId, name: participant.learner.name, leaderboardVisible: participant.learner.leaderboardVisible, joinedAt: participant.joinedAt })), events, currentUserId: actor.id });
+  const mine = rows.find((row) => row.learnerId === actor.id);
+  return <div className="flex flex-col gap-6"><header><p className="text-label-caps font-semibold uppercase text-primary">{status}</p><h1 className="text-headline-md">{challenge.title}</h1><p className="mt-1 text-body-sm text-on-surface-variant">{challenge.description || "A class practice goal."}</p></header><GlassCard className="p-6"><div className="flex flex-wrap items-center justify-between gap-4"><div><h2 className="text-title-sm">{joined ? "Your progress" : "Join this challenge"}</h2><p className="mt-1 text-body-sm text-on-surface-variant">Goal: {challenge.targetValue} {kindLabel(challenge.kind)}. Only evidence saved after you join and inside the challenge window counts.</p>{challenge.rewardText ? <p className="mt-2 text-body-sm"><strong>Recognition:</strong> {challenge.rewardText}</p> : null}</div>{!joined && ["published", "active"].includes(status) ? <form action={joinChallengeAction}><input type="hidden" name="challengeId" value={challenge.id} /><Button type="submit">Join challenge</Button></form> : null}</div>{mine ? <div className="mt-5"><div className="flex justify-between text-body-sm"><strong>{mine.progress} / {mine.targetValue}</strong><span>{Math.min(100, Math.round(mine.progress / mine.targetValue * 100))}%</span></div><div role="progressbar" aria-label="Challenge progress" aria-valuenow={mine.progress} aria-valuemin={0} aria-valuemax={mine.targetValue} className="mt-2 h-3 overflow-hidden rounded-full bg-surface-container"><div className="h-full rounded-full bg-primary" style={{ width: `${Math.min(100, mine.progress / mine.targetValue * 100)}%` }} /></div>{mine.isWinner ? <p className="mt-3 font-semibold text-primary">You are a challenge winner.</p> : null}</div> : null}</GlassCard><GlassCard className="overflow-hidden"><div className="border-b border-outline-variant/30 p-5"><h2 className="text-title-sm">Class progress</h2><p className="text-body-sm text-on-surface-variant">Learners can hide their identity from competitive views.</p></div>{rows.length === 0 ? <p className="p-6 text-body-sm text-on-surface-variant">No participants yet.</p> : <table className="w-full text-left text-body-sm"><thead className="bg-surface-container"><tr><th className="p-3">Rank</th><th className="p-3">Participant</th><th className="p-3">Progress</th></tr></thead><tbody>{rows.map((row) => <tr key={row.learnerId} className={`border-t border-outline-variant/20 ${row.isCurrentUser ? "font-bold" : ""}`}><td className="p-3">#{row.rank}</td><td className="p-3">{row.displayName}{row.isCurrentUser ? " (you)" : ""}</td><td className="p-3">{row.progress} / {row.targetValue}</td></tr>)}</tbody></table>}</GlassCard><p className="text-body-sm text-on-surface-variant">Participation is final for this challenge so recorded progress and results remain auditable.</p></div>;
+}
+
+function kindLabel(kind: string): string { return kind === "writing_sessions" ? "writing sessions" : kind === "speaking_sessions" ? "speaking sessions" : "practice sessions"; }

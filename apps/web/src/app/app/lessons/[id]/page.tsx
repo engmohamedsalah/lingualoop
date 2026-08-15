@@ -1,112 +1,93 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { prisma } from "@lingualoop/db";
-import { GlassCard, LevelBadge, SkillBadge } from "@lingualoop/ui";
-import { requireUser } from "@/lib/auth";
+import { GlassCard } from "@lingualoop/ui";
+import { requireRole } from "@/lib/auth";
+import { findAccessibleAssignment } from "@/features/student/assessment-policy";
+import { decodeItemFields } from "@/features/content/decoders";
+import { CompleteLessonButton } from "@/features/student/complete-lesson-button";
+import { LessonPreview } from "@/features/content/lesson-preview";
 
 export default async function LessonDetailPage({ params }: { params: Promise<{ id: string }> }) {
-  const user = await requireUser();
+  const user = await requireRole("learner");
   const { id } = await params;
-  const lesson = await prisma.lesson.findFirst({
-    where: { id, status: "published", classGroupId: user.classGroupId ?? "__none__" },
+  const now = new Date();
+  const delivery = await prisma.lessonDelivery.findFirst({
+    where: {
+      learnerId: user.id,
+      status: { not: "cancelled" },
+      assignment: {
+        lessonId: id,
+        classGroupId: user.classGroupId,
+        status: "assigned",
+        lessonVersion: { status: "published" },
+        AND: [
+          { OR: [{ availableAt: null }, { availableAt: { lte: now } }] },
+          { OR: [{ dueDate: null }, { dueDate: { gte: now } }] },
+        ],
+      },
+    },
+    orderBy: { assignment: { assignedAt: "desc" } },
     include: {
-      items: { orderBy: { sortOrder: "asc" } },
-      resources: true,
-      assignments: true,
+      assignment: {
+        include: {
+          lesson: { select: { id: true } },
+          lessonVersion: {
+            include: {
+              items: { orderBy: { sortOrder: "asc" } },
+              resources: { orderBy: { sortOrder: "asc" } },
+            },
+          },
+        },
+      },
     },
   });
-  if (!lesson) notFound();
-
-  const skills = JSON.parse(lesson.skills) as string[];
-  const grouped = new Map<string, typeof lesson.items>();
-  for (const item of lesson.items) {
-    const list = grouped.get(item.aspect) ?? [];
-    list.push(item);
-    grouped.set(item.aspect, list);
+  const lesson = delivery?.assignment.lessonVersion;
+  if (!delivery || !lesson) notFound();
+  if (delivery.status === "assigned") {
+    await prisma.lessonDelivery.updateMany({
+      where: { id: delivery.id, learnerId: user.id, status: "assigned" },
+      data: { status: "opened", openedAt: now },
+    });
   }
 
-  const testAssignment = await prisma.testAssignment.findFirst({
-    where: {
-      classGroupId: user.classGroupId ?? "__none__",
-      status: "assigned",
-      OR: [{ lessonId: lesson.id }, { lessonId: null }],
-    },
-    include: { test: true },
+  const previewItems = lesson.items.map((item) => {
+    const fields = decodeItemFields(item.fields).value;
+    return {
+      id: item.id,
+      aspect: item.aspect,
+      label: fields.f1 ?? item.aspect,
+      detail: [fields.f2, fields.f3].filter(Boolean).join(" · ") || null,
+      skill: item.skill,
+    };
+  });
+  const testAssignment = await findAccessibleAssignment(prisma, {
+    userId: user.id,
+    classGroupId: user.classGroupId,
+    lessonId: id,
+    now,
   });
 
   return (
     <div className="flex flex-col gap-6">
-      <Link href="/app/lessons" className="w-fit text-body-sm font-semibold text-on-surface-variant hover:text-primary">
-        ← My Lessons
-      </Link>
-
-      <header className="rounded-2xl border border-white/40 bg-white/70 p-6 shadow-glass backdrop-blur-md">
-        <div className="flex flex-wrap items-center gap-3">
-          <h1 className="text-headline-md">{lesson.title}</h1>
-          <LevelBadge level={lesson.cefrLevel} />
-          <span className="inline-flex items-center gap-1 rounded-full bg-tertiary/10 px-2.5 py-0.5 text-[11px] font-bold text-tertiary">
-            <span className="material-symbols-outlined text-[13px]">school</span>Shared by your teacher
-          </span>
-        </div>
-        <p className="text-body-sm text-on-surface-variant">{lesson.description}</p>
-        <div className="flex flex-wrap gap-2">
-          {skills.map((s) => (
-            <SkillBadge key={s} skill={s as never} />
-          ))}
-        </div>
-        {testAssignment && (
-          <Link
-            href={`/app/tests/${testAssignment.test.id}`}
-            className="mt-1 w-fit rounded-xl bg-primary px-5 py-2.5 text-label-caps font-semibold text-on-primary shadow-pop"
-          >
-            Take the attached test → {testAssignment.test.title}
-          </Link>
-        )}
-      </header>
-
-      {lesson.objective && (
-        <GlassCard className="border-l-4 border-l-tertiary p-5">
-          <p className="text-body-sm text-on-surface-variant">
-            <span className="font-semibold text-on-surface">Objective:</span> {lesson.objective}
-          </p>
-        </GlassCard>
-      )}
-
-      {[...grouped.entries()].map(([aspect, items]) => (
-        <GlassCard key={aspect} className="p-6">
-          <h2 className="mb-3 text-title-sm">{aspect}</h2>
-          <ul className="flex flex-col divide-y divide-outline-variant/20">
-            {items.map((item) => {
-              const fields = JSON.parse(item.fields) as Record<string, string>;
-              return (
-                <li key={item.id} className="flex items-center gap-3 py-3">
-                  <div className="min-w-0 flex-1">
-                    <p className="font-semibold">{fields.f1 ?? item.aspect}</p>
-                    {(fields.f2 || fields.f3) && (
-                      <p className="truncate text-body-sm text-on-surface-variant">{fields.f2 ? `${fields.f2} · ` : ""}{fields.f3}</p>
-                    )}
-                  </div>
-                  <SkillBadge skill={item.skill as never} />
-                </li>
-              );
-            })}
-          </ul>
-        </GlassCard>
-      ))}
-
-      {lesson.resources.length > 0 && (
-        <GlassCard className="p-6">
-          <h2 className="mb-3 text-title-sm">Resources</h2>
-          <ul className="flex flex-col gap-2">
-            {lesson.resources.map((r) => (
-              <li key={r.id} className="flex items-center gap-2 rounded-xl bg-surface-container-lowest/60 px-4 py-2.5 text-body-sm">
-                <span className="material-symbols-outlined text-tertiary">link</span>
-                <span className="truncate">{r.title}</span>
-              </li>
-            ))}
-          </ul>
-        </GlassCard>
-      )}
+      <Link href="/app/lessons" className="w-fit text-body-sm font-semibold text-on-surface-variant hover:text-primary">← My lessons</Link>
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl bg-tertiary/10 px-4 py-3 text-body-sm">
+        <span className="font-semibold text-tertiary">Assigned version {lesson.versionNumber}</span>
+        {testAssignment ? <Link href={`/app/tests/${testAssignment.test.id}`} className="rounded-xl bg-primary px-4 py-2.5 font-semibold text-on-primary">Take attached test: {testAssignment.test.title}</Link> : null}
+      </div>
+      <LessonPreview
+        title={lesson.title}
+        description={lesson.description}
+        objective={lesson.objective}
+        cefrLevel={lesson.cefrLevel}
+        items={previewItems}
+        resources={lesson.resources.map((resource) => ({ id: resource.id, title: resource.title, url: resource.url }))}
+      />
+      <GlassCard className="p-6">
+        <h2 className="text-title-sm">Finished this lesson?</h2>
+        <p className="mb-4 mt-1 text-body-sm text-on-surface-variant">Mark it complete so you and your teacher can track progress.</p>
+        <CompleteLessonButton deliveryId={delivery.id} completed={delivery.status === "completed"} />
+      </GlassCard>
     </div>
   );
 }

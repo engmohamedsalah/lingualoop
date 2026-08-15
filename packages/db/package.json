@@ -9,6 +9,8 @@
   },
   "scripts": {
     "db:push": "prisma db push",
+    "db:backfill-content-versions": "tsx prisma/backfill-content-versions.ts",
+    "db:remediate-system-admin": "tsx prisma/remediate-system-admin.ts",
     "db:seed": "tsx prisma/seed.ts",
     "generate": "prisma generate",
     "test": "vitest run --passWithNoTests"

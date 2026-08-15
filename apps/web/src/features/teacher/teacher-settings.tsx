@@ -2,18 +2,21 @@
 
 import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
+import Link from "next/link";
 import { Button, GlassCard, Input, Label } from "@lingualoop/ui";
 import { logoutAction } from "@/features/student/settings-actions";
 import { saveTeacherSettingsAction } from "./actions";
+import { Icon } from "@/components/icon";
 
 interface TeacherSettingsFormProps {
-  initial: { name: string; email: string; className: string | null; inviteCode: string | null; defaultLevel: string | null };
+  initial: { name: string; email: string; classGroupId: string | null; className: string | null; defaultLevel: string | null };
 }
 
 export function TeacherSettingsForm({ initial }: TeacherSettingsFormProps) {
   const router = useRouter();
   const [name, setName] = useState(initial.name);
   const [saved, setSaved] = useState(false);
+  const [error, setError] = useState<string | null>(null);
   const [pending, startTransition] = useTransition();
 
   function save(e: React.FormEvent<HTMLFormElement>) {
@@ -22,13 +25,14 @@ export function TeacherSettingsForm({ initial }: TeacherSettingsFormProps) {
       try {
         const res = await saveTeacherSettingsAction(new FormData(e.currentTarget));
         if (res.ok) {
+          setError(null);
           setSaved(true);
           setTimeout(() => setSaved(false), 2500);
         } else {
-          window.alert(res.error ?? "Couldn't save.");
+          setError(res.error ?? "Couldn't save.");
         }
       } catch {
-        window.alert("Couldn't save — try again.");
+        setError("Couldn't save — try again.");
       }
     });
   }
@@ -62,14 +66,18 @@ export function TeacherSettingsForm({ initial }: TeacherSettingsFormProps) {
                 <span className="text-body-sm text-on-surface-variant">{initial.defaultLevel ?? "B1"} default level</span>
               </div>
               <p className="flex items-center gap-2 text-body-sm text-on-surface-variant">
-                <span className="material-symbols-outlined text-[16px] text-tertiary">groups</span>
-                Invite code: <span className="rounded-md bg-surface-container-high px-2 py-0.5 font-mono font-bold">{initial.inviteCode}</span>
-                — students join with this code
+                <Icon name="groups" className="h-4 w-4 text-tertiary" />
+                Students can request access with a class code, or you can add and invite them directly.
               </p>
+              {initial.classGroupId ? (
+                <Link href={`/teach/classes/${initial.classGroupId}`} className="font-semibold text-primary hover:underline">
+                  Manage students, requests, and class code
+                </Link>
+              ) : null}
             </div>
           ) : (
             <p className="rounded-xl bg-surface-container-low px-4 py-3 text-body-sm text-on-surface-variant">
-              You're not attached to a class yet — create one from your dashboard to start teaching.
+              You&apos;re not attached to a class yet — create one from your dashboard to start teaching.
             </p>
           )}
         </GlassCard>
@@ -77,7 +85,7 @@ export function TeacherSettingsForm({ initial }: TeacherSettingsFormProps) {
         <GlassCard className="flex flex-col gap-4 p-6">
           <h2 className="text-title-sm">Notifications</h2>
           <p className="text-body-sm text-on-surface-variant">
-            You'll be notified in-app when students submit tests or complete assignments.
+            You&apos;ll be notified in-app when students submit tests or complete assignments.
           </p>
         </GlassCard>
 
@@ -85,9 +93,10 @@ export function TeacherSettingsForm({ initial }: TeacherSettingsFormProps) {
           <Button type="submit" disabled={pending} className="px-6">
             {pending ? "Saving…" : "Save changes"}
           </Button>
-          {saved && <span className="text-body-sm font-semibold text-tertiary">Saved ✓</span>}
+          {saved && <span role="status" className="text-body-sm font-semibold text-tertiary">Saved ✓</span>}
+          {error && <span role="alert" className="text-body-sm font-semibold text-error">{error}</span>}
           <Button variant="ghost" className="ml-auto" type="button" onClick={() => void logoutAction().then(() => router.push("/login"))}>
-            <span className="material-symbols-outlined text-[18px]">logout</span> Log out
+            <Icon name="logout" className="h-[18px] w-[18px]" /> Log out
           </Button>
         </div>
       </form>

@@ -2,10 +2,9 @@
 
 import { useState, useTransition } from "react";
 import { Button, GlassCard, Input, Label, Toggle } from "@lingualoop/ui";
-import type { LevelScheme, Skill } from "@lingualoop/types";
+import type { LevelScheme } from "@lingualoop/types";
 import { createLevelSchemeAction, setDefaultSchemeAction } from "./actions";
-
-const SKILLS: Skill[] = ["Reading", "Listening", "Writing", "Speaking"];
+import { Icon } from "@/components/icon";
 
 export function LevelSchemes({ schemes, activeId }: { schemes: LevelScheme[]; activeId: string | null }) {
   const [open, setOpen] = useState(false);
@@ -14,7 +13,7 @@ export function LevelSchemes({ schemes, activeId }: { schemes: LevelScheme[]; ac
   const [perSkill, setPerSkill] = useState(false);
   const [pending, setPending] = useState(false);
   const [result, setResult] = useState<string | null>(null);
-  const [_, startTransition] = useTransition();
+  const [, startTransition] = useTransition();
 
   function save() {
     const clean = levels.map((l) => l.trim()).filter(Boolean);
@@ -50,11 +49,11 @@ export function LevelSchemes({ schemes, activeId }: { schemes: LevelScheme[]; ac
         <div>
           <h1 className="text-headline-md">Level Schemes</h1>
           <p className="text-body-sm text-on-surface-variant">
-            Define how your students' levels are labelled — CEFR, Beginner–Fluent, A/B/C, or your own.
+            Define how your students&apos; levels are labelled — CEFR, Beginner–Fluent, A/B/C, or your own.
           </p>
         </div>
         <Button onClick={() => setOpen(true)}>
-          <span className="material-symbols-outlined text-[18px]">add</span> New scheme
+          <Icon name="add" className="h-[18px] w-[18px]" /> New scheme
         </Button>
       </header>
 
@@ -127,14 +126,14 @@ export function LevelSchemes({ schemes, activeId }: { schemes: LevelScheme[]; ac
                 <div className="flex flex-col gap-2">
                   {levels.map((l, i) => (
                     <div key={i} className="flex items-center gap-2">
-                      <span className="material-symbols-outlined text-on-surface-variant/40">drag_indicator</span>
+                      <Icon name="drag" className="h-5 w-5 text-on-surface-variant/40" />
                       <Input value={l} onChange={(e) => setLevels((prev) => prev.map((x, j) => (j === i ? e.target.value : x)))} placeholder={`Level ${i + 1} label`} />
                       <button onClick={() => setLevels((prev) => prev.filter((_, j) => j !== i))} className="text-on-surface-variant hover:text-error">✕</button>
                     </div>
                   ))}
                 </div>
                 <Button variant="ghost" className="mt-2 !py-1.5" onClick={() => setLevels((prev) => [...prev, ""])}>
-                  <span className="material-symbols-outlined text-[16px]">add</span> Add level
+                  <Icon name="add" className="h-4 w-4" /> Add level
                 </Button>
               </div>
               {perSkill && (

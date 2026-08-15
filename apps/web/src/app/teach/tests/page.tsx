@@ -1,14 +1,14 @@
 import Link from "next/link";
 import { prisma } from "@lingualoop/db";
 import { GlassCard, LevelBadge } from "@lingualoop/ui";
-import { requireRole } from "@/lib/auth";
+import { requireTeachingContext } from "@/lib/auth";
 
 export default async function TeachTestsPage() {
-  const user = await requireRole("teacher", "admin");
+  const user = await requireTeachingContext();
   const tests = await prisma.test.findMany({
-    where: { authorId: user.id },
+    where: { authorId: user.id, orgId: user.orgId },
     orderBy: { createdAt: "desc" },
-    include: { _count: { select: { questions: true, attempts: true } } },
+    include: { _count: { select: { questions: true, attempts: true, versions: true, assignments: true } } },
   });
 
   return (
@@ -51,6 +51,13 @@ export default async function TeachTestsPage() {
                 </span>
                 <span className="text-body-sm text-on-surface-variant">{test._count.attempts} attempts</span>
               </div>
+              <p className="text-xs text-on-surface-variant">v{test._count.versions} · {test._count.assignments} assignments</p>
+              <Link
+                href={`/teach/tests/${test.id}`}
+                className="rounded-xl border border-outline-variant/40 px-3 py-2 text-center text-body-sm font-semibold text-primary hover:bg-primary-container/10"
+              >
+                Open test
+              </Link>
             </GlassCard>
           ))}
         </div>

@@ -1,14 +1,14 @@
 import Link from "next/link";
 import { prisma } from "@lingualoop/db";
 import { GlassCard, LevelBadge } from "@lingualoop/ui";
-import { requireRole } from "@/lib/auth";
+import { requireTeachingContext } from "@/lib/auth";
 
 export default async function TeachLessonsPage() {
-  const user = await requireRole("teacher", "admin");
+  const user = await requireTeachingContext();
   const lessons = await prisma.lesson.findMany({
-    where: { authorId: user.id },
+    where: { authorId: user.id, orgId: user.orgId },
     orderBy: { updatedAt: "desc" },
-    include: { _count: { select: { items: true } } },
+    include: { _count: { select: { items: true, versions: true, assignments: true } } },
   });
 
   return (
@@ -16,7 +16,7 @@ export default async function TeachLessonsPage() {
       <header className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <h1 className="text-headline-md">Lessons</h1>
-          <p className="text-body-sm text-on-surface-variant">Everything you've built — drafts and published.</p>
+          <p className="text-body-sm text-on-surface-variant">Everything you&apos;ve built — drafts and published.</p>
         </div>
         <Link href="/teach/lessons/new" className="rounded-xl bg-primary px-4 py-2.5 text-label-caps font-semibold text-on-primary shadow-pop">
           + New lesson
@@ -47,8 +47,14 @@ export default async function TeachLessonsPage() {
                 >
                   {lesson.status}
                 </span>
-                <span className="text-body-sm text-on-surface-variant">{lesson._count.items} items</span>
+                <span className="text-body-sm text-on-surface-variant">v{lesson._count.versions} · {lesson._count.assignments} assigned</span>
               </div>
+              <Link
+                href={`/teach/lessons/${lesson.id}`}
+                className="rounded-xl border border-outline-variant/40 px-3 py-2 text-center text-body-sm font-semibold text-primary hover:bg-primary-container/10"
+              >
+                Open lesson
+              </Link>
             </GlassCard>
           ))}
         </div>

@@ -5,6 +5,7 @@ import { Button, Chip, GlassCard, Input, Label, Select } from "@lingualoop/ui";
 import { ASPECT_FIELDS, ASPECT_HINTS, CEFR_LEVELS } from "@lingualoop/types";
 import type { Aspect, ItemBankItemDto, Skill } from "@lingualoop/types";
 import { deleteItemBankAction, saveItemBankAction, sendItemsToLessonAction } from "./actions";
+import { Icon } from "@/components/icon";
 
 const ASPECTS = Object.keys(ASPECT_FIELDS) as Aspect[];
 const SKILLS: Skill[] = ["Reading", "Listening", "Writing", "Speaking"];
@@ -21,7 +22,7 @@ export function ItemLibrary({ initialItems, lessons }: { initialItems: ItemBankI
   const [filter, setFilter] = useState<string>("all");
   const [pending, setPending] = useState(false);
   const [result, setResult] = useState<{ ok: boolean; msg: string } | null>(null);
-  const [_, startTransition] = useTransition();
+  const [, startTransition] = useTransition();
 
   const fields = ASPECT_FIELDS[aspect];
 
@@ -214,7 +215,7 @@ export function ItemLibrary({ initialItems, lessons }: { initialItems: ItemBankI
 
         <div>
           <Button onClick={saveItem} disabled={pending}>
-            <span className="material-symbols-outlined text-[18px]">{editingId ? "save" : "library_add"}</span>
+            <Icon name={editingId ? "save" : "add"} className="h-[18px] w-[18px]" />
             {pending ? "Saving…" : editingId ? "Save changes" : "Add to library"}
           </Button>
         </div>
@@ -255,10 +256,10 @@ export function ItemLibrary({ initialItems, lessons }: { initialItems: ItemBankI
                   </p>
                 </div>
                 <button onClick={() => startEdit(item)} className="rounded-lg p-2 text-on-surface-variant hover:bg-surface-container-high hover:text-primary" title="Edit" aria-label={`Edit ${item.fields.f1 ?? item.aspect}`}>
-                  <span className="material-symbols-outlined text-[18px]">edit</span>
+                  <Icon name="edit" className="h-[18px] w-[18px]" />
                 </button>
                 <button onClick={() => removeItem(item.id)} className="rounded-lg p-2 text-on-surface-variant hover:bg-surface-container-high hover:text-error" title="Delete" aria-label={`Delete ${item.fields.f1 ?? item.aspect}`}>
-                  <span className="material-symbols-outlined text-[18px]">delete</span>
+                  <Icon name="delete" className="h-[18px] w-[18px]" />
                 </button>
               </li>
             ))}
@@ -273,7 +274,7 @@ export function ItemLibrary({ initialItems, lessons }: { initialItems: ItemBankI
             ))}
           </Select>
           <Button onClick={sendSelected} disabled={pending || selected.size === 0 || lessons.length === 0}>
-            <span className="material-symbols-outlined text-[18px]">send</span>
+            <Icon name="send" className="h-[18px] w-[18px]" />
             Send {selected.size || ""} to lesson
           </Button>
           <p className="text-body-sm text-on-surface-variant">

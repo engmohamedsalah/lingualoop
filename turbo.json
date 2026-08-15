@@ -1,5 +1,6 @@
 {
   "$schema": "https://turbo.build/schema.json",
+  "globalEnv": ["SESSION_SECRET", "CLASS_CODE_PEPPER", "APP_URL", "DATABASE_URL", "ANTHROPIC_API_KEY", "ANTHROPIC_MODEL"],
   "tasks": {
     "build": {
       "dependsOn": ["^build"],

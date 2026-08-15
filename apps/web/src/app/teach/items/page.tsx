@@ -1,17 +1,17 @@
 import { prisma } from "@lingualoop/db";
-import { requireRole } from "@/lib/auth";
+import { requireTeachingContext } from "@/lib/auth";
 import { ItemLibrary } from "@/features/teacher/items";
 import type { ItemBankItemDto } from "@lingualoop/types";
 
 export default async function ItemsPage() {
-  const user = await requireRole("teacher", "admin");
+  const user = await requireTeachingContext();
   const [bank, lessons] = await Promise.all([
     prisma.itemBankItem.findMany({
-      where: { authorId: user.id, archived: false },
+      where: { authorId: user.id, orgId: user.orgId, archived: false },
       orderBy: { updatedAt: "desc" },
     }),
     prisma.lesson.findMany({
-      where: { authorId: user.id },
+      where: { authorId: user.id, orgId: user.orgId },
       orderBy: { updatedAt: "desc" },
       select: { id: true, title: true },
     }),

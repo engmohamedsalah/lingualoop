@@ -1,21 +1,19 @@
 import { prisma } from "@lingualoop/db";
-import { requireRole } from "@/lib/auth";
+import { requireTeachingContext } from "@/lib/auth";
 import { TeacherSettingsForm } from "@/features/teacher/teacher-settings";
 
 export default async function TeachSettingsPage() {
-  const user = await requireRole("teacher", "admin");
+  const user = await requireTeachingContext();
   const dbUser = await prisma.user.findUniqueOrThrow({ where: { id: user.id } });
-  const klass = user.classGroupId
-    ? await prisma.classGroup.findUnique({ where: { id: user.classGroupId } })
-    : null;
+  const klass = await prisma.classGroup.findUnique({ where: { id: user.classGroupId } });
 
   return (
     <TeacherSettingsForm
       initial={{
         name: dbUser.name,
         email: dbUser.email,
+        classGroupId: klass?.id ?? null,
         className: klass?.name ?? null,
-        inviteCode: klass?.inviteCode ?? null,
         defaultLevel: klass?.defaultLevel ?? null,
       }}
     />

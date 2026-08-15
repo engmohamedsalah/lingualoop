@@ -2,9 +2,24 @@ import "server-only";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { prisma } from "@lingualoop/db";
-import type { Role, SessionUser } from "@lingualoop/types";
-import { COOKIE_NAME, newSessionPayload, signToken, verifyToken } from "./session-token";
+import type {
+  PlatformRole,
+  Role,
+  ScopedSessionUser,
+  SessionUser,
+  SystemAdminSessionUser,
+} from "@lingualoop/types";
+import { COOKIE_NAME } from "./session-token";
 import { env } from "./env";
+import { resolveTeachingScope, selectMembership, type MembershipAccess } from "./membership-access";
+import {
+  createAuthSession,
+  createPrismaAuthSessionRepository,
+  resolveAuthSession,
+  revokeSession,
+  rotateSessionMembership,
+} from "./auth/session-service";
+import { isPlatformRole } from "./platform-access";
 
 export async function hashPassword(password: string): Promise<string> {
   const bcrypt = await import("bcryptjs");
@@ -16,10 +31,19 @@ export async function verifyPassword(password: string, hash: string): Promise<bo
   return bcrypt.compare(password, hash);
 }
 
-export async function createSession(uid: string): Promise<void> {
-  const token = await signToken(newSessionPayload(uid));
+export async function createSession(userId: string, membershipId: string | null = null): Promise<void> {
   const store = await cookies();
-  store.set(COOKIE_NAME, token, {
+  const repository = createPrismaAuthSessionRepository(prisma);
+  const currentToken = store.get(COOKIE_NAME)?.value;
+  const current = currentToken ? await resolveAuthSession(repository, { cookieToken: currentToken, now: new Date() }) : null;
+  let session = current && current.userId === userId
+    ? await rotateSessionMembership(repository, { cookieToken: currentToken!, userId, membershipId, now: new Date() })
+    : null;
+  if (current && current.userId !== userId && currentToken) {
+    await revokeSession(repository, { cookieToken: currentToken, userId: current.userId, now: new Date() });
+  }
+  session ??= await createAuthSession(repository, { userId, activeMembershipId: membershipId, now: new Date() });
+  store.set(COOKIE_NAME, session.cookieToken, {
     httpOnly: true,
     sameSite: "lax",
     secure: process.env.NODE_ENV === "production",
@@ -30,39 +54,99 @@ export async function createSession(uid: string): Promise<void> {
 
 export async function destroySession(): Promise<void> {
   const store = await cookies();
+  const token = store.get(COOKIE_NAME)?.value;
+  if (token) {
+    const repository = createPrismaAuthSessionRepository(prisma);
+    const session = await resolveAuthSession(repository, { cookieToken: token, now: new Date() });
+    if (session) await revokeSession(repository, { cookieToken: token, userId: session.userId, now: new Date() });
+  }
   store.delete(COOKIE_NAME);
 }
 
-/** Resolves the signed session cookie into a database user with workspace role. */
-export async function getSessionUser(): Promise<SessionUser | null> {
+interface SessionIdentity {
+  id: string;
+  email: string;
+  name: string;
+  platformRole: PlatformRole | null;
+  memberships: MembershipAccess[];
+  activeMembershipId: string | null;
+}
+
+async function getSessionIdentity(): Promise<SessionIdentity | null> {
   const store = await cookies();
   const token = store.get(COOKIE_NAME)?.value;
   if (!token) return null;
-  const payload = await verifyToken(token);
-  if (!payload) return null;
+  const opaque = await resolveAuthSession(createPrismaAuthSessionRepository(prisma), { cookieToken: token, now: new Date() });
+  if (!opaque) return null;
 
-  const user = await prisma.user.findUnique({ where: { id: payload.uid } });
+  const userId = opaque.userId;
+  const user = await prisma.user.findUnique({
+    where: { id: userId },
+    include: {
+      memberships: {
+        where: { status: "active" },
+        select: {
+          id: true,
+          role: true,
+          status: true,
+          classGroupId: true,
+          classGroup: { select: { orgId: true } },
+        },
+      },
+    },
+  });
   if (!user) return null;
 
-  const memberships = await prisma.membership.findMany({
-    where: { userId: user.id },
-    orderBy: { role: "desc" },
+  const memberships = user.memberships.flatMap((membership) => {
+    const selected = selectMembership(
+      [
+        {
+          id: membership.id,
+          role: membership.role,
+          status: membership.status,
+          classGroupId: membership.classGroupId,
+          orgId: membership.classGroup.orgId,
+        },
+      ],
+      ["teacher", "learner"],
+    );
+    return selected ? [selected] : [];
   });
-  const primary = memberships[0];
-  const orgId = primary
-    ? (await prisma.classGroup.findUnique({ where: { id: primary.classGroupId } }))?.orgId ?? null
-    : null;
+
+  const activeMembershipId = opaque.activeMembershipId;
 
   return {
     id: user.id,
     email: user.email,
     name: user.name,
-    role: (primary?.role as Role) ?? (user.role as Role),
-    orgId,
-    classGroupId: primary?.classGroupId ?? null,
-    canTeach: memberships.some((m) => m.role === "teacher" || m.role === "admin") || user.role === "admin",
-    canLearn: memberships.some((m) => m.role === "learner"),
+    platformRole: isPlatformRole(user.platformRole) ? user.platformRole : null,
+    memberships,
+    activeMembershipId,
   };
+}
+
+function toSessionUser(identity: SessionIdentity): SessionUser {
+  const primary = identity.memberships.find((membership) => membership.id === identity.activeMembershipId) ?? null;
+
+  return {
+    id: identity.id,
+    email: identity.email,
+    name: identity.name,
+    platformRole: identity.platformRole,
+    role: primary?.role ?? null,
+    orgId: primary?.orgId ?? null,
+    classGroupId: primary?.classGroupId ?? null,
+    membershipId: primary?.id ?? null,
+    canTeach: identity.memberships.some((membership) => membership.role === "teacher"),
+    canLearn: identity.memberships.some((membership) => membership.role === "learner"),
+    membershipCount: identity.memberships.length,
+  };
+}
+
+/** Resolves a server-revocable opaque session into an identity whose role comes only from memberships. */
+export async function getSessionUser(): Promise<SessionUser | null> {
+  const identity = await getSessionIdentity();
+  return identity ? toSessionUser(identity) : null;
 }
 
 export async function requireUser(): Promise<SessionUser> {
@@ -71,12 +155,55 @@ export async function requireUser(): Promise<SessionUser> {
   return user;
 }
 
-export async function requireRole(...roles: Role[]): Promise<SessionUser> {
-  const user = await requireUser();
-  if (!roles.includes(user.role)) {
-    redirect(user.role === "teacher" || user.role === "admin" ? "/teach" : "/app");
-  }
-  return user;
+export async function requireRole(...roles: Role[]): Promise<ScopedSessionUser> {
+  const identity = await getSessionIdentity();
+  if (!identity) redirect("/login");
+
+  const membership = identity.memberships.find(
+    (candidate) => candidate.id === identity.activeMembershipId && roles.includes(candidate.role),
+  );
+  if (!membership) redirect("/no-access");
+
+  return {
+    ...toSessionUser(identity),
+    role: membership.role,
+    orgId: membership.orgId,
+    classGroupId: membership.classGroupId,
+    membershipId: membership.id,
+  };
+}
+
+export async function requireTeachingContext(): Promise<ScopedSessionUser> {
+  const identity = await getSessionIdentity();
+  if (!identity) redirect("/login");
+
+  const activeMembership = identity.memberships.find((candidate) => candidate.id === identity.activeMembershipId);
+  const scope = resolveTeachingScope(activeMembership ? [activeMembership] : []);
+  if (!scope.ok) redirect("/no-access");
+
+  return {
+    ...toSessionUser(identity),
+    role: scope.role,
+    orgId: scope.orgId,
+    classGroupId: scope.classGroupId,
+    membershipId: scope.membershipId,
+  };
+}
+
+export async function requireSystemAdmin(): Promise<SystemAdminSessionUser> {
+  const identity = await getSessionIdentity();
+  if (!identity) redirect("/login");
+  if (identity.platformRole !== "system_admin") redirect("/no-access");
+
+  const user = toSessionUser(identity);
+  return {
+    ...user,
+    platformRole: "system_admin",
+    role: null,
+    orgId: null,
+    classGroupId: null,
+    membershipId: null,
+  };
 }
 
 export { env };

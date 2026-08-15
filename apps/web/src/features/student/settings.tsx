@@ -4,6 +4,7 @@ import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { Button, GlassCard, Input, Label, Select, Toggle } from "@lingualoop/ui";
 import { logoutAction, saveSettingsAction } from "@/features/student/settings-actions";
+import { Icon } from "@/components/icon";
 
 interface SettingsFormProps {
   initial: {
@@ -25,6 +26,7 @@ export function SettingsForm({ initial }: SettingsFormProps) {
   const [recording, setRecording] = useState(initial.recordingConsent);
   const [visible, setVisible] = useState(initial.teacherVisibility);
   const [saved, setSaved] = useState(false);
+  const [error, setError] = useState<string | null>(null);
   const [pending, startTransition] = useTransition();
 
   function save(e: React.FormEvent<HTMLFormElement>) {
@@ -33,13 +35,14 @@ export function SettingsForm({ initial }: SettingsFormProps) {
       try {
         const res = await saveSettingsAction(new FormData(e.currentTarget));
         if (res.ok) {
+          setError(null);
           setSaved(true);
           setTimeout(() => setSaved(false), 2500);
         } else {
-          window.alert(res.error ?? "Couldn't save.");
+          setError(res.error ?? "Couldn't save.");
         }
       } catch {
-        window.alert("Couldn't save — try again.");
+        setError("Couldn't save — try again.");
       }
     });
   }
@@ -136,9 +139,10 @@ export function SettingsForm({ initial }: SettingsFormProps) {
           <Button type="submit" disabled={pending} className="px-6">
             {pending ? "Saving…" : "Save changes"}
           </Button>
-          {saved && <span className="text-body-sm font-semibold text-tertiary">Saved ✓</span>}
+          {saved && <span role="status" className="text-body-sm font-semibold text-tertiary">Saved ✓</span>}
+          {error && <span role="alert" className="text-body-sm font-semibold text-error">{error}</span>}
           <Button variant="ghost" className="ml-auto" type="button" onClick={() => void logoutAction().then(() => router.push("/login"))}>
-            <span className="material-symbols-outlined text-[18px]">logout</span> Log out
+            <Icon name="logout" className="h-[18px] w-[18px]" /> Log out
           </Button>
         </div>
       </form>

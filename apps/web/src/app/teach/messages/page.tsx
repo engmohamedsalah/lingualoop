@@ -1,0 +1,14 @@
+import Link from "next/link";
+import { Button, GlassCard, Input, Label } from "@lingualoop/ui";
+import { prisma } from "@lingualoop/db";
+import { requireRole } from "@/lib/auth";
+import { startConversationAction } from "@/features/teacher/messages/actions";
+
+export default async function TeacherMessagesPage() {
+  const user = await requireRole("teacher");
+  const [conversations, learners] = await Promise.all([
+    prisma.conversation.findMany({ where: { orgId: user.orgId, classGroupId: user.classGroupId, participants: { some: { userId: user.id } } }, orderBy: { updatedAt: "desc" }, include: { participants: { include: { user: { select: { id: true, name: true } } } }, messages: { orderBy: { createdAt: "desc" }, take: 1 } } }),
+    prisma.membership.findMany({ where: { classGroupId: user.classGroupId, status: "active", role: "learner" }, include: { user: { select: { id: true, name: true, email: true } } }, orderBy: { user: { name: "asc" } } }),
+  ]);
+  return <div className="flex flex-col gap-6"><header><h1 className="text-headline-md">Messages</h1><p className="text-body-sm text-on-surface-variant">Private class conversations. Access stops when a participant’s membership is no longer active.</p></header><GlassCard className="p-6"><h2 className="text-title-sm">Start a conversation</h2><form action={startConversationAction} className="mt-4 grid gap-3 sm:grid-cols-[1fr_1fr_auto]"><div><Label htmlFor="message-student">Student</Label><select id="message-student" name="participantId" required className="w-full rounded-xl border border-outline-variant bg-surface-container-lowest px-4 py-2.5">{learners.map((membership) => <option key={membership.user.id} value={membership.user.id}>{membership.user.name} · {membership.user.email}</option>)}</select></div><div><Label htmlFor="message-subject">Subject</Label><Input id="message-subject" name="subject" placeholder="Weekly check-in" /></div><Button type="submit" className="self-end">Open</Button></form></GlassCard>{conversations.length === 0 ? <GlassCard className="p-8 text-center">No conversations yet.</GlassCard> : <div className="grid gap-3">{conversations.map((conversation) => { const other = conversation.participants.find((participant) => participant.userId !== user.id)?.user; const last = conversation.messages[0]; return <Link key={conversation.id} href={`/teach/messages/${conversation.id}`}><GlassCard className="p-5"><div className="flex items-center justify-between gap-3"><div><h2 className="font-semibold">{other?.name ?? "Conversation"}</h2><p className="text-body-sm text-on-surface-variant">{conversation.subject || "Direct message"}</p>{last ? <p className="mt-2 line-clamp-1 text-body-sm">{last.senderId === user.id ? "You: " : ""}{last.body}</p> : null}</div><span className="text-body-sm text-primary">Open →</span></div></GlassCard></Link>; })}</div>}</div>;
+}
